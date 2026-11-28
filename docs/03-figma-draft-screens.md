@@ -30,8 +30,55 @@ Giải quyết mục R5 (quyết định #5).
 | IP tạo nhiều tài khoản bất thường | Bảng IP (đã che), số tài khoản, khoảng thời gian, lần gần nhất, trạng thái (Đã chặn / Bắt CAPTCHA / Theo dõi), nút "Xem tài khoản", "Chặn IP" / "Bỏ chặn", "+ Chặn IP thủ công" | `GET /admin/security/ip-signups`, `POST/DELETE /admin/security/ip-blocks` |
 | Sự kiện bảo mật gần đây | Dùng lại refresh token, khóa đăng nhập, chặn IP tự động, đăng nhập mới thay phiên cũ | `GET /admin/security/events` |
 
-## Màn còn thiếu (chưa dựng, chờ chủ dự án đồng ý)
-- Quản lý khóa học / bài giảng / video / flashcard (Mod/Admin tạo trực tiếp, Contributor tạo rồi gửi duyệt).
-- Danh sách, chi tiết bài đăng (Forum) kèm bình luận phía người học.
-- Màn học flashcard.
+## Đợt 2 — section "[BẢN NHÁP – Claude] Khóa học · Diễn đàn · Flashcard (chờ duyệt)" (node `2008:378`, nằm dưới section đợt 1)
+
+### Bảng màu & tone đã dùng (lấy từ chính file Figma, không thêm màu mới)
+| Vai trò | Phía người học (SCR35/36) | Phía quản trị (SCR27/29) |
+|---|---|---|
+| Nền trang | `#F7F0DF` | `#F7F0DD` |
+| Màu chính (nút, link, nhãn) | `#C47F2C` | `#C47F2C` |
+| Đang chọn / tab active | `#8A5A1F` (nút Primary · Pressed) | nền tab `#EFE2CF` |
+| Thẻ nội dung | nền `#F6F1E5`, viền `#D99535`, bo 16 | nền `#FFFFFF`, viền `#F2C282`, bo 12 |
+| Viền phụ / ô nhập | `#E1B16E` | `#DFD3C5` |
+| Nhãn nhạt | `#EFE2CF` chữ `#8A5A1F` | `#EFE2CF` |
+| Chữ phụ | `#857B7B`, xám xanh `#8A9B83` | `#8A8980` |
+| Trạng thái | xanh `#BDF0B4`/`#1E6B2A`, vàng `#F3C98B`/`#7A4A0E`, đỏ `#FDE2E2`/`#B91C1C` (dùng lại từ SCR27 "Đã chấm / Đang xử lý / Lỗi") | như bên trái |
+| Font | Be Vietnam Pro (Light/Regular/Medium/SemiBold/Bold) | như bên trái |
+| Nút | instance component `Button` (`46:269`) | như bên trái |
+
+### SCR40 · Soạn khóa học (Mod/Admin · Contributor) — node `2008:379`
+Khung admin (nhân bản SCR27), tab "Nội dung".
+| Vùng | Nội dung | API |
+|---|---|---|
+| Hành động | Nhãn trạng thái "Bản nháp", "Xem trước", "Lưu nháp", "Xuất bản" (Contributor: "Gửi duyệt") | `POST/PATCH /mod/courses`, `POST /mod/courses/{id}/submit` |
+| Thông tin khóa học | Ảnh bìa (kéo thả, 16:9, ≤ 5 MB), tiêu đề, mô tả ngắn, trình độ, kỹ năng (chọn nhiều), "Bạn sẽ học được gì?" | `PATCH /mod/courses/{id}` |
+| Chương trình học | Chương thu/mở, kéo thả (⋮⋮) sắp xếp, mỗi bài có nhãn loại (Video / Bài đọc / Bài tập / Flashcard), thời lượng/số thẻ/số câu, trạng thái chuyển mã video, "+ Thêm bài học", "+ Thêm chương" | `…/chapters`, `…/lessons`, `PUT /mod/courses/{id}/order` |
+| Soạn bài học | Chọn loại bài. Với Flashcard: bảng thẻ (mặt trước, mặt sau + ví dụ), "+ Thêm thẻ", "Nhập CSV" | `/mod/lessons/{id}/flashcards`, `…/flashcards:import` |
+| Video | Tệp, dung lượng, thời lượng, thanh tiến độ chuyển mã HLS | `POST /mod/videos` |
+
+### SCR41 · Diễn đàn – Danh sách bài đăng — node `2008:781`
+Khung người học (nhân bản SCR35). Tiêu đề "DIỄN ĐÀN" kiểu "KHÓA HỌC", ô tìm kiếm cùng kiểu.
+- Tab chuyên mục dùng nút Primary (đang chọn = Pressed `#8A5A1F`): Tất cả · Thông báo · Mẹo học · Tin tức · Thảo luận. Nút "+ Đăng bài" (Secondary) chỉ hiện với Contributor trở lên.
+- Thẻ bài đăng: chuyên mục, "📌 Đã ghim", thời gian, tiêu đề, trích đoạn, tác giả + vai trò, lượt thích, số bình luận. Có phân trang.
+- Cột phụ: Chủ đề nổi bật, Quy tắc diễn đàn, "Bài của tôi" (trạng thái Chờ duyệt).
+- API: `GET /posts?category=&q=`, `POST /contributions` (`type=POST`).
+
+### SCR42 · Diễn đàn – Chi tiết bài đăng & bình luận — node `2008:847`
+- Bài viết: chuyên mục/thẻ, tiêu đề, tác giả, nội dung, "♥ Đã thích", số bình luận, Chia sẻ, Báo cáo.
+- Bình luận: sắp xếp Mới nhất/Nổi bật, ô viết (tối đa 2000 ký tự) + nút Gửi, trả lời lồng 1 cấp (nhãn "Tác giả"), "đã chỉnh sửa", "Sửa · Xóa" cho bình luận của mình, "Bình luận đã bị xóa", "Xem thêm 3 trả lời", "Tải thêm bình luận".
+- Cột phụ: Về tác giả (nút Kết bạn), Bài liên quan.
+- API: mục 6.6 (`/posts/{id}/comments`, `/comments/{id}/replies`, `…/like`, `POST /reports`).
+
+### SCR43 · Học flashcard — node `2008:913`
+Nhân bản SCR36 (giữ cột "Danh sách bài học", thay vùng video).
+- Thống kê thẻ Mới/Đang học/Đã thuộc, "Thẻ 8/20", thanh tiến độ.
+- Thẻ mặt trước (từ, phiên âm, loại từ, nghe phát âm, gợi ý "nhấn hoặc Space để lật"). Bản xem trước mặt sau (nghĩa, ví dụ, từ liên quan).
+- 4 nút mức nhớ: Học lại / Khó / Tốt / Dễ, kèm khoảng ôn lại và phím tắt 1–4. Nút "Bài tiếp theo" giữ nguyên.
+- API: `POST /lessons/{id}/flashcards/review` (`AGAIN|HARD|GOOD|EASY`), `GET /me/flashcards/due`.
+
+### Thay đổi header người học trong các bản nháp — **cần chủ dự án xác nhận**
+1. Logo chữ "SUMMER BAND" → **"IELTS4U"** (quyết định #6).
+2. Thêm mục **"Diễn đàn"** vào nav (sau "Khóa học"). Để vừa chỗ: cỡ chữ nav 25 → 22, khoảng cách 23 → 26 (căn trái thay vì giãn đều).
+
+## Màn còn thiếu
 - Nút "Xóa" bài làm ở SCR33.

@@ -709,8 +709,6 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | 19 | B11 | Speaking Part 1 "13 questions" | Lấy số câu thực tế từ dữ liệu đề, không ghi cứng | `parts[].question_count` |
 | 20 | D03 | Thiếu Module 3, 4 | Giữ nguyên đánh số của hướng dẫn. Khóa học/flashcard xếp vào M2, AI xếp vào mục 10 | — |
 
-### 12.3 Còn thiếu thiết kế Figma (API đã có)
-- Quản lý khóa học / bài giảng / video / flashcard (mục 7.3).
-- Danh sách, chi tiết bài đăng và bình luận phía người học (mục 6.6).
-- Màn học flashcard (mục 7.2).
-- Nút xóa bài làm ở SCR33 (12.2 #1).
+### 12.3 Thiết kế bổ sung
+- Đã có bản nháp (chờ duyệt): SCR38–SCR43 (xem `03-figma-draft-screens.md`).
+- Còn thiếu: nút xóa bài làm ở SCR33 (12.2 #1).
