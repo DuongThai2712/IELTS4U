@@ -737,3 +737,4 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | Q2 | Đóng góp của tôi | Chỉ hiện nội dung của chính Contributor | `GET /me/contributions` luôn lọc theo người gọi |
 | Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | — |
 | Q9 | Tìm kiếm | **Tìm chung** (DD11) | `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3` (G/U, `q` ≥ 2 ký tự, chỉ nội dung đã xuất bản, nhóm USER theo quy tắc `/users/search`, 30/phút) |
+| C2 | Trang chủ khách | Bỏ "Trang chủ · Chưa đăng nhập". **SCR01** là trang cho khách, đăng nhập xong vào SCR44. Đăng xuất về SCR01 | Không đổi |

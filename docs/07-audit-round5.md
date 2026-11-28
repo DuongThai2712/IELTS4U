@@ -32,3 +32,15 @@ Không xét MD-03 (chủ dự án sẽ xem sau).
 | C3 | 🟡 | **Dashboard tiến độ** chỉ vào được qua tab ở màn Hồ sơ. Mục "Tài khoản" đã bỏ, menu avatar không có Dashboard | Thêm "Dashboard tiến độ" vào menu avatar (DD09) |
 | C4 | 🟡 | Mobile: icon tin nhắn và ô tìm kiếm trong sidebar chưa có màn đích (chưa có Hộp thư và kết quả tìm kiếm cho mobile) | Dựng thêm 2 màn mobile, hoặc để khi code tự suy theo quy tắc mobile |
 | C5 | 🟠 | Q1, Speaking với Examiner: vẫn chờ chủ dự án (vị trí ở `06` mục 10) | — |
+
+## D. Vòng 6 (28/11/2026): chủ dự án trả lời C1–C5
+
+| ID | Chủ dự án | Đã làm |
+|---|---|---|
+| C1 | Đồng ý | Thay "SUMMER BAND" bằng **"IELTS4U"** ở 32 chỗ: header admin (giữ nhãn "QUẢN TRỊ"), SCR22, bản nháp admin. Email footer SCR01 đổi thành `hotro@ielts4u.vn` (giá trị giữ chỗ, chủ dự án thay email thật). **Không sửa** trang bộ nhận diện "Logo" (`2:30`), "Summer Band Button System" (`46:3`) và email mẫu trong các ô nhập ở SCR02/SCR03, vì đó là tài sản thiết kế và dữ liệu minh họa |
+| C2 | Bỏ trang chủ chưa đăng nhập. SCR01 chỉ hiển thị khi chưa đăng nhập; đăng nhập xong mới vào trang chủ | **Đã xóa** frame "Trang chủ · Chưa đăng nhập" (`498:371`, khôi phục được bằng Version history của Figma). Luồng 1 bắt đầu từ **SCR01** (`58:158`). MD10 "Đăng xuất" → SCR01. Đăng nhập thành công → SCR44 (như cũ) |
+| C3 | Thêm | Menu avatar DD09 có thêm **"Dashboard tiến độ"** → SCR24 (`278:1000`) |
+| C4 | Thêm | **M04 · Hộp thư** (`2046:459`, clone tiêu đề, ô tìm và hàng hội thoại của SCR-19, bấm hàng → SCR-20). **M05 · Kết quả tìm kiếm chung** (`2046:518`, nội dung DD11 trải toàn màn). Nối: icon tin nhắn mobile → M04; ô tìm kiếm và "Tin nhắn" trong sidebar → M04/M05; avatar mobile → DD09 |
+| C5 | Trả lời cùng MD-03 | Chờ |
+
+Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ trả lời cùng lúc.
