@@ -74,3 +74,19 @@ Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ t
   - Duyệt: SCR-15 → **SCR32 Phê duyệt** → **MD-07 xác nhận** → hàng chờ.
 - `reason_code` trong API (`02` mục 6.4) vẫn giữ là hợp của hai danh sách cũ. Danh sách hiển thị trên UI theo SCR32.
 - Còn mở: **Q1** (Speaking với Examiner) và **E1** (khách xem được gì).
+
+## G. Rà soát lần 4 (sau vòng 7)
+
+**Kiểm tra tự động:**
+- 162 frame, 1.205 liên kết, **0 liên kết hỏng**.
+- Header của 49 màn người học vẫn đạt.
+- Tài liệu: các chỗ còn nhắc quy tắc cũ (887px, `my-rating`, 1 thiết bị) đều nằm trong phần lịch sử và đã được gạch bỏ hoặc trỏ sang quyết định mới.
+
+**Còn mở:**
+
+| ID | Mức | Nội dung |
+|---|---|---|
+| E1 | 🟠 | Khách xem được gì (giải thích chi tiết trong trả lời cho chủ dự án ngày 28/11/2026) |
+| Q1 | 🟠 | Speaking trực tiếp với Examiner |
+| G9 | 🟡 | Footer SCR01 có "Về chúng tôi", "Điều khoản dịch vụ", "Hỗ trợ & liên hệ" nhưng **không có màn đích**. Đăng ký thường cần trang Điều khoản để người dùng đồng ý |
+| G10 | 🟡 | SCR02 Đăng nhập và SCR03 Đăng ký **không có lối quay về SCR01** (thiếu logo bấm được hoặc nút "← Trang chủ") |
