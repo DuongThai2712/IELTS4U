@@ -151,3 +151,6 @@ Nhân bản SCR-18. Gạch chân và kiểu chữ "đang chọn" chuyển sang t
 ## Màn còn thiếu
 - Admin "Tổng quan".
 - Màn chọn lịch cho bộ lọc thời gian SCR33.
+
+## Đợt 3 (vòng 3)
+Các màn DD08–DD10, MD06b, MD10, MD11, MD13, MD14, SCR37b, SCR40a–c, SCR45, SCR46, mobile M01–M03 và quy tắc đồng bộ mobile được mô tả ở [`06-round3-decisions.md`](06-round3-decisions.md).

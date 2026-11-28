@@ -1,5 +1,7 @@
 # Rà soát tổng thể: còn thiếu và mâu thuẫn (28/11/2026)
 
+> **Cập nhật vòng 3:** X1–X7 đã chốt và áp dụng. X8, X9 đã giải thích và chỉ vị trí. G1–G8 đã có bản nháp. Toàn bộ mục C đã nối luồng. Chi tiết và câu hỏi còn mở (Q1–Q8) xem [`06-round3-decisions.md`](06-round3-decisions.md).
+
 Phạm vi đối chiếu: `CLAUDE.md` (hướng dẫn IS207) ↔ Figma (màn gốc và bản nháp SCR33-nháp, SCR38–SCR44, tab Đã gửi) ↔ `02-api-specification.md` ↔ luồng prototype (`04`).
 Mức độ: 🔴 cần quyết trước khi code · 🟠 thiếu màn hoặc thiếu luồng · 🟡 nhỏ.
 

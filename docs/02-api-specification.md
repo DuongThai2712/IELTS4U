@@ -97,14 +97,14 @@ Tải tệp về: server trả **URL ký tạm thời** (sống 5 phút) qua `GE
 | Khách | `GUEST` | Chưa đăng nhập |
 | Người học | `USER` | Vai trò mặc định sau khi đăng ký |
 | Người đóng góp | `CONTRIBUTOR` | **Giống hệt USER, chỉ thêm quyền đăng bài**: tạo, sửa, gửi duyệt, rút, xóa nội dung đóng góp, **kể cả khóa học/bài giảng/video/flashcard (bắt buộc qua duyệt)** |
-| Kiểm duyệt viên | `MODERATOR` | Duyệt/từ chối nội dung, xử lý báo cáo vi phạm, quản lý thư viện, bài đăng, khóa học (**tạo trực tiếp, không cần duyệt**). Đổi role USER ↔ CONTRIBUTOR |
-| Quản trị viên | `ADMIN` | Toàn quyền, gồm cấp/thu hồi MODERATOR/ADMIN, cấu hình bảo mật, nhật ký |
+| Kiểm duyệt viên | `MODERATOR` | Duyệt/từ chối nội dung **của Contributor**, xử lý báo cáo vi phạm, quản lý thư viện, bài đăng, khóa học. Nội dung **do Mod tạo** (đề thi, câu hỏi, bài mẫu, khóa học…) **phải được Admin duyệt** (vòng 3, X3). Đổi role USER ↔ CONTRIBUTOR |
+| Quản trị viên | `ADMIN` | Toàn quyền, gồm cấp/thu hồi MODERATOR/ADMIN, cấu hình bảo mật, nhật ký. Nội dung do Admin tạo **có hiệu lực ngay** |
 
 Ký hiệu trong các bảng bên dưới: **G** khách · **U** mọi người đã đăng nhập · **C** Contributor trở lên · **M** Moderator trở lên · **A** chỉ Admin · **Chủ** chỉ chủ sở hữu tài nguyên.
 
 Quy tắc bắt buộc:
 - Mọi truy vấn theo ID đều kiểm tra quyền sở hữu hoặc quyền xem ở **tầng dữ liệu** (chống IDOR).
-- Moderator **không tự duyệt** nội dung do chính mình gửi. ⚠️ GIẢ ĐỊNH, đề xuất bảo mật.
+- **Ma trận duyệt (vòng 3, X3):** Contributor tạo → Mod hoặc Admin duyệt · Moderator tạo → **chỉ Admin** duyệt · Admin tạo → không cần duyệt. Không ai duyệt nội dung do chính mình gửi. Server kiểm tra quy tắc này ở `approve/reject` (403 `CANNOT_REVIEW_OWN_LEVEL`).
 - Không ai tự đổi role của chính mình. Không được hạ cấp Admin cuối cùng.
 - Không có luồng "xin làm Contributor" (quyết định #4). Moderator/Admin đổi role trực tiếp ở SCR13.
 
@@ -135,7 +135,7 @@ Quy tắc bắt buộc:
 ### 3.2 Đăng nhập, làm mới, đăng xuất (SCR02)
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| POST | `/auth/login` | G | Đăng nhập. Áp dụng quy tắc **1 tài khoản = 1 thiết bị** |
+| POST | `/auth/login` | G | Đăng nhập. Áp dụng quy tắc **1 tài khoản = tối đa 3 thiết bị đồng thời** (vòng 3, X1) |
 | POST | `/auth/refresh` | cookie | Xoay vòng refresh token và cấp access token mới |
 | POST | `/auth/logout` | U | Thu hồi phiên hiện tại |
 
@@ -156,8 +156,8 @@ Quy tắc bắt buộc:
 | 423 `ACCOUNT_LOCKED` + `retry_after_seconds` | Sai 5 lần → khóa 15 phút theo cặp **(tài khoản, IP)** | SCR02 "Thử lại sau: 15:00" |
 | 428 `CAPTCHA_REQUIRED` | IP có nhiều lần thất bại hoặc bị đánh dấu nghi ngờ | |
 
-**Quy tắc 1 thiết bị** (quyết định #5 và vòng 2 #3): đăng nhập mới **đá phiên cũ**, **không gửi email**. Lần đăng nhập thành công mới thu hồi phiên cũ ngay lập tức. Thiết bị cũ nhận sự kiện WebSocket `session.revoked` và lỗi 401 `SESSION_REVOKED` với `reason: "NEW_LOGIN"`, frontend đưa về SCR02 kèm thông báo "Tài khoản đã đăng nhập ở thiết bị khác". Server vẫn ghi `security_event` để Admin tra cứu.
-- Giới hạn này là cấu hình `max_sessions_per_user = 1` (mục 3.7), có thể nâng sau mà không phải sửa API.
+**Quy tắc tối đa 3 thiết bị** (quyết định #5, vòng 2 #3, **sửa ở vòng 3 X1**): mỗi tài khoản có tối đa 3 phiên đồng thời. Khi đăng nhập trên thiết bị thứ 4, server **đá phiên có `last_active_at` cũ nhất**, **không gửi email** (`replaced_session` trong response là phiên bị đá). Thiết bị cũ nhận sự kiện WebSocket `session.revoked` và lỗi 401 `SESSION_REVOKED` với `reason: "NEW_LOGIN"`, frontend đưa về SCR02 kèm thông báo "Tài khoản đã đăng nhập ở thiết bị khác". Server vẫn ghi `security_event` để Admin tra cứu.
+- Giới hạn này là cấu hình `max_sessions_per_user = 3` (mục 3.7). Đăng nhập lại trên **cùng thiết bị** (trùng `device.fingerprint`) thay phiên cũ của thiết bị đó, không chiếm thêm chỗ.
 
 `POST /auth/refresh`: nếu phát hiện refresh token **đã dùng rồi bị dùng lại** (dấu hiệu bị đánh cắp) → thu hồi toàn bộ chuỗi phiên, ghi `security_event`, trả 401 `SESSION_REVOKED`.
 
@@ -202,7 +202,7 @@ Nhắc ôn tập: server tạo lịch gửi thông báo trong ứng dụng (và 
 | GET | `/me/sessions` | U | Danh sách phiên: thiết bị, trình duyệt, vị trí ước lượng, **IP đã che** (`113.xx.xx.xx`), `last_active_at`, `is_current` |
 | DELETE | `/me/sessions/{session_id}` | U (Chủ) | MD02 – đăng xuất 1 thiết bị |
 | DELETE | `/me/sessions?scope=others` | U | MD01 – đăng xuất tất cả thiết bị khác |
-| GET | `/me/login-history?limit=20` | U | ⚠️ GIẢ ĐỊNH: lịch sử đăng nhập gần đây. Với quy tắc 1 thiết bị, SCR11 chủ yếu hiển thị "Bạn chỉ đang đăng nhập ở thiết bị này" (frame `142:1872`) |
+| GET | `/me/login-history?limit=20` | U | Lịch sử đăng nhập gần đây (gồm cả phiên đã bị đá). **SCR11 giữ dạng danh sách tối đa 3 thiết bị đang đăng nhập** (vòng 3, X1 chọn phương án b). Frame `142:1872` dùng khi chỉ còn 1 thiết bị |
 
 ### 3.7 Quản trị người dùng, role & bảo mật (SCR12, SCR13, MD2)
 | Method | Path | Quyền | Màn hình | Mô tả |
@@ -218,7 +218,7 @@ Nhắc ôn tập: server tạo lịch gửi thông báo trong ứng dụng (và 
 | GET | `/admin/security/events?type=&from=&to=` | A | — | Sự kiện bảo mật: dùng lại refresh token, khóa đăng nhập, IP bị chặn, CAPTCHA… |
 | POST | `/admin/security/ip-blocks` | A | — | `{cidr, reason, expires_at}` chặn IP hoặc dải IP |
 | DELETE | `/admin/security/ip-blocks/{id}` | A | — | Gỡ chặn |
-| GET / PUT | `/admin/settings/security` | A | "Cài đặt" (chưa có màn) | `{max_sessions_per_user: 1, login_max_failures: 5, login_lock_minutes: 15, signup_per_ip: {window_minutes: 60, captcha_after: 3, block_after: 10}}` |
+| GET / PUT | `/admin/settings/security` | A | "Cài đặt" (chưa có màn) | `{max_sessions_per_user: 3, login_max_failures: 5, login_lock_minutes: 15, signup_per_ip: {window_minutes: 60, captcha_after: 3, block_after: 10}}` |
 
 > Các API bảo mật dành cho Admin ở trên **chưa có giao diện trong Figma**. Chúng vẫn bắt buộc phải có để đáp ứng yêu cầu bảo mật của hướng dẫn (mục 12, R5).
 
@@ -242,7 +242,8 @@ Các loại câu hỏi L/R: `MCQ_SINGLE`, `MCQ_MULTI`, `TFNG`, `YNNG`, `MATCHING
 |---|---|---|---|
 | GET | `/exams?q=&source=&status=&sort=&page=` | G/U | `status` là trạng thái riêng của người đang đăng nhập: `NOT_STARTED` \| `IN_PROGRESS` \| `COMPLETED` (DD02; khách bỏ qua). `sort`: `newest`\|`oldest`\|`title_asc`\|`title_desc` (DD03). Mỗi đề trả số câu/task/part của từng kỹ năng |
 | GET | `/exams/{id}` | G/U | Tiêu đề, `rating_avg`, `rating_count`, `published_at`, `attempt_count`, các kỹ năng (số part, số câu, thời lượng) và `my_progress_percent` |
-| PUT | `/exams/{id}/my-rating` | U | `{stars: 1..5}` (⚠️ GIẢ ĐỊNH: Figma có hiển thị "4.5 (1,000 votes)" nhưng chưa có UI chấm sao). Chỉ người đã nộp ít nhất 1 bài của đề mới được chấm |
+| PUT | `/exams/{id}/reviews/me` | U | `{stars: 1..5, comment?: ≤ 1000}` – màn nháp **SCR37b** (mở từ nút "★ Đánh giá đề thi" ở SCR34). Chỉ người đã nộp ít nhất 1 bài của đề mới được chấm. Mỗi người 1 đánh giá, sửa được |
+| GET | `/exams/{id}/reviews?page=` | G/U | Danh sách đánh giá công khai của đề |
 
 Khách xem được danh sách và chi tiết đề. Bấm "Làm bài" → yêu cầu đăng nhập (trang chủ ghi "Cần đăng nhập"). ⚠️ GIẢ ĐỊNH C07.
 
@@ -274,9 +275,11 @@ Khách xem được danh sách và chi tiết đề. Bấm "Làm bài" → yêu 
 | POST | `/attempts/{id}/sections/{skill}/finish` | Chủ | FULL_TEST: khóa kỹ năng hiện tại, chuyển sang kỹ năng tiếp theo |
 | POST | `/attempts/{id}/writing/{task_id}/handwriting` | Chủ | `{upload_ids: [...]}` (tối đa 4 ảnh/task ⚠️ GIẢ ĐỊNH) → tạo job **OCR** → `202 {ocr_job_id}` |
 | GET | `/attempts/{id}/writing/{task_id}/handwriting` | Chủ | `{status: PENDING\|DONE\|FAILED, text, confidence}`. Khi `DONE`, frontend đưa văn bản vào ô soạn thảo để người học **xem và sửa trước khi nộp** (⚠️ GIẢ ĐỊNH C04). Bản nộp chấm theo văn bản cuối cùng; ảnh gốc được lưu cùng bài làm |
-| PUT | `/attempts/{id}/speaking/{question_id}/recording` | Chủ | `{upload_id, duration_ms}`. **Câu hỏi ghi sẵn hiện trên màn hình, thí sinh ghi âm từng câu** (quyết định #8). Ghi lại đè bản cũ cho tới khi nộp |
+| PUT | `/attempts/{id}/speaking/{question_id}/recording` | Chủ | `{upload_id, duration_ms}`. **Chế độ `RECORDED` (mặc định): câu hỏi ghi sẵn hiện trên màn hình, thí sinh ghi âm từng câu** (quyết định #8). Ghi lại đè bản cũ cho tới khi nộp. Chế độ `LIVE_EXAMINER` (vòng 3, X4): xem ghi chú bên dưới |
 | POST | `/attempts/{id}/submit` | Chủ | MD05 → MD06. Cần `Idempotency-Key`. `202 {status: "GRADING" \| "GRADED"}` |
 | DELETE | `/attempts/{id}` | Chủ | Hủy lượt đang làm (chỉ khi `IN_PROGRESS`) |
+
+**Speaking trực tiếp với Examiner (vòng 3, X4 — ⚠️ CÒN MỞ, xem `06-round3-decisions.md` mục Q1):** chủ dự án chốt "câu hỏi ghi sẵn **hoặc** Speaking trực tiếp với Examiner nếu có". `POST /attempts` nhận thêm `speaking_mode: RECORDED | LIVE_EXAMINER`. `LIVE_EXAMINER` chỉ bật khi có lịch Examiner trống; khi không có thì frontend chỉ cho chọn `RECORDED`. Các API đặt lịch/phòng gọi **chưa được thiết kế** vì Examiner chưa có trong danh sách tác nhân của hướng dẫn.
 
 Bước kiểm tra tai nghe/micro và phòng chờ (SCR22 Speak – Default) chạy hoàn toàn ở client. Thời gian chuẩn bị và trả lời của từng câu lấy từ `parts[].timing` (Part 2: 1 phút chuẩn bị, 2 phút nói).
 
@@ -380,7 +383,7 @@ DELETE: Chủ xóa khi DRAFT/REJECTED; APPROVED → SCR31 xác nhận mạnh →
 | GET | `/contributions/{id}` | Chủ, M | Gồm `timeline` (Tạo nháp → Gửi duyệt → Bị từ chối · người duyệt · lý do) |
 | PATCH | `/contributions/{id}` | Chủ | Chỉ khi `DRAFT`/`REJECTED`. Cần `If-Match` |
 | POST | `/contributions/{id}/submit` | Chủ | "Gửi duyệt" / "Gửi duyệt lại". Bắt buộc `copyright_confirmed = true` |
-| POST | `/contributions/{id}/withdraw` | Chủ | Rút về nháp |
+| POST | `/contributions/{id}/withdraw` | Chủ | Rút về nháp (`PENDING → DRAFT`). UI: nút **"Rút về nháp"** trên dòng "Chờ duyệt" ở Đóng góp của tôi → MD13 xác nhận (vòng 3, X6). Nội dung đang bị Mod khóa mềm vẫn rút được; người duyệt nhận 409 khi bấm duyệt |
 | POST | `/contributions/{id}/revisions` | Chủ | Tạo bản sửa của nội dung đã duyệt |
 | DELETE | `/contributions/{id}` | Chủ, M | DRAFT/REJECTED: xóa. APPROVED: bắt buộc body `{"confirm_unpublish": true}` (checkbox SCR31) → `REMOVED` |
 
@@ -412,6 +415,7 @@ Kiểm tra trước khi duyệt `EXAM`/`QUESTION`: mọi câu đều phải có 
 | POST | `/mod/contributions/{id}/approve` | M | `{publish_at: null \| "2026-12-01T01:00:00Z", note_to_contributor?}` (SCR32 "Hiển thị ngay / Lên lịch hiển thị"). Sinh NT-04 |
 | POST | `/mod/contributions/{id}/reject` | M | `{reason_code, comment}` (SCR32). Sinh NT-05 |
 
+- **Phạm vi hàng chờ (vòng 3, X3):** Moderator chỉ thấy nội dung của Contributor. Admin thấy cả nội dung của Contributor và của Moderator (`meta.counts_by_author_role`). Gọi `approve/reject` sai phạm vi → 403 `CANNOT_REVIEW_OWN_LEVEL`.
 - `reason_code` ∈ `WRONG_ANSWER` \| `COPYRIGHT` \| `INAPPROPRIATE` \| `LOW_QUALITY` \| `DUPLICATE` \| `OTHER`. Đây là hợp của MD-03 và SCR32.
 - `comment` bắt buộc, dài 10–500 ký tự (gộp quy tắc của hai modal, mục B05).
 - Xử lý tranh chấp: hai Moderator cùng duyệt một nội dung → người sau nhận `409 INVALID_STATE`. Nội dung đang có người mở xem được "khóa mềm" 10 phút (`GET` trả `locked_by`).
@@ -495,16 +499,18 @@ Course ─┬─ Chapter (Chương 1: Tên chương)
 | PUT | `/courses/{id}/reviews/me` | U (đã đăng ký) | SCR37: `{stars, comment?}`. Mỗi người 1 đánh giá, công khai |
 | DELETE | `/courses/{id}/reviews/me` | U | |
 
-### 7.3 Quản lý khóa học — **Figma chưa có màn** (bản nháp đã tạo, mục 12)
+### 7.3 Quản lý khóa học — bản nháp SCR45 (danh sách), SCR40 / SCR40a–c (soạn), MD14 (xóa)
 Đường dẫn dùng chung cho cả hai nhóm. Quyền: **C** (chỉ khóa học của mình) và **M** (mọi khóa học).
-- Khi M tạo hoặc sửa: hiệu lực ngay.
-- Khi C tạo: `status = DRAFT`, phải gọi `POST /mod/courses/{id}/submit` để vào hàng chờ duyệt.
+- Khi **Admin** tạo hoặc sửa: hiệu lực ngay.
+- Khi **Moderator** tạo hoặc sửa: `status = DRAFT` → `submit` → hàng chờ, **chỉ Admin duyệt** (vòng 3, X3).
+- Khi C tạo: `status = DRAFT`, phải gọi `POST /mod/courses/{id}/submit` để vào hàng chờ, Mod hoặc Admin duyệt.
+- Contributor vào trình soạn khóa học từ SCR29, chip loại **"Khóa học"** (vòng 3, X7).
 - Khi C sửa khóa đã duyệt: tạo revision (giống 6.1). Bản đang hiển thị giữ nguyên tới khi revision được duyệt.
 - Duyệt/từ chối dùng chung API 6.4 (`/mod/contributions/{id}/approve|reject`), với `type = COURSE`.
 | Method | Path | Mô tả |
 |---|---|---|
 | POST / PATCH / DELETE | `/mod/courses`, `/mod/courses/{id}` | Tạo/sửa/xóa khóa học. `status: DRAFT\|PENDING\|PUBLISHED\|REJECTED\|ARCHIVED` |
-| POST | `/mod/courses/{id}/submit` · `/withdraw` | (C) Gửi duyệt / rút về nháp |
+| POST | `/mod/courses/{id}/submit` · `/withdraw` | (C, M) Gửi duyệt / rút về nháp |
 | POST / PATCH / DELETE | `/mod/courses/{id}/chapters[/{chapter_id}]` | Chương |
 | POST / PATCH / DELETE | `/mod/chapters/{chapter_id}/lessons[/{lesson_id}]` | Bài giảng (mọi loại) |
 | PUT | `/mod/courses/{id}/order` | `{chapters: [{id, lesson_ids: [...]}]}` sắp xếp lại |
@@ -520,6 +526,7 @@ Xóa khóa học đã có học viên → `ARCHIVED` (ẩn khỏi danh mục, h�
 
 | Method | Path | Quyền | Màn hình | Mô tả |
 |---|---|---|---|---|
+| GET | `/admin/overview` | M | SCR46 Tổng quan (nháp) | KPI hôm nay so với hôm qua (người dùng mới, người dùng hoạt động, bài nộp, lượt truy cập, bài chấm AI), biểu đồ bài nộp 8 tuần, tình trạng chấm AI, top 5 người học, **việc cần xử lý** `{pending_reviews, open_reports, role_requests}` theo phạm vi quyền |
 | GET | `/admin/reports/system?from=&to=&granularity=week\|month` | M | SCR28 | KPI kèm `delta_percent` so với kỳ trước, chuỗi thời gian, cơ cấu bài làm theo kỹ năng ("821 bài trong kỳ"), band trung bình theo kỹ năng |
 | GET | `/admin/reports/contributions?from=&to=&granularity=&type=&contributor_id=` | M | SCR26 | Tổng gửi/duyệt/từ chối/chờ theo tuần hoặc tháng, tỷ trọng theo loại, bảng xếp hạng người đóng góp (thứ hạng, đã gửi, tỷ lệ duyệt, hoạt động gần nhất), nội dung mới gửi |
 | GET | `/admin/reports/contributions/export?format=xlsx&…` | A | Nhật ký "Báo cáo nội dung đóng góp (Excel)" | Xuất Excel |
@@ -638,7 +645,7 @@ Mỗi job có `model_version` và được lưu lại để kiểm toán và ch�
 ### 11.2 Đăng nhập & phiên
 - Sai 5 lần theo cặp (tài khoản, IP) → khóa 15 phút (423).
 - Một IP sai > 20 lần/giờ trên nhiều tài khoản → bắt CAPTCHA (428) cho IP đó.
-- **1 phiên/tài khoản**: đăng nhập mới thu hồi phiên cũ, không gửi email (mục 3.2).
+- **Tối đa 3 phiên/tài khoản**: đăng nhập trên thiết bị thứ 4 thu hồi phiên cũ nhất, không gửi email (mục 3.2).
 - Refresh token xoay vòng, phát hiện dùng lại → thu hồi cả chuỗi phiên.
 - Phiên rảnh quá 30 ngày thì hết hạn. Thời hạn tuyệt đối 90 ngày.
 
@@ -680,7 +687,7 @@ Mỗi job có `model_version` và được lưu lại để kiểm toán và ch�
 | R1 | Ai tạo khóa học, bài giảng, video, flashcard | Mod/Admin tạo không cần duyệt. Contributor tạo được nhưng phải được Mod/Admin duyệt (mục 7) |
 | R2 | Bình luận forum | Có (mục 6.6) |
 | R3, R5 | Màn trình soạn đề có cấu trúc, màn bảo mật Admin | Đã tạo bản nháp SCR38, SCR39 trên Figma để chủ dự án xem (xem `03-figma-draft-screens.md`) |
-| R4 | Đăng nhập thiết bị thứ 2 | Đá phiên cũ, không gửi email (mục 3.2) |
+| R4 | Đăng nhập thiết bị mới khi đã đủ giới hạn | Đá phiên cũ (cũ nhất), không gửi email (mục 3.2). **Vòng 3: giới hạn nâng lên 3 thiết bị** |
 | R6 | Layout | Theo đa số Figma. **Đính chính (vòng 2):** không có màn nào dùng sidebar. Mọi màn đều dùng **header ngang**, chỉ khác **kiểu header**. Kiểu A (logo chữ "SUMMER BAND" + 6 mục chữ) có 27 màn. Kiểu B (logo icon, icon menu, ô tìm kiếm, tin nhắn, chuông, avatar + vai trò) có 15 màn người học và toàn bộ màn admin. → Người học trên desktop dùng **kiểu A** (đa số), đổi logo thành IELTS4U. Admin dùng kiểu B. **Web điện thoại: sidebar thu gọn (drawer ☰)** cho cả hai |
 
 ### 12.2 Các mục chưa được trả lời — **đang áp dụng theo đề xuất**
@@ -712,3 +719,17 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 ### 12.3 Thiết kế bổ sung
 - Đã có bản nháp: SCR38–SCR43, SCR33 có nút Xóa và MD09 (xem `03-figma-draft-screens.md`).
 - Header người học mới (logo IELTS4U + mục Diễn đàn) đã được duyệt ngày 28/11/2026.
+- Vòng 3 (28/11/2026): SCR45, SCR46, SCR40a–c, SCR37b, DD08, DD09, DD10, MD06b, MD10, MD11, MD13, MD14 và 4 màn mobile M01–M03 (xem `06-round3-decisions.md`).
+
+### 12.4 Đã chốt (vòng 3 — 28/11/2026)
+| ID | Nội dung | Quyết định | Ảnh hưởng API |
+|---|---|---|---|
+| X1 | Số thiết bị | Tối đa **3 thiết bị** đồng thời. SCR11 giữ danh sách thiết bị (phương án b) | `max_sessions_per_user = 3`, thiết bị thứ 4 đá phiên cũ nhất (3.2, 3.6, 11.2) |
+| X2 | Header | Mọi màn người học dùng **kiểu A**. "A-IELTS" là chatbot AI → chỉ còn **nút nổi góc dưới phải** | Không đổi |
+| X3 | Nội dung do Mod tạo | **Phải được Admin duyệt** | Ma trận duyệt (mục 2), phạm vi hàng chờ (6.4), khóa học (7.3) |
+| X4 | Speaking | Câu hỏi ghi sẵn, **hoặc** Speaking trực tiếp với Examiner nếu có | `speaking_mode` (4.4). Phần LIVE còn câu hỏi mở |
+| X5 | Mobile | Suy quy tắc từ desktop rồi dựng nháp | Không đổi |
+| X6 | Rút nội dung | "Rút về Nháp" | `POST /contributions/{id}/withdraw` (6.2) |
+| X7 | Contributor tạo khóa học | Thêm loại "Khóa học" ở SCR29 | `type = COURSE` (6.1, 7.3) |
+| X8 | MD-03/MD-07 trùng SCR32 | Đã giải thích, chờ chủ dự án chọn | — |
+| X9 | Chuyên mục "Thảo luận" | Đã chỉ vị trí, chờ chủ dự án kiểm tra | `posts.category` |

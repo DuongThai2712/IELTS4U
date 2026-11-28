@@ -66,10 +66,13 @@
 ## 6. ⚠️ Lỗ hổng thiết kế phát hiện khi kéo luồng (cần chủ dự án quyết)
 1. ~~Không có "Trang chủ" sau khi đăng nhập~~ → **đã giải quyết** bằng SCR44. Đăng nhập, SCR06 và mục "Trang chủ" ở header đều trỏ về SCR44.
 2. ~~SCR-18 không có tab "Đã gửi"~~ → **đã giải quyết** bằng bản nháp tab Đã gửi. Tab "Đã gửi (1)" ở SCR-18 → tab mới → "Thu hồi" → MD-08.
-3. **Admin "Tổng quan" không có màn.**
-4. **Bộ lọc thời gian SCR33** vẫn trỏ vào khung ghi chú "Frame 246" (chưa có màn chọn lịch).
-5. **MD06 (Nộp bài thành công) dùng chung** cho mọi kiểu nộp nên luôn đi tới SCR34. Màn "SCR25 – kết quả sau khi luyện tập" (Writing practice) chưa có điểm vào riêng.
-6. **Icon tin nhắn ở header kiểu B** chưa nhận diện được để nối sang Hộp thư.
+3. ~~Admin "Tổng quan" không có màn~~ → **đã giải quyết (vòng 3)** bằng SCR46.
+4. ~~Bộ lọc thời gian SCR33 trỏ vào khung ghi chú~~ → **đã giải quyết (vòng 3)** bằng DD08.
+5. **(Vòng 3: đã có MD06b cho chế độ Luyện tập, xem `06` Q5)** MD06 (Nộp bài thành công) dùng chung cho mọi kiểu nộp nên luôn đi tới SCR34. Màn "SCR25 – kết quả sau khi luyện tập" (Writing practice) chưa có điểm vào riêng.
+6. ~~Icon tin nhắn chưa nối~~ → **đã giải quyết (vòng 3)**: header A có icon tin nhắn → SCR-19.
 7. Nền mờ phía sau các popup mới (MD09, MD-04…): Plugin API không chỉnh được thuộc tính "overlay background", nên nếu muốn có nền mờ thì cần bật thủ công trong Figma.
 
 Các liên kết trỏ về chính màn đang đứng (ví dụ tab "Hồ sơ" trên màn Hồ sơ) bị Figma từ chối và được bỏ qua. Điều này đúng, vì tab đang chọn không cần liên kết.
+
+## 7. Vòng 3
+Các liên kết mới (menu tài khoản, Tổng quan, menu Nội dung, quản lý khóa học, trình soạn bài, lịch, đánh giá đề, báo cáo vi phạm, rút về nháp, mobile và mục C của `05`) được liệt kê ở [`06-round3-decisions.md`](06-round3-decisions.md) mục 7.
