@@ -732,7 +732,7 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | X5 | Mobile | Suy quy tắc từ desktop rồi dựng nháp | Không đổi |
 | X6 | Rút nội dung | "Rút về Nháp" | `POST /contributions/{id}/withdraw` (6.2) |
 | X7 | Contributor tạo khóa học | Thêm loại "Khóa học" ở SCR29 | `type = COURSE` (6.1, 7.3) |
-| X8 | MD-03/MD-07 và SCR32 | Theo chỉnh sửa của chủ dự án: SCR32 Phê duyệt → MD-07 xác nhận cuối. MD-03 chờ chốt (Q10, `06`) | Không đổi (6.4) |
+| X8 | MD-03/MD-07 và SCR32 | Theo chỉnh sửa của chủ dự án: SCR32 Phê duyệt → MD-07 xác nhận cuối. **MD-03 đã bỏ** (vòng 7). Từ chối chỉ dùng SCR32 | Không đổi (6.4) |
 | X9 | Chuyên mục "Thảo luận" | **Giữ** | `posts.category`: `ANNOUNCEMENT`\|`TIPS`\|`NEWS`\|`DISCUSSION` |
 | Q2 | Đóng góp của tôi | Chỉ hiện nội dung của chính Contributor | `GET /me/contributions` luôn lọc theo người gọi |
 | Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | — |

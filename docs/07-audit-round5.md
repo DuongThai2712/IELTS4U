@@ -66,3 +66,11 @@ Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ t
 | ID | Mức | Mâu thuẫn | Phương án |
 |---|---|---|---|
 | E1 | 🟠 | Vòng 6 chốt "SCR01 chỉ hiển thị khi chưa đăng nhập". SCR01 chỉ có Đăng nhập / Đăng kí, **không có lối xem đề thi, khóa học, diễn đàn**. Trong khi đó API đang áp mục 12.2 #10 (C07): **khách xem được** danh sách và chi tiết đề, khóa học, bài đăng (quyền `G`) | (a) Khách **chỉ thấy SCR01**, mọi màn khác bắt đăng nhập → đổi quyền `G` thành `U` cho `/exams`, `/courses`, `/posts`, `/search`. Hoặc (b) giữ quyền xem cho khách → cần thêm lối vào (ví dụ các khối trên SCR01 bấm được, hoặc thanh điều hướng rút gọn cho khách) |
+
+## F. Vòng 7 (28/11/2026)
+- **MD-03 · Từ chối nội dung** (`145:604`): chủ dự án quyết **bỏ**. Đã xóa khỏi Figma (không màn nào trỏ tới, khôi phục được bằng Version history).
+- Luồng kiểm duyệt cuối cùng:
+  - Từ chối: SCR-15 → **SCR32 Từ chối** (lý do chính và nhận xét) → hàng chờ.
+  - Duyệt: SCR-15 → **SCR32 Phê duyệt** → **MD-07 xác nhận** → hàng chờ.
+- `reason_code` trong API (`02` mục 6.4) vẫn giữ là hợp của hai danh sách cũ. Danh sách hiển thị trên UI theo SCR32.
+- Còn mở: **Q1** (Speaking với Examiner) và **E1** (khách xem được gì).
