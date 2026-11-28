@@ -9,13 +9,14 @@
 |---|---|---|
 | Frame có liên kết | 34 / 140 | **120 / 140** (20 frame còn lại là dropdown, component, bảng màu, ghi chú — không cần liên kết) |
 | Tổng liên kết | 71 (đa số là đổi trạng thái ô nhập) | **767** |
-| Điểm bắt đầu luồng | 2 (Dashboard, Hồ sơ — không theo hành trình người dùng) | **10** (bảng mục 2) |
+| Điểm bắt đầu luồng | 2 (Dashboard, Hồ sơ — không theo hành trình người dùng) | **11** (bảng mục 2) |
 
 ## 2. Điểm bắt đầu luồng (Flow starting points)
 
 | # | Tên luồng | Bắt đầu tại |
 |---|---|---|
 | 1 | Khách → Đăng ký / Đăng nhập | Trang chủ · Chưa đăng nhập |
+| 1b | Người học đã đăng nhập – Trang chủ | SCR44 (bản nháp) |
 | 2 | Quên mật khẩu | SCR07 |
 | 3 | Thi thử → Nộp bài → Kết quả | SCR21 |
 | 4 | Khóa học → Bài học → Flashcard | SCR35 |
@@ -33,7 +34,7 @@
 
 ## 4. Các luồng chi tiết
 
-**Xác thực:** Trang chủ khách / SCR01 → SCR02 Đăng nhập → (nút Đăng nhập) Loading → *(sau 1,5 giây)* màn sau đăng nhập ⚠️. SCR02 ↔ SCR03 Đăng ký → SCR04 Kiểm tra email → Gửi lại (đếm ngược) / Đổi email / Quay lại. EM01 "Xác thực email" → SCR05 Thành công → *(3 giây hoặc Tiếp tục)* SCR06 Mục tiêu → Bắt đầu / Bỏ qua. SCR05 Thất bại → gửi lại. SCR02 "Chưa xác thực" → Gửi lại email.
+**Xác thực:** Trang chủ khách / SCR01 → SCR02 Đăng nhập → (nút Đăng nhập) Loading → *(sau 1,5 giây)* **SCR44 Trang chủ**. SCR02 ↔ SCR03 Đăng ký → SCR04 Kiểm tra email → Gửi lại (đếm ngược) / Đổi email / Quay lại. EM01 "Xác thực email" → SCR05 Thành công → *(3 giây hoặc Tiếp tục)* SCR06 Mục tiêu → Bắt đầu / Bỏ qua. SCR05 Thất bại → gửi lại. SCR02 "Chưa xác thực" → Gửi lại email.
 
 **Quên mật khẩu:** SCR07 → Gửi liên kết → Đã gửi → Quay lại đăng nhập. EM02 → SCR08 → Đặt lại → SCR02. SCR08 hết hạn → Yêu cầu liên kết mới → SCR07.
 
@@ -63,8 +64,8 @@
 | AI Assistant – nút đóng | Điều hướng sang SCR09 | Đóng popup |
 
 ## 6. ⚠️ Lỗ hổng thiết kế phát hiện khi kéo luồng (cần chủ dự án quyết)
-1. **Không có "Trang chủ" sau khi đăng nhập.** Trang chủ hiện có chỉ dành cho khách. Đang **tạm** chuyển tới SCR21 (Thi thử) sau đăng nhập và sau SCR06; mục "Trang chủ" ở header chưa có liên kết.
-2. **SCR-18 không có tab "Đã gửi" riêng.** Hai frame SCR-18 giống nhau, đều hiện tab "Đã nhận". Vì vậy MD-08 (Thu hồi lời mời) **không có điểm vào**.
+1. ~~Không có "Trang chủ" sau khi đăng nhập~~ → **đã giải quyết** bằng SCR44. Đăng nhập, SCR06 và mục "Trang chủ" ở header đều trỏ về SCR44.
+2. ~~SCR-18 không có tab "Đã gửi"~~ → **đã giải quyết** bằng bản nháp tab Đã gửi. Tab "Đã gửi (1)" ở SCR-18 → tab mới → "Thu hồi" → MD-08.
 3. **Admin "Tổng quan" không có màn.**
 4. **Bộ lọc thời gian SCR33** vẫn trỏ vào khung ghi chú "Frame 246" (chưa có màn chọn lịch).
 5. **MD06 (Nộp bài thành công) dùng chung** cho mọi kiểu nộp nên luôn đi tới SCR34. Màn "SCR25 – kết quả sau khi luyện tập" (Writing practice) chưa có điểm vào riêng.

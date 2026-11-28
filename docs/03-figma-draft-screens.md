@@ -5,6 +5,42 @@
 - Cách dựng: **nhân bản khung SCR27** (header "Quản trị", nền `#F7F0DD`, font Be Vietnam Pro), rồi thay phần nội dung. Nút dùng instance của component `Button` (`46:269`). Màu lấy đúng bảng màu trong file: chính `#C47F2C`, viền `#F2C282`, chữ phụ `#8A8980`.
 - Trạng thái: **chờ chủ dự án duyệt**. Chưa được coi là thiết kế chuẩn để code cho tới khi được duyệt.
 
+## ⚠️ Quy tắc đồng bộ thiết kế (bắt buộc, theo phản hồi của chủ dự án ngày 28/11/2026)
+Bản nháp **không được tự thiết kế**, mà phải đồng bộ đúng như các màn gốc:
+1. **Ưu tiên nhân bản khối có sẵn** (thẻ, bảng, tab, nút, modal) từ màn gốc rồi chỉ thay chữ. Chỉ tự dựng khi file không có khối tương đương, và khi đó vẫn phải theo các quy tắc dưới.
+2. **Chữ ở màn người học** dùng đúng 7 text style của file:
+
+| Style | Thông số |
+|---|---|
+| Heading1 | Bold 40 |
+| Heading2 | SemiBold 32 |
+| Heading3 | SemiBold 20 |
+| Body1 | Light 20 |
+| Body2 | Light 16 |
+| Caption | Light 14 |
+| Label | Medium 18 |
+
+3. **Chữ ở màn quản trị** dùng đúng bộ cỡ của SCR27 / SCR-14:
+
+| Vai trò | Thông số |
+|---|---|
+| Tiêu đề trang | Bold 32 |
+| Đường dẫn | Regular 12 |
+| Mô tả | Regular 14 |
+| Tiêu đề thẻ | SemiBold 18 |
+| Nhãn trường | SemiBold 14 |
+| Đầu bảng | Bold 13 |
+| Nội dung bảng | Regular 13 / SemiBold 13 |
+| Nhãn trạng thái | Medium 13 |
+| Nút nhỏ | Medium 12 |
+| Ô nhập | Regular 16 |
+| Thẻ chỉ số | Light 25 / Light 40 (thẻ đang chọn SemiBold) |
+
+4. **Thanh điều hướng giữ nguyên thông số gốc.** Kiểu A: Bold 25, giãn đều trong khung 887px, gạch chân 103px. Thay đổi đã duyệt: logo IELTS4U và thêm mục "Diễn đàn" (vẫn vừa khung ở cỡ 25). Màn nhân bản từ màn dùng header kiểu B (Bạn bè, Hộp thư…) thì giữ nguyên header kiểu B.
+5. Chỉ dùng màu đã có trong file.
+
+Lần sửa ngày 28/11/2026: trả nav của SCR41/42/43/SCR33-nháp về Bold 25 giãn đều. Chuyển 153 đoạn chữ ở màn người học sang text style và 296 đoạn chữ ở màn quản trị sang bộ cỡ admin. Thay khối chỉ số SCR39 bằng bản nhân bản khối chỉ số của SCR27.
+
 ## SCR38 · Soạn đề có cấu trúc (Moderator) — node `2004:372`
 Giải quyết mục R3 (quyết định #3: Moderator nhập tay / AI phân giải / form có cấu trúc).
 
@@ -90,5 +126,28 @@ Nhân bản SCR33 gốc (không sửa frame gốc), dùng header mới.
 Nhân bản MD-04 (cùng kiểu modal xác nhận). Tiêu đề "Xóa bài làm này?", mô tả tên đề, ngày làm, band và hậu quả. Nút "Hủy" (Secondary) và "Xóa bài làm" (Danger).
 Sau khi xóa: toast "✓ Đã xóa bài làm khỏi lịch sử" (node `2014:543`).
 
+### SCR44 · Trang chủ (đã đăng nhập) — node `2024:397`
+Ghép hoàn toàn từ khối gốc, chỉ thay chữ:
+
+| Khối | Nguồn |
+|---|---|
+| Khung, header, banner hero, tiêu đề mục, 3 thẻ đề | SCR21 |
+| 3 thẻ Tổng bài / Điểm TB / Điểm cao nhất | SCR33 |
+| "Gợi ý luyện tập", "Mục tiêu của bạn" | SCR24 |
+| Thẻ khóa học | SCR35 |
+
+Header kiểu A đã duyệt, mục "Trang chủ" đang chọn. Liên kết:
+- Hero → Thi thử.
+- Gợi ý → làm Writing.
+- Mục tiêu → SCR10.
+- Đề → SCR22.
+- Khóa học → SCR36.
+
+Đây là **trang đích sau đăng nhập và sau SCR06**. Mục "Trang chủ" trên header mọi màn người học trỏ về đây.
+
+### SCR-18 · Lời mời kết bạn · Đã gửi — node `2024:672`
+Nhân bản SCR-18. Gạch chân và kiểu chữ "đang chọn" chuyển sang tab "Đã gửi (1)" theo đúng cấu trúc tab gốc. Một hàng lời mời đã gửi, bỏ nút "Chấp nhận", và nút `btn-tu-choi` gốc đổi thành **"Thu hồi"** → MD-08 → "Thu hồi" quay về tab này.
+
 ## Màn còn thiếu
-- Không còn. Mọi chức năng trong hướng dẫn đều đã có màn (gốc hoặc bản nháp).
+- Admin "Tổng quan".
+- Màn chọn lịch cho bộ lọc thời gian SCR33.
