@@ -60,3 +60,19 @@
 | D01 | 🔴 | Hướng dẫn yêu cầu đẩy docs lên nhánh **`docs`**, nhưng phiên làm việc này chỉ được phép push lên nhánh `claude/admiring-darwin-15i8qm`. Cần bạn xác nhận cho phép tạo & push nhánh `docs`. |
 | D02 | 🟡 | "Giới hạn context 500k token rồi tự compact": việc compact do hệ thống tự quyết, tôi không cấu hình được ngưỡng; tôi sẽ chủ động ghi tiến độ vào docs để không mất ngữ cảnh. |
 | D03 | 🟡 | Hướng dẫn đánh số Module 1, 2, **5, 6, 7** — thiếu Module 3, 4. Có module nào bị thiếu (vd. Khóa học/Flashcard, AI)? |
+
+---
+
+## E. Quyết định của chủ dự án (28/11/2026)
+
+| # | Mục | Quyết định |
+|---|---|---|
+| 1 | A01 | Flashcard tích hợp vào học liệu (một loại bài học trong khóa học). *Còn mở: ai tạo khóa học → R1 trong `02-api-specification.md`* |
+| 2 | A02 | "Bài đăng" chính là Forum |
+| 3 | A03 | Dùng cả 3 cách: Moderator nhập tay, AI đọc tệp rồi phân giải, hoặc form có cấu trúc ngay từ đầu |
+| 4 | A04 | Contributor giống hệt Learner, chỉ thêm quyền đăng bài. Không có luồng xin làm Contributor |
+| 5 | A05 | Tối đa **1 thiết bị/tài khoản**. "Nhiều tài khoản bất thường" = 1 IP tạo nhiều tài khoản trong thời gian ngắn. *Còn mở: đá phiên cũ hay chặn phiên mới → R4* |
+| 6 | B01 | Tên thương hiệu: **IELTS4U**. *Còn mở: layout (B02) → R6* |
+| 7 | B03 | Được thay placeholder bằng dữ liệu thật |
+| 8 | C01 | Speaking: câu hỏi ghi sẵn trên màn hình, thí sinh ghi âm rồi nộp, AI chấm theo câu trả lời |
+| 9 | D01 | Đồng ý tạo và push nhánh `docs` |

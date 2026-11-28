@@ -1,0 +1,7 @@
+# IELTS4U — Tài liệu dự án
+
+| # | Tài liệu | Nội dung |
+|---|---|---|
+| 0 | [`../CLAUDE.md`](../CLAUDE.md) | Hướng dẫn chung (IS207), bắt buộc cho mọi công việc |
+| 1 | [`01-figma-vs-instruction-conflicts.md`](01-figma-vs-instruction-conflicts.md) | Đối chiếu Figma với hướng dẫn: mâu thuẫn, điểm mơ hồ và quyết định |
+| 2 | [`02-api-specification.md`](02-api-specification.md) | Đặc tả danh sách API v1 (REST + WebSocket + hợp đồng AI Service) |
