@@ -275,11 +275,11 @@ Các loại câu hỏi L/R: `MCQ_SINGLE`, `MCQ_MULTI`, `TFNG`, `YNNG`, `MATCHING
 | POST | `/attempts/{id}/sections/{skill}/finish` | Chủ | FULL_TEST: khóa kỹ năng hiện tại, chuyển sang kỹ năng tiếp theo |
 | POST | `/attempts/{id}/writing/{task_id}/handwriting` | Chủ | `{upload_ids: [...]}` (tối đa 4 ảnh/task ⚠️ GIẢ ĐỊNH) → tạo job **OCR** → `202 {ocr_job_id}` |
 | GET | `/attempts/{id}/writing/{task_id}/handwriting` | Chủ | `{status: PENDING\|DONE\|FAILED, text, confidence}`. Khi `DONE`, frontend đưa văn bản vào ô soạn thảo để người học **xem và sửa trước khi nộp** (⚠️ GIẢ ĐỊNH C04). Bản nộp chấm theo văn bản cuối cùng; ảnh gốc được lưu cùng bài làm |
-| PUT | `/attempts/{id}/speaking/{question_id}/recording` | Chủ | `{upload_id, duration_ms}`. **Chế độ `RECORDED` (mặc định): câu hỏi ghi sẵn hiện trên màn hình, thí sinh ghi âm từng câu** (quyết định #8). Ghi lại đè bản cũ cho tới khi nộp. Chế độ `LIVE_EXAMINER` (vòng 3, X4): xem ghi chú bên dưới |
+| PUT | `/attempts/{id}/speaking/{question_id}/recording` | Chủ | `{upload_id, duration_ms}`. **Chế độ `RECORDED` (mặc định): câu hỏi ghi sẵn hiện trên màn hình, thí sinh ghi âm từng câu** (quyết định #8). Ghi lại đè bản cũ cho tới khi nộp. Đây là **chế độ Speaking duy nhất** (vòng 9: bỏ Speaking trực tiếp với Examiner) |
 | POST | `/attempts/{id}/submit` | Chủ | MD05 → MD06. Cần `Idempotency-Key`. `202 {status: "GRADING" \| "GRADED"}` |
 | DELETE | `/attempts/{id}` | Chủ | Hủy lượt đang làm (chỉ khi `IN_PROGRESS`) |
 
-**Speaking trực tiếp với Examiner (vòng 3, X4 — ⚠️ CÒN MỞ, xem `06-round3-decisions.md` mục Q1):** chủ dự án chốt "câu hỏi ghi sẵn **hoặc** Speaking trực tiếp với Examiner nếu có". `POST /attempts` nhận thêm `speaking_mode: RECORDED | LIVE_EXAMINER`. `LIVE_EXAMINER` chỉ bật khi có lịch Examiner trống; khi không có thì frontend chỉ cho chọn `RECORDED`. Các API đặt lịch/phòng gọi **chưa được thiết kế** vì Examiner chưa có trong danh sách tác nhân của hướng dẫn.
+**Speaking trực tiếp với Examiner: ĐÃ BỎ (vòng 9).** Không có `speaking_mode`, không có vai trò Examiner, không có API đặt lịch hay phòng gọi. Speaking luôn là câu hỏi ghi sẵn + ghi âm + AI chấm (AI_STT → AI_GRADE_SPEAKING).
 
 Bước kiểm tra tai nghe/micro và phòng chờ (SCR22 Speak – Default) chạy hoàn toàn ở client. Thời gian chuẩn bị và trả lời của từng câu lấy từ `parts[].timing` (Part 2: 1 phút chuẩn bị, 2 phút nói).
 
@@ -728,7 +728,7 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | X1 | Số thiết bị | Tối đa **3 thiết bị** đồng thời. SCR11 giữ danh sách thiết bị (phương án b) | `max_sessions_per_user = 3`, thiết bị thứ 4 đá phiên cũ nhất (3.2, 3.6, 11.2) |
 | X2 | Header | Mọi màn người học dùng **kiểu A**. "A-IELTS" là chatbot AI → chỉ còn **nút nổi góc dưới phải** | Không đổi |
 | X3 | Nội dung do Mod tạo | **Phải được Admin duyệt** | Ma trận duyệt (mục 2), phạm vi hàng chờ (6.4), khóa học (7.3) |
-| X4 | Speaking | Câu hỏi ghi sẵn, **hoặc** Speaking trực tiếp với Examiner nếu có | `speaking_mode` (4.4). Phần LIVE còn câu hỏi mở |
+| X4 | Speaking | ~~hoặc trực tiếp với Examiner~~ → **vòng 9: chỉ câu hỏi ghi sẵn**, bỏ hẳn Examiner | Không có `speaking_mode` (4.4) |
 | X5 | Mobile | Suy quy tắc từ desktop rồi dựng nháp | Không đổi |
 | X6 | Rút nội dung | "Rút về Nháp" | `POST /contributions/{id}/withdraw` (6.2) |
 | X7 | Contributor tạo khóa học | Thêm loại "Khóa học" ở SCR29 | `type = COURSE` (6.1, 7.3) |

@@ -99,3 +99,18 @@ Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ t
 | G10 | Dựng thử | Thêm link **"← Về trang chủ"** (clone kiểu chữ "← Quay lại khóa học" của SCR37), canh phải ngang logo. Logo bấm được → SCR01. Áp dụng cho 20 màn xác thực: SCR02 ×6, SCR03 ×3, SCR04 ×4, SCR05 ×2, SCR07 ×3, SCR08 ×2. **Không** áp cho SCR06 Mục tiêu học tập vì lúc đó người dùng đã đăng nhập |
 
 Còn mở: **Q1** (Speaking với Examiner) và **G9** (các trang ở footer SCR01).
+
+## I. Vòng 9 (28/11/2026)
+- **Q1:** chủ dự án quyết **bỏ Speaking trực tiếp với Examiner**. Speaking chỉ còn một cách: câu hỏi ghi sẵn trên màn hình, thí sinh ghi âm từng câu rồi nộp, AI chấm (đúng quyết định #8).
+- `02` mục 4.4: bỏ `speaking_mode` và `LIVE_EXAMINER`, bỏ ghi chú về API đặt lịch Examiner.
+
+**⚠️ Mâu thuẫn phát sinh (X4 quay lại):** chữ trên Figma vẫn mô tả một giám khảo thật. Đề xuất sửa chữ, **giữ nguyên bố cục**:
+
+| Node | Màn | Chữ hiện tại | Đề xuất |
+|---|---|---|---|
+| `232:1215`, `237:376` | SCR22 Speak – Default, Đã check | "Waiting room" | "Chuẩn bị phần thi Nói" |
+| `232:1217` | SCR22 Speak – Default | "You are in the waiting room now. The examiner will enter the…" | "Kiểm tra micro và tai nghe. Câu hỏi sẽ hiện trên màn hình; bạn ghi âm câu trả lời cho từng câu." |
+| `237:378` | SCR22 Speak – Đã check | "The examiner has entered the meeting. You are being connected…" | "Thiết bị đã sẵn sàng. Bấm Bắt đầu để nhận câu hỏi đầu tiên." |
+| `237:517`, `237:554`, `237:633` | SCR22 Speak – Part 1/2/3 | Khung "Ảnh người phỏng vấn giả lập" | Đổi thành khung hiển thị **câu hỏi**, hoặc giữ làm hình minh họa tĩnh và ghi rõ "Câu hỏi được đọc tự động" |
+
+Còn mở: **G9** và chờ duyệt bảng sửa chữ trên.
