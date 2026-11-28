@@ -710,5 +710,5 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | 20 | D03 | Thiếu Module 3, 4 | Giữ nguyên đánh số của hướng dẫn. Khóa học/flashcard xếp vào M2, AI xếp vào mục 10 | — |
 
 ### 12.3 Thiết kế bổ sung
-- Đã có bản nháp (chờ duyệt): SCR38–SCR43 (xem `03-figma-draft-screens.md`).
-- Còn thiếu: nút xóa bài làm ở SCR33 (12.2 #1).
+- Đã có bản nháp: SCR38–SCR43, SCR33 có nút Xóa và MD09 (xem `03-figma-draft-screens.md`).
+- Header người học mới (logo IELTS4U + mục Diễn đàn) đã được duyệt ngày 28/11/2026.

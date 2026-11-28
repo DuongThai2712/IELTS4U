@@ -76,9 +76,19 @@ Nhân bản SCR36 (giữ cột "Danh sách bài học", thay vùng video).
 - 4 nút mức nhớ: Học lại / Khó / Tốt / Dễ, kèm khoảng ôn lại và phím tắt 1–4. Nút "Bài tiếp theo" giữ nguyên.
 - API: `POST /lessons/{id}/flashcards/review` (`AGAIN|HARD|GOOD|EASY`), `GET /me/flashcards/due`.
 
-### Thay đổi header người học trong các bản nháp — **cần chủ dự án xác nhận**
+### Header người học mới — **ĐÃ DUYỆT (28/11/2026)**, áp dụng cho mọi màn người học
 1. Logo chữ "SUMMER BAND" → **"IELTS4U"** (quyết định #6).
 2. Thêm mục **"Diễn đàn"** vào nav (sau "Khóa học"). Để vừa chỗ: cỡ chữ nav 25 → 22, khoảng cách 23 → 26 (căn trái thay vì giãn đều).
 
+### SCR33 · Lịch sử bài thi – có nút Xóa — node `2014:390`
+Nhân bản SCR33 gốc (không sửa frame gốc), dùng header mới.
+- Mỗi hàng bài làm có thêm nút icon thùng rác 60×60, cùng chiều cao với "Xem kết quả" / "Làm lại". Màu lấy từ biến thể **Danger** của hệ thống nút: nền `#FDE2E2`, viền `#F3C7C7`, icon `#B91C1C`. Có tooltip "Xóa bài làm" khi hover.
+- Để vừa hàng (bề rộng cố định 1265): hai nút cũ thu từ 171 xuống 150px, khoảng cách cột từ 79 xuống 36.
+- API: `DELETE /me/attempts/{id}` (xóa mềm; tệp ghi âm/ảnh/bài viết xóa vĩnh viễn sau 30 ngày).
+
+### MD09 · Xác nhận xóa bài làm — node `2014:535`
+Nhân bản MD-04 (cùng kiểu modal xác nhận). Tiêu đề "Xóa bài làm này?", mô tả tên đề, ngày làm, band và hậu quả. Nút "Hủy" (Secondary) và "Xóa bài làm" (Danger).
+Sau khi xóa: toast "✓ Đã xóa bài làm khỏi lịch sử" (node `2014:543`).
+
 ## Màn còn thiếu
-- Nút "Xóa" bài làm ở SCR33.
+- Không còn. Mọi chức năng trong hướng dẫn đều đã có màn (gốc hoặc bản nháp).
