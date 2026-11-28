@@ -114,3 +114,18 @@ Còn mở: **Q1** (Speaking với Examiner) và **G9** (các trang ở footer SC
 | `237:517`, `237:554`, `237:633` | SCR22 Speak – Part 1/2/3 | Khung "Ảnh người phỏng vấn giả lập" | Đổi thành khung hiển thị **câu hỏi**, hoặc giữ làm hình minh họa tĩnh và ghi rõ "Câu hỏi được đọc tự động" |
 
 Còn mở: **G9** và chờ duyệt bảng sửa chữ trên.
+
+## J. Vòng 10 (28/11/2026): sửa chữ Speaking
+Chủ dự án duyệt bảng ở mục I và chọn **đổi khung ảnh thành khung câu hỏi**. Đã sửa trên Figma, bố cục giữ nguyên:
+
+| Node | Chữ mới |
+|---|---|
+| `232:1215`, `237:376` | "Chuẩn bị phần thi Nói" |
+| `232:1217` | "Kiểm tra micro và tai nghe. Câu hỏi sẽ hiện trên màn hình; bạn ghi âm câu trả lời cho từng câu." |
+| `237:378` | "Thiết bị đã sẵn sàng. Bấm “I’m ready, go now!” để nhận câu hỏi đầu tiên." (theo đúng nhãn nút có sẵn) |
+| `237:517` Part 1 | Khung câu hỏi: "Câu 1/5 · Do you work or are you a student?" |
+| `237:554` Part 2 | Khung câu hỏi: "Câu hỏi được đọc tự động. Bạn có 1 phút chuẩn bị và 2 phút để nói." (khung "Đề bài" và gợi ý bên phải giữ nguyên) |
+| `237:633` Part 3 | Khung câu hỏi: "Câu 1/4 · Why do people read less nowadays?" |
+
+Câu hỏi mẫu là dữ liệu minh họa. Khi code, nội dung lấy từ `parts[].questions` của đề. Số thứ tự "Câu x/n" lấy từ `question_count`.
+Còn mở: **G9** (các trang ở footer SCR01).
