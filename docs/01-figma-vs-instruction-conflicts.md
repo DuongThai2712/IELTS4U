@@ -71,7 +71,7 @@
 | 2 | A02 | "Bài đăng" chính là Forum |
 | 3 | A03 | Dùng cả 3 cách: Moderator nhập tay, AI đọc tệp rồi phân giải, hoặc form có cấu trúc ngay từ đầu |
 | 4 | A04 | Contributor giống hệt Learner, chỉ thêm quyền đăng bài. Không có luồng xin làm Contributor |
-| 5 | A05 | Tối đa **1 thiết bị/tài khoản**. "Nhiều tài khoản bất thường" = 1 IP tạo nhiều tài khoản trong thời gian ngắn. *Còn mở: đá phiên cũ hay chặn phiên mới → R4* |
+| 5 | A05 | ~~Tối đa 1 thiết bị/tài khoản~~ → **vòng 3 (X1): tối đa 3 thiết bị**. "Nhiều tài khoản bất thường" = 1 IP tạo nhiều tài khoản trong thời gian ngắn. *Còn mở: đá phiên cũ hay chặn phiên mới → R4* |
 | 6 | B01 | Tên thương hiệu: **IELTS4U**. *Còn mở: layout (B02) → R6* |
 | 7 | B03 | Được thay placeholder bằng dữ liệu thật |
 | 8 | C01 | Speaking: câu hỏi ghi sẵn trên màn hình, thí sinh ghi âm rồi nộp, AI chấm theo câu trả lời |
@@ -80,7 +80,7 @@
 ### Vòng 2 (28/11/2026)
 | # | Mục | Quyết định |
 |---|---|---|
-| 1 | R1 | Mod/Admin tạo khóa học không cần duyệt. Contributor tạo được nhưng cần Mod/Admin duyệt |
+| 1 | R1 | ~~Mod/Admin tạo khóa học không cần duyệt~~ → **vòng 3 (X3): Mod tạo cần Admin duyệt, Admin tạo hiệu lực ngay**. Contributor tạo được nhưng cần Mod/Admin duyệt |
 | 2 | R2 | Forum có bình luận/trả lời |
 | 3 | R4 | Đăng nhập máy mới đá phiên cũ, không gửi email |
 | 4 | R3, R5 | Tạo bản nháp màn hình trên Figma để chủ dự án xem |

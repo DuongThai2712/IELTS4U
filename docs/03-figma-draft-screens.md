@@ -36,7 +36,7 @@ Bản nháp **không được tự thiết kế**, mà phải đồng bộ đún
 | Ô nhập | Regular 16 |
 | Thẻ chỉ số | Light 25 / Light 40 (thẻ đang chọn SemiBold) |
 
-4. **Thanh điều hướng giữ nguyên thông số gốc.** Kiểu A: Bold 25, giãn đều trong khung 887px, gạch chân 103px. Thay đổi đã duyệt: logo IELTS4U và thêm mục "Diễn đàn" (vẫn vừa khung ở cỡ 25). Màn nhân bản từ màn dùng header kiểu B (Bạn bè, Hộp thư…) thì giữ nguyên header kiểu B.
+4. **(Đã thay ở vòng 3–4, xem `06` mục 2 và 10: mọi màn người học dùng kiểu A; thanh còn 6 mục, bỏ "Tài khoản", rộng 790px; thêm icon tìm kiếm và tin nhắn.)** Thanh điều hướng giữ nguyên thông số gốc. Kiểu A: Bold 25, giãn đều trong khung 887px, gạch chân 103px. Thay đổi đã duyệt: logo IELTS4U và thêm mục "Diễn đàn" (vẫn vừa khung ở cỡ 25). Màn nhân bản từ màn dùng header kiểu B (Bạn bè, Hộp thư…) thì giữ nguyên header kiểu B.
 5. Chỉ dùng màu đã có trong file.
 
 Lần sửa ngày 28/11/2026: trả nav của SCR41/42/43/SCR33-nháp về Bold 25 giãn đều. Chuyển 153 đoạn chữ ở màn người học sang text style và 296 đoạn chữ ở màn quản trị sang bộ cỡ admin. Thay khối chỉ số SCR39 bằng bản nhân bản khối chỉ số của SCR27.
