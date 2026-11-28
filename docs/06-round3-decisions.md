@@ -57,19 +57,19 @@ Màn quản trị giữ **kiểu B** (đã chốt ở vòng 2).
 
 | Mã | Node | Nội dung | Clone từ |
 |---|---|---|---|
-| **DD09** Menu tài khoản (G1) | `2029:1716` | Hồ sơ cá nhân · Mục tiêu học tập · Bảo mật & thiết bị · Đóng góp của tôi · **Đăng xuất** (đỏ) | menu "⋯" SCR-16 |
+| **DD09** Menu tài khoản (G1) | `2038:610` | Hồ sơ cá nhân · Mục tiêu học tập · Bảo mật & thiết bị · Đóng góp của tôi · **Đăng xuất** (đỏ) | menu "⋯" SCR-16 |
 | **MD10** Xác nhận đăng xuất (G1) | `2029:1722` | "Đăng xuất khỏi IELTS4U?" · Ở lại / Đăng xuất → SCR02 | MD-04 |
 | **MD11** Báo cáo vi phạm (G2) | `2029:1736` | Ngữ cảnh bài/người bị báo cáo, 5 lý do, mô tả thêm, Hủy / Gửi báo cáo | SCR32 Từ chối |
 | **SCR45** Quản lý khóa học (G3) | `2029:1827` | KPI, tab trạng thái, bộ lọc, bảng khóa học (Sửa / Xóa), "+ Tạo khóa học". Header admin "Nội dung" | Đóng góp của tôi + header SCR40 |
 | **MD14** Xóa khóa học (G3) | `2029:1804` | Xác nhận mạnh (checkbox) | SCR31 |
 | **SCR40a / 40b / 40c** (G4) | `2029:2400` / `2673` / `2946` | Soạn bài **Video** (mô tả, phụ đề, tải video) · **Bài đọc** (nội dung, thời gian đọc) · **Bài tập** (bảng câu hỏi / đáp án, nhập CSV) | SCR40 |
 | **SCR46** Tổng quan admin (G5) | `2029:3211` | KPI hôm nay, biểu đồ, chấm AI, top 5, **Việc cần xử lý** | SCR28 |
-| **DD08** Chọn khoảng thời gian (G6) | `2029:3604` | Lịch tháng, chọn khoảng, Hủy / Áp dụng. Text style Caption/Label, nút Button S | Kiểu thẻ của DD07 |
+| **DD08** Chọn khoảng thời gian (G6) | `2038:702` | Lịch tháng, chọn khoảng, Hủy / Áp dụng. Text style Caption/Label, nút Button S | Kiểu thẻ của DD07 |
 | **SCR37b** Đánh giá đề thi (G7) | `2029:3710` | 5 sao + nhận xét + **Gửi đánh giá** | SCR37 |
 | Nút "★ Đánh giá đề thi" (G7) | `2033:643` trên SCR34 | Lối vào SCR37b | Button Secondary M |
 | **MD06b** Nộp bài thành công – Luyện tập (G8) | `2033:437` | "Xem kết quả" → SCR25 "kết quả sau khi luyện tập" (`302:777`) | MD06 |
 | **MD13** Rút về Nháp (X6) | `2029:1729` | Xác nhận rút | MD-04 |
-| **DD10** Menu Nội dung (admin) | `2033:431` | Hàng chờ duyệt · Thư viện nội dung · Quản lý khóa học · Báo cáo vi phạm · Soạn đề thi | DD09 |
+| **DD10** Menu Nội dung (admin) | `2038:656` | Hàng chờ duyệt · Thư viện nội dung · Quản lý khóa học · Báo cáo vi phạm · Soạn đề thi | DD09 |
 
 Ngoài section nháp:
 - SCR37 gốc (`465:537`) thiếu nút gửi. Đã thêm "Gửi đánh giá" (`2029:3763`).
@@ -177,7 +177,7 @@ So sánh: màn admin "Bài đăng" gốc (`364:6249`) chỉ có **Thông báo / 
 |---|---|---|
 | Q1 | **Speaking trực tiếp với Examiner**: Examiner là ai? Không có trong danh sách tác nhân của hướng dẫn (Learner, Contributor, Admin/Mod, AI). Đặt lịch thế nào? Gọi video bằng công nghệ gì? Ai chấm điểm (Examiner hay AI)? | Chỉ khai báo `speaking_mode`. Chưa thiết kế API đặt lịch/phòng gọi |
 | Q2 | Mục "Đóng góp của tôi" trong DD09 chỉ hiện với Contributor? | Chỉ hiện khi role ≥ CONTRIBUTOR |
-| Q3 | Contributor soạn khóa học ở SCR40, nhưng SCR40 đang dùng **header admin** (kiểu B). Contributor có dùng header A ở màn này không? | Khi code: Contributor thấy SCR40 với header A |
+| Q3 | ✅ **Đã chốt: header A** (vòng 4). Contributor soạn khóa học ở SCR40, nhưng SCR40 đang dùng **header admin** (kiểu B). Contributor có dùng header A ở màn này không? | Khi code: Contributor thấy SCR40 với header A |
 | Q4 | Header A đã duyệt **không còn ô/icon tìm kiếm** (icon cũ nằm đè lên chữ "Tài khoản"). Có cần chỗ tìm kiếm trên header người học không? | Không có tìm kiếm toàn cục. Tìm kiếm nằm trong từng màn (SCR21, SCR35, SCR-17) |
 | Q5 | **Kết quả chế độ Luyện tập**: prototype không rẽ nhánh được vì màn làm bài dùng chung. Đã tạo MD06b | Khi code: `attempt.mode = PRACTICE` → SCR25 luyện tập, ngược lại → SCR34 |
 | Q6 | X8: chọn (a), (b) hoặc (c) | Dùng SCR32 |
@@ -187,3 +187,49 @@ So sánh: màn admin "Bài đăng" gốc (`364:6249`) chỉ có **Thông báo / 
 ## 9. Giới hạn kỹ thuật
 - Nền mờ sau overlay phải bật thủ công trong Figma (Plugin API không chỉnh được).
 - Overlay dạng menu (DD09, DD10, DD08) đang hiện **giữa màn hình**. Muốn neo dưới avatar thì chỉnh "Overlay position → Manual" trong Figma.
+
+---
+
+## 10. Vòng 4 (28/11/2026): trả lời Q1–Q8, X8, X9
+
+| Mục | Chủ dự án chốt | Đã làm |
+|---|---|---|
+| X8 | Theo chỉnh sửa của chủ dự án trên Figma | Trong file hiện tại, nút "Duyệt tài liệu" ở SCR32 (`Frame 424`) **dẫn tới MD-07** (`145:623`). Vậy luồng duyệt là: SCR-15 → SCR32 Phê duyệt (chọn hiển thị ngay hoặc lên lịch, ghi chú) → **MD-07 xác nhận lần cuối** → hàng chờ SCR-14. Đã nối nút "Hủy" của MD-07 về SCR-15. **MD-03 vẫn chưa có lối vào**: luồng từ chối đang dùng SCR32 Từ chối (xem Q10) |
+| X9 | Giữ "Thảo luận" | `posts.category` gồm `ANNOUNCEMENT`, `TIPS`, `NEWS`, `DISCUSSION` (bài của Contributor) |
+| Q1 | Cần vị trí chính xác, chủ dự án sẽ trả lời sau | Xem bảng dưới |
+| Q2 | "Đóng góp của tôi" chỉ hiện bài của chính Contributor đó | Đúng với `GET /me/contributions` (luôn lọc theo người gọi, không nhận `user_id`). Mục này trong menu tài khoản chỉ hiện với role ≥ CONTRIBUTOR |
+| Q3 | Header A | Bản **SCR40 · Contributor** (`2038:846`): header A, nút "Xuất bản" đổi thành **"Gửi duyệt"**, breadcrumb → Đóng góp của tôi. Chip "Khóa học" ở SCR29 → màn này |
+| Q4 | Đã có menu tài khoản ở avatar → bỏ mục "Tài khoản" trên thanh điều hướng, thêm icon tìm kiếm | Xem chi tiết bên dưới bảng |
+| Q5 | Đồng ý | `attempt.mode = PRACTICE` → SCR25 luyện tập (`302:777`), ngược lại → SCR34 |
+| Q8 | Đồng ý thử | Giữ các chỉnh sửa trên màn gốc |
+| Menu tài khoản | Chủ dự án báo menu hiện giữa màn hình và chữ tràn khỏi khung trắng | Xem chi tiết bên dưới bảng |
+
+**Q4, thanh điều hướng mới:**
+- Đã bỏ "Tài khoản" trên **48 màn người học** và trong sidebar mobile.
+- Thanh điều hướng còn 6 mục: Trang chủ, Khóa học, Diễn đàn, Thi thử, Lịch sử, Bạn bè. Vẫn Bold 25, space-between, rộng 790px.
+- Các màn trước đây chọn "Tài khoản" (SCR09–11, SCR24, Đóng góp của tôi, SCR29, SCR30) không còn mục được chọn, nên ẩn gạch chân.
+- Khối "akar-icons--search 1" trong file thật ra chỉ là **hình chữ nhật xám giữ chỗ**, không phải icon. Đã thay bằng icon kính lúp nét mảnh như icon chuông, đặt tại x = 1117.
+- Đã thêm icon tin nhắn cho SCR44, SCR41–43 và SCR33-nháp (trước đây thiếu).
+
+**Menu tài khoản:**
+- Dựng lại DD09, DD10 và DD08 trong khung overlay **Manual** (`2038:610`, `2038:656`, `2038:702`).
+- Menu xổ ngay dưới nút bấm: DD09 canh phải theo avatar, cách 8px; DD10 dưới mục "Nội dung"; DD08 dưới bộ lọc "Thời gian".
+- Khung tự co giãn theo số mục, nên 5 mục nằm gọn trong khung trắng.
+
+### Vị trí Speaking trực tiếp với Examiner (Q1)
+| Node | Màn | Nội dung |
+|---|---|---|
+| `232:1215`, `232:1217` | SCR22 Speak – Default (`228:1023`) | "Waiting room", "You are in the waiting room now. The examiner will enter the…" |
+| `237:376`, `237:378` | SCR22 Speak – Đã check (`237:341`) | "Waiting room", "The examiner has entered the meeting. You are being connected…" |
+| `237:517` | SCR22 Speak – Part 1 (`237:432`) | Khung "Ảnh người phỏng vấn giả lập" |
+| `237:554` | SCR22 Speak – Part 2 (`237:535`) | Khung "Ảnh người phỏng vấn giả lập" |
+| `237:633` | SCR22 Speak – Part 3 (`237:614`) | Khung "Ảnh người phỏng vấn giả lập" |
+
+Câu hỏi cần trả lời: Examiner là ai (vai trò mới hay người thật bên ngoài)? Đặt lịch thế nào? Gọi video bằng gì? Ai chấm: Examiner hay AI?
+
+### Câu hỏi mới
+| # | Câu hỏi | Đang tạm làm |
+|---|---|---|
+| Q9 | Bấm icon tìm kiếm thì mở gì? Tìm chung (đề thi, khóa học, bài đăng, người dùng) hay chỉ tìm đề thi? Figma chưa có màn kết quả tìm kiếm chung | Icon chưa nối luồng. Đề xuất: ô tìm kiếm xổ xuống, kết quả chia nhóm Đề thi / Khóa học / Diễn đàn / Người dùng |
+| Q10 | MD-03 (Từ chối nội dung) vẫn không có màn nào mở tới. Giữ lại làm bước xác nhận sau SCR32 Từ chối (giống MD-07), hay bỏ? | Không thay đổi, chờ chủ dự án |
+| Q11 | Thanh trên mobile không còn chỗ cho icon tìm kiếm | Đề xuất: đặt ô tìm kiếm ở đầu sidebar mobile |
