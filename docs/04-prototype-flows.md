@@ -15,7 +15,7 @@
 
 | # | Tên luồng | Bắt đầu tại |
 |---|---|---|
-| 1 | Khách → Đăng ký / Đăng nhập | Trang chủ · Chưa đăng nhập |
+| 1 | Khách → Đăng ký / Đăng nhập | **SCR01** (vòng 6: đã bỏ "Trang chủ · Chưa đăng nhập") |
 | 1b | Người học đã đăng nhập – Trang chủ | SCR44 (bản nháp) |
 | 2 | Quên mật khẩu | SCR07 |
 | 3 | Thi thử → Nộp bài → Kết quả | SCR21 |

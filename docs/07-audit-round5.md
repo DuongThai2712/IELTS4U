@@ -44,3 +44,25 @@ Không xét MD-03 (chủ dự án sẽ xem sau).
 | C5 | Trả lời cùng MD-03 | Chờ |
 
 Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ trả lời cùng lúc.
+
+## E. Rà soát lần 3 (sau vòng 6)
+
+**Kiểm tra tự động:**
+- 163 frame, 1.205 liên kết, **0 liên kết hỏng**.
+- **49/49** màn người học có header đúng chuẩn và avatar đã nối luồng.
+- Không còn "A-IELTS", không còn chữ "1 thiết bị", không còn "không cần duyệt".
+
+**Đã tự sửa:**
+- SCR12 (2 frame) còn dòng "…người dùng Summer Band." → "…người dùng IELTS4U."
+- `04`: luồng 1 bắt đầu từ SCR01.
+
+**Frame không có liên kết tới:** là **trạng thái phụ** (lỗi, rỗng, hover, đang tải) hoặc biến thể. Đây là thông lệ thiết kế, không phải mâu thuẫn. Ngoại lệ:
+- MD06b: rẽ nhánh theo `attempt.mode` khi code (Q5).
+- M02 (khung sidebar riêng): bản dùng thật là M02b.
+- MD-03: chờ chủ dự án.
+
+**⚠️ Mâu thuẫn mới cần chủ dự án quyết:**
+
+| ID | Mức | Mâu thuẫn | Phương án |
+|---|---|---|---|
+| E1 | 🟠 | Vòng 6 chốt "SCR01 chỉ hiển thị khi chưa đăng nhập". SCR01 chỉ có Đăng nhập / Đăng kí, **không có lối xem đề thi, khóa học, diễn đàn**. Trong khi đó API đang áp mục 12.2 #10 (C07): **khách xem được** danh sách và chi tiết đề, khóa học, bài đăng (quyền `G`) | (a) Khách **chỉ thấy SCR01**, mọi màn khác bắt đăng nhập → đổi quyền `G` thành `U` cho `/exams`, `/courses`, `/posts`, `/search`. Hoặc (b) giữ quyền xem cho khách → cần thêm lối vào (ví dụ các khối trên SCR01 bấm được, hoặc thanh điều hướng rút gọn cho khách) |
