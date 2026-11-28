@@ -1,6 +1,6 @@
 # IELTS4U — Đặc tả danh sách API (v1, bản nháp 1)
 
-- Ngày: 28/11/2026
+- Ngày: 28/11/2026 · Bản nháp 2 (đã cập nhật quyết định vòng 2)
 - Căn cứ: `CLAUDE.md` (Hướng dẫn chung IS207), Figma `07CDt4E9v9Rog9ki0p1mU6`, các quyết định của chủ dự án ghi trong `docs/01-figma-vs-instruction-conflicts.md` (mục **E. Quyết định**).
 - Phạm vi: hợp đồng HTTP/WebSocket giữa Frontend ↔ Backend, và hợp đồng nội bộ Backend ↔ AI Service. Tài liệu không phụ thuộc ngôn ngữ/framework.
 - Ký hiệu **⚠️ GIẢ ĐỊNH**: điểm tôi tự chọn vì chưa có quyết định. Cần chủ dự án xác nhận (tổng hợp ở mục 12).
@@ -96,8 +96,8 @@ Tải tệp về: server trả **URL ký tạm thời** (sống 5 phút) qua `GE
 |---|---|---|
 | Khách | `GUEST` | Chưa đăng nhập |
 | Người học | `USER` | Vai trò mặc định sau khi đăng ký |
-| Người đóng góp | `CONTRIBUTOR` | **Giống hệt USER, chỉ thêm quyền đăng bài**: tạo, sửa, gửi duyệt, rút, xóa nội dung đóng góp |
-| Kiểm duyệt viên | `MODERATOR` | Duyệt/từ chối nội dung, xử lý báo cáo vi phạm, quản lý thư viện, bài đăng, khóa học. Đổi role USER ↔ CONTRIBUTOR |
+| Người đóng góp | `CONTRIBUTOR` | **Giống hệt USER, chỉ thêm quyền đăng bài**: tạo, sửa, gửi duyệt, rút, xóa nội dung đóng góp, **kể cả khóa học/bài giảng/video/flashcard (bắt buộc qua duyệt)** |
+| Kiểm duyệt viên | `MODERATOR` | Duyệt/từ chối nội dung, xử lý báo cáo vi phạm, quản lý thư viện, bài đăng, khóa học (**tạo trực tiếp, không cần duyệt**). Đổi role USER ↔ CONTRIBUTOR |
 | Quản trị viên | `ADMIN` | Toàn quyền, gồm cấp/thu hồi MODERATOR/ADMIN, cấu hình bảo mật, nhật ký |
 
 Ký hiệu trong các bảng bên dưới: **G** khách · **U** mọi người đã đăng nhập · **C** Contributor trở lên · **M** Moderator trở lên · **A** chỉ Admin · **Chủ** chỉ chủ sở hữu tài nguyên.
@@ -156,8 +156,7 @@ Quy tắc bắt buộc:
 | 423 `ACCOUNT_LOCKED` + `retry_after_seconds` | Sai 5 lần → khóa 15 phút theo cặp **(tài khoản, IP)** | SCR02 "Thử lại sau: 15:00" |
 | 428 `CAPTCHA_REQUIRED` | IP có nhiều lần thất bại hoặc bị đánh dấu nghi ngờ | |
 
-**Quy tắc 1 thiết bị** (quyết định #5). ⚠️ GIẢ ĐỊNH: đăng nhập mới **thắng**. Lần đăng nhập thành công mới sẽ thu hồi phiên cũ ngay lập tức. Thiết bị cũ nhận sự kiện WebSocket `session.revoked` và lỗi 401 `SESSION_REVOKED` với `reason: "NEW_LOGIN"`. Chủ tài khoản nhận email cảnh báo kèm thông tin thiết bị/IP mới và link "Không phải tôi → đặt lại mật khẩu".
-- Lý do chọn "thắng": nếu chặn đăng nhập mới, người dùng quên đăng xuất ở máy khác sẽ bị khóa ngoài tài khoản. Kẻ có mật khẩu thì vẫn chiếm được phiên dù chọn cách nào, nên email cảnh báo mới là lớp bảo vệ thật.
+**Quy tắc 1 thiết bị** (quyết định #5 và vòng 2 #3): đăng nhập mới **đá phiên cũ**, **không gửi email**. Lần đăng nhập thành công mới thu hồi phiên cũ ngay lập tức. Thiết bị cũ nhận sự kiện WebSocket `session.revoked` và lỗi 401 `SESSION_REVOKED` với `reason: "NEW_LOGIN"`, frontend đưa về SCR02 kèm thông báo "Tài khoản đã đăng nhập ở thiết bị khác". Server vẫn ghi `security_event` để Admin tra cứu.
 - Giới hạn này là cấu hình `max_sessions_per_user = 1` (mục 3.7), có thể nâng sau mà không phải sửa API.
 
 `POST /auth/refresh`: nếu phát hiện refresh token **đã dùng rồi bị dùng lại** (dấu hiệu bị đánh cắp) → thu hồi toàn bộ chuỗi phiên, ghi `security_event`, trả 401 `SESSION_REVOKED`.
@@ -359,7 +358,7 @@ Cách tính `progress_percent` (⚠️ GIẢ ĐỊNH): $\min\left(100,\ \dfrac{\
 ## 6. Module 2 — Nội dung đóng góp, kiểm duyệt, thư viện, bài đăng, báo cáo vi phạm
 
 ### 6.1 Vòng đời nội dung ("tài liệu")
-Loại (`type`): `EXAM` (Đề thi) · `QUESTION` (Câu hỏi) · `SAMPLE_ANSWER` (Bài mẫu) · `POST` (Bài đăng = **Forum**, quyết định #2).
+Loại (`type`): `EXAM` (Đề thi) · `QUESTION` (Câu hỏi) · `SAMPLE_ANSWER` (Bài mẫu) · `POST` (Bài đăng = **Forum**, quyết định #2) · `COURSE` (Khóa học của Contributor, mục 7).
 
 ```
 DRAFT ──submit──▶ PENDING ──approve──▶ APPROVED ──(publish_at tới)──▶ hiển thị
@@ -408,7 +407,7 @@ Kiểm tra trước khi duyệt `EXAM`/`QUESTION`: mọi câu đều phải có 
 ### 6.4 Kiểm duyệt — SCR-14, SCR-15, SCR32 (duyệt / từ chối)
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/mod/review-queue?type=&contributor_id=&from=&to=&sort=&page=` | M | Hàng chờ (`PENDING`). `meta.counts_by_type = {all, EXAM, QUESTION, SAMPLE_ANSWER, POST}` |
+| GET | `/mod/review-queue?type=&contributor_id=&from=&to=&sort=&page=` | M | Hàng chờ (`PENDING`). `meta.counts_by_type = {all, EXAM, QUESTION, SAMPLE_ANSWER, POST, COURSE}` |
 | GET | `/mod/review-queue/{id}` | M | SCR-15: bản xem trước "hiển thị đúng như người học sẽ thấy", người đóng góp, ngày gửi, lịch sử duyệt, tệp, `reviewer_notes` |
 | POST | `/mod/contributions/{id}/approve` | M | `{publish_at: null \| "2026-12-01T01:00:00Z", note_to_contributor?}` (SCR32 "Hiển thị ngay / Lên lịch hiển thị"). Sinh NT-04 |
 | POST | `/mod/contributions/{id}/reject` | M | `{reason_code, comment}` (SCR32). Sinh NT-05 |
@@ -439,13 +438,24 @@ Bài đăng có hai nguồn: Moderator/Admin soạn trực tiếp (không cần 
 | POST | `/mod/posts/{id}/pin` · `/unpin` | M | Ghim / bỏ ghim |
 | DELETE | `/mod/posts/{id}` | M | → `REMOVED` |
 
-Nội dung Markdown được **lọc HTML theo danh sách trắng** ở server (chống XSS).
-> Bình luận / trả lời trong forum: Figma chưa có màn. Xem mục 12, R2.
+**Bình luận / trả lời** (vòng 2 #2: có). Lồng tối đa 2 cấp: bình luận → trả lời.
+| Method | Path | Quyền | Mô tả |
+|---|---|---|---|
+| GET | `/posts/{id}/comments?sort=newest\|top&cursor=` | G/U | Bình luận cấp 1, mỗi bình luận kèm 3 trả lời đầu và `reply_count` |
+| GET | `/comments/{id}/replies?cursor=` | G/U | Các trả lời còn lại |
+| POST | `/posts/{id}/comments` | U | `{body (≤ 2000), parent_id?}`. Hiển thị ngay, không cần duyệt trước, kiểm duyệt sau qua báo cáo vi phạm (`target_type=COMMENT`). Sinh thông báo `POST_REPLY` cho tác giả |
+| PATCH | `/comments/{id}` | Người viết | Sửa trong 15 phút đầu, hiện nhãn "đã chỉnh sửa" |
+| DELETE | `/comments/{id}` | Người viết, M | Xóa mềm, hiện "Bình luận đã bị xóa" |
+| PUT / DELETE | `/posts/{id}/like`, `/comments/{id}/like` | U | Thích / bỏ thích |
+| POST | `/mod/posts/{id}/lock-comments` | M | Khóa bình luận của bài |
+
+Giới hạn: 10 bình luận/phút/người dùng. Nội dung Markdown được **lọc HTML theo danh sách trắng** ở server (chống XSS).
+> Figma chưa có màn danh sách/chi tiết bài đăng và bình luận phía người học (xem mục 12).
 
 ### 6.7 Báo cáo vi phạm (SCR: Báo cáo vi phạm `366:6785`, menu "Báo cáo" ở SCR-16)
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| POST | `/reports` | U | `{target_type: CONTENT\|POST\|USER\|MESSAGE, target_id, reason_code: WRONG_ANSWER\|COPYRIGHT\|SPAM_HARASSMENT\|HARD_TO_UNDERSTAND\|OTHER, detail?}`. Mỗi người báo cáo mỗi đối tượng 1 lần |
+| POST | `/reports` | U | `{target_type: CONTENT\|POST\|COMMENT\|USER\|MESSAGE, target_id, reason_code: WRONG_ANSWER\|COPYRIGHT\|SPAM_HARASSMENT\|HARD_TO_UNDERSTAND\|OTHER, detail?}`. Mỗi người báo cáo mỗi đối tượng 1 lần |
 | GET | `/mod/reports?status=OPEN\|RESOLVED\|DISMISSED&q=&page=` | M | **Gom theo đối tượng bị báo cáo**: lý do chính, số báo cáo, báo cáo đầu, người đăng |
 | GET | `/mod/reports/targets/{target_type}/{target_id}` | M | "Chi tiết báo cáo": số báo cáo theo từng lý do, báo cáo gần nhất, link mở nội dung |
 | POST | `/mod/reports/targets/{target_type}/{target_id}/resolve` | M | `{action: DISMISS \| WARN_AUTHOR \| REMOVE_CONTENT, note}` ("Bỏ qua báo cáo" / "Cảnh báo người đăng" / "Gỡ nội dung") |
@@ -456,7 +466,8 @@ Báo cáo tin nhắn: Moderator **chỉ xem được tin nhắn bị báo cáo**
 
 ## 7. Module 2 — Khóa học, bài giảng, video, flashcard
 
-Quyết định #1: **Flashcard nằm trong học liệu**, là một loại bài học trong khóa học. ⚠️ GIẢ ĐỊNH R1: **Moderator/Admin** tạo và quản lý khóa học, không cần duyệt.
+Quyết định #1: **Flashcard nằm trong học liệu**, là một loại bài học trong khóa học.
+Vòng 2 #1: **Moderator/Admin tạo trực tiếp, không cần duyệt. Contributor tạo được nhưng phải qua Moderator/Admin duyệt.** Khóa học của Contributor đi theo đúng vòng đời 6.1: `DRAFT → PENDING → APPROVED/REJECTED → REMOVED`, xuất hiện trong hàng chờ SCR-14 với loại `COURSE`.
 
 ### 7.1 Mô hình
 ```
@@ -484,10 +495,16 @@ Course ─┬─ Chapter (Chương 1: Tên chương)
 | PUT | `/courses/{id}/reviews/me` | U (đã đăng ký) | SCR37: `{stars, comment?}`. Mỗi người 1 đánh giá, công khai |
 | DELETE | `/courses/{id}/reviews/me` | U | |
 
-### 7.3 Quản lý (M) — **Figma chưa có màn** (mục 12, R1)
+### 7.3 Quản lý khóa học — **Figma chưa có màn** (bản nháp đã tạo, mục 12)
+Đường dẫn dùng chung cho cả hai nhóm. Quyền: **C** (chỉ khóa học của mình) và **M** (mọi khóa học).
+- Khi M tạo hoặc sửa: hiệu lực ngay.
+- Khi C tạo: `status = DRAFT`, phải gọi `POST /mod/courses/{id}/submit` để vào hàng chờ duyệt.
+- Khi C sửa khóa đã duyệt: tạo revision (giống 6.1). Bản đang hiển thị giữ nguyên tới khi revision được duyệt.
+- Duyệt/từ chối dùng chung API 6.4 (`/mod/contributions/{id}/approve|reject`), với `type = COURSE`.
 | Method | Path | Mô tả |
 |---|---|---|
-| POST / PATCH / DELETE | `/mod/courses`, `/mod/courses/{id}` | Tạo/sửa/xóa khóa học. `status: DRAFT\|PUBLISHED\|ARCHIVED` |
+| POST / PATCH / DELETE | `/mod/courses`, `/mod/courses/{id}` | Tạo/sửa/xóa khóa học. `status: DRAFT\|PENDING\|PUBLISHED\|REJECTED\|ARCHIVED` |
+| POST | `/mod/courses/{id}/submit` · `/withdraw` | (C) Gửi duyệt / rút về nháp |
 | POST / PATCH / DELETE | `/mod/courses/{id}/chapters[/{chapter_id}]` | Chương |
 | POST / PATCH / DELETE | `/mod/chapters/{chapter_id}/lessons[/{lesson_id}]` | Bài giảng (mọi loại) |
 | PUT | `/mod/courses/{id}/order` | `{chapters: [{id, lesson_ids: [...]}]}` sắp xếp lại |
@@ -569,7 +586,7 @@ Nội dung tin nhắn được mã hóa khi lưu (at rest) và lọc XSS khi hi�
 | NT-04 | `CONTENT_APPROVED` | 6.4 approve |
 | NT-05 | `CONTENT_REJECTED` (kèm lý do) | 6.4 reject |
 | NT-06 | `ROLE_CHANGED` | 3.7 role |
-| (thêm) | `ATTEMPT_GRADED`, `STUDY_REMINDER`, `NEW_LOGIN_ELSEWHERE`, `CONTENT_WARNING` | 4.5, 3.5, 3.2, 6.7 |
+| (thêm) | `ATTEMPT_GRADED`, `STUDY_REMINDER`, `CONTENT_WARNING`, `POST_REPLY` | 4.5, 3.5, 6.7, 6.6 |
 
 ### 9.5 WebSocket `/ws`
 - Kết nối: `wss://…/api/v1/ws?ticket=<ticket>`. Lấy `ticket` dùng 1 lần, sống 30 giây, qua `POST /ws/ticket` (U). Không đưa access token lên URL.
@@ -621,7 +638,7 @@ Mỗi job có `model_version` và được lưu lại để kiểm toán và ch�
 ### 11.2 Đăng nhập & phiên
 - Sai 5 lần theo cặp (tài khoản, IP) → khóa 15 phút (423).
 - Một IP sai > 20 lần/giờ trên nhiều tài khoản → bắt CAPTCHA (428) cho IP đó.
-- **1 phiên/tài khoản**: đăng nhập mới thu hồi phiên cũ (mục 3.2).
+- **1 phiên/tài khoản**: đăng nhập mới thu hồi phiên cũ, không gửi email (mục 3.2).
 - Refresh token xoay vòng, phát hiện dùng lại → thu hồi cả chuỗi phiên.
 - Phiên rảnh quá 30 ngày thì hết hạn. Thời hạn tuyệt đối 90 ngày.
 
@@ -655,14 +672,45 @@ Mỗi job có `model_version` và được lưu lại để kiểm toán và ch�
 
 ---
 
-## 12. Các điểm còn chờ xác nhận
+## 12. Quyết định & các mục áp dụng theo đề xuất
 
-| ID | Nội dung | Giả định đang dùng |
+### 12.1 Đã chốt (vòng 2 — 28/11/2026)
+| ID | Nội dung | Quyết định |
 |---|---|---|
-| R1 | Ai tạo/sửa/xóa **khóa học, bài giảng, video, flashcard**? Có cần duyệt không? Figma chưa có màn quản lý | Moderator/Admin, không cần duyệt (mục 7.3) |
-| R2 | "Bài đăng chính là Forum": người học có được **bình luận/trả lời** không? Contributor đăng bài vào chuyên mục nào? | Chưa có bình luận. Bài của Contributor vào chuyên mục `DISCUSSION`, phải duyệt |
-| R3 | Màn **trình soạn đề có cấu trúc** (cách 1 và 3 của quyết định #3) chưa có trong Figma | API đã có sẵn (mục 6.3). Cần thiết kế màn bổ sung |
-| R4 | 1 thiết bị/tài khoản: khi đăng nhập ở máy thứ 2 thì **đá phiên cũ** hay **chặn phiên mới**? Khi đó frame SCR11 nhiều thiết bị và MD01 "Đăng xuất tất cả thiết bị khác" gần như không còn dùng | Đá phiên cũ và gửi email cảnh báo |
-| R5 | Các API bảo mật Admin (khóa tài khoản, IP bất thường, cấu hình) chưa có màn hình | Có API. Cần thiết kế màn bổ sung |
-| R6 | Layout người học (B02): header ngang hay sidebar? | Không ảnh hưởng API. Cần chốt trước khi làm giao diện |
-| R7 | Các mục 🟠/🟡 chưa trả lời: A06 xóa bài làm, A07 trạng thái, A08 nhắn tin chỉ với bạn bè, A09 định nghĩa KPI, C02 tự lưu/tự nộp, C03 lỗi chấm AI, C04 sửa văn bản OCR, C05 khóa theo (tài khoản, IP), B05 modal SCR32, B07 thang band, B08–B11 | Theo đề xuất ở `01-figma-vs-instruction-conflicts.md`, đánh dấu ⚠️ trong tài liệu này |
+| R1 | Ai tạo khóa học, bài giảng, video, flashcard | Mod/Admin tạo không cần duyệt. Contributor tạo được nhưng phải được Mod/Admin duyệt (mục 7) |
+| R2 | Bình luận forum | Có (mục 6.6) |
+| R3, R5 | Màn trình soạn đề có cấu trúc, màn bảo mật Admin | Đã tạo bản nháp SCR38, SCR39 trên Figma để chủ dự án xem (xem `03-figma-draft-screens.md`) |
+| R4 | Đăng nhập thiết bị thứ 2 | Đá phiên cũ, không gửi email (mục 3.2) |
+| R6 | Layout | Theo đa số Figma. **Đính chính (vòng 2):** không có màn nào dùng sidebar. Mọi màn đều dùng **header ngang**, chỉ khác **kiểu header**. Kiểu A (logo chữ "SUMMER BAND" + 6 mục chữ) có 27 màn. Kiểu B (logo icon, icon menu, ô tìm kiếm, tin nhắn, chuông, avatar + vai trò) có 15 màn người học và toàn bộ màn admin. → Người học trên desktop dùng **kiểu A** (đa số), đổi logo thành IELTS4U. Admin dùng kiểu B. **Web điện thoại: sidebar thu gọn (drawer ☰)** cho cả hai |
+
+### 12.2 Các mục chưa được trả lời — **đang áp dụng theo đề xuất**
+Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ cần ghi "đổi #…" nếu muốn khác.
+
+| # | Mục | Vấn đề | Cách đang áp dụng | Ảnh hưởng API |
+|---|---|---|---|---|
+| 1 | A06 | Ai xóa bài thi & dữ liệu học, xóa cứng hay mềm | Người học tự xóa bài của mình (xóa mềm, xóa cứng tệp sau 30 ngày). Admin xóa được mọi bài. Cần thêm nút "Xóa" ở SCR33 (Figma chưa có) | `DELETE /me/attempts/{id}`, `DELETE /me/learning-data`, `DELETE /admin/attempts/{id}` |
+| 2 | A07 | "Đã ẩn", "Đã lên lịch", "Rút" | "Đã ẩn" = `REMOVED`. "Đã lên lịch" = `APPROVED` có `publish_at` tương lai. "Rút" = `PENDING → DRAFT` | Mục 6.1, 6.2 |
+| 3 | A08 | Nhắn tin với người chưa là bạn | **Chỉ bạn bè**, đúng Figma. Hủy kết bạn → hội thoại chỉ đọc | `403 NOT_FRIENDS` |
+| 4 | A09 | Định nghĩa KPI | Lượt thi = bài đã nộp. Lượt truy cập = phiên truy cập (ngắt khi rảnh 30 phút). Người dùng hoạt động = có hành động đã đăng nhập trong kỳ. Người dùng mới = đã xác thực email | Mục 8 |
+| 5 | C02 | Tự lưu & hết giờ | Client tự lưu 10 giây/lần. Tiếp tục được trên thiết bị khác (thực tế chỉ 1 thiết bị). Hết giờ server tự nộp | `PATCH /attempts/{id}/answers` |
+| 6 | C03 | Lỗi chấm AI | Tự thử lại 3 lần. Vẫn lỗi → `AI_FAILED`. Mod/Admin bấm chấm lại hoặc chấm tay (có ghi nhật ký) | `POST …/regrade`, `PATCH …/scores` |
+| 7 | C04 | OCR viết tay | Tối đa 4 ảnh/task. Văn bản OCR được đưa vào ô soạn để người học sửa trước khi nộp. Chấm theo văn bản cuối cùng | Mục 4.4 |
+| 8 | C05 | Khóa đăng nhập | Khóa theo cặp (tài khoản, IP) 15 phút sau 5 lần sai, kèm CAPTCHA theo IP | Mục 11.2 |
+| 9 | C06 | "Email chưa xác thực" lộ email tồn tại | Chỉ báo khi mật khẩu đúng | `403 EMAIL_NOT_VERIFIED` |
+| 10 | C07 | Khách xem được gì | Xem trang chủ, danh sách và chi tiết đề, khóa học, bài đăng. Làm bài/học/bình luận phải đăng nhập | Quyền `G` |
+| 11 | C08 | Moderator vs Admin | Moderator: duyệt nội dung, báo cáo vi phạm, thư viện, bài đăng, khóa học, xem báo cáo hệ thống, đổi role USER↔CONTRIBUTOR. Chỉ Admin: cấp Mod/Admin, bảo mật, cài đặt, nhật ký, xuất Excel | Mục 2 |
+| 12 | B04 | Tiêu đề cột bị copy sai | SCR27: Mã bài · Người làm · Kỹ năng · Điểm · Trạng thái · Thời gian nộp. "Đóng góp của tôi": Tiêu đề · Loại · Trạng thái · Ngày gửi · Lượt dùng | Trường trả về theo tên cột mới |
+| 13 | B05 | Hai bộ modal duyệt/từ chối | Dùng bộ **SCR32**. Lý do từ chối = hợp hai danh sách. Nhận xét 10–500 ký tự | Mục 6.4 |
+| 14 | B06 | Đánh số SCR lệch, frame trùng | Lấy tên frame thực tế làm chuẩn. SCR04 dùng bản **có** "Đổi email" | — |
+| 15 | B07 | Thang band mục tiêu | 5.0 → 8.0+ (theo màn Mục tiêu). Sửa "8.5" ở SCR-17 thành giá trị hợp lệ | enum `target_band` |
+| 16 | B08 | Thông báo lỗi Quên mật khẩu | "Bạn đã yêu cầu quá nhiều lần. Vui lòng thử lại sau!" (3 lần/email/giờ) | Mục 3.3 |
+| 17 | B09 | "Nháp" trong tab Báo cáo vi phạm | Đổi thành "Đã xử lý" | `status=RESOLVED` |
+| 18 | B10 | Lỗi chính tả | Sửa: Simulation, IELTS, bài thi, read out loud, paraphrase, Từ vựng, "Grammatical Range & Accuracy" | — |
+| 19 | B11 | Speaking Part 1 "13 questions" | Lấy số câu thực tế từ dữ liệu đề, không ghi cứng | `parts[].question_count` |
+| 20 | D03 | Thiếu Module 3, 4 | Giữ nguyên đánh số của hướng dẫn. Khóa học/flashcard xếp vào M2, AI xếp vào mục 10 | — |
+
+### 12.3 Còn thiếu thiết kế Figma (API đã có)
+- Quản lý khóa học / bài giảng / video / flashcard (mục 7.3).
+- Danh sách, chi tiết bài đăng và bình luận phía người học (mục 6.6).
+- Màn học flashcard (mục 7.2).
+- Nút xóa bài làm ở SCR33 (12.2 #1).

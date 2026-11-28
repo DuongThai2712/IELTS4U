@@ -29,7 +29,7 @@
 | ID | Mức | Mô tả | Câu hỏi |
 |---|---|---|---|
 | B01 | 🔴 | **Tên thương hiệu không thống nhất**: "IELTS4U" (SCR01–08, email, AI Assistant) · "SUMMER BAND" (logo, header người học, trang chủ) · placeholder "Tên thương hiệu" (toàn bộ màn admin, bạn bè, hộp thư, thông báo) | Dùng tên nào? Logo nào? |
-| B02 | 🔴 | **Hai bộ khung (layout) khác nhau cho người học**: màn Hồ sơ/Thi thử/Khóa học dùng header "Trang chủ · Khóa học · Thi thử · Lịch sử · Bạn bè · Tài khoản"; màn Bạn bè/Hộp thư/Thông báo/Đóng góp của tôi lại dùng sidebar kiểu admin "Tổng quan · Khóa học · Người dùng · Nhãn · Lịch sử · Số lượng". Trang chủ khách: "Tổng quan · Khóa học · Người dùng". Sketch trang chủ: "Luyện thi · Ôn tập". SCR25 có thêm mục "A-IELTS" | "Giống hệt" thì phải giữ 2 layout khác nhau? Hay chuẩn hóa về 1 layout (layout nào)? Learner có thấy mục "Người dùng" không? "A-IELTS" là gì? |
+| B02 | 🔴 | *(Đính chính 28/11: cả hai đều là header ngang, chỉ khác kiểu header. Xem `02` mục 12.1 R6.)* **Hai bộ khung (layout) khác nhau cho người học**: màn Hồ sơ/Thi thử/Khóa học dùng header "Trang chủ · Khóa học · Thi thử · Lịch sử · Bạn bè · Tài khoản"; màn Bạn bè/Hộp thư/Thông báo/Đóng góp của tôi lại dùng sidebar kiểu admin "Tổng quan · Khóa học · Người dùng · Nhãn · Lịch sử · Số lượng". Trang chủ khách: "Tổng quan · Khóa học · Người dùng". Sketch trang chủ: "Luyện thi · Ôn tập". SCR25 có thêm mục "A-IELTS" | "Giống hệt" thì phải giữ 2 layout khác nhau? Hay chuẩn hóa về 1 layout (layout nào)? Learner có thấy mục "Người dùng" không? "A-IELTS" là gì? |
 | B03 | 🔴 | **Placeholder chưa thay**: "Tên chỉ số", "Tên chuỗi", "Mốc giá trị", "Đường dẫn / Tiêu đề / Mô tả", "Nhãn bộ lọc / Giá trị", "Text", "Dữ liệu mẫu", "Số lượng", "Chữ đại diện", "Label", "IMAGE", ghi chú viết hoa ("GHI NHẬN XÉT CỦA AI Ở ĐÂY…", "TƯƠNG TỰ NẾU CÓ MẤY PART…") | Khi code "giống hệt", tôi thay placeholder bằng dữ liệu thật theo ngữ cảnh — đúng ý bạn chứ? |
 | B04 | 🟠 | **Tiêu đề cột bị copy sai**: SCR27 (Bài thi đã nộp) và "Đóng góp của tôi" dùng cột "Thứ hạng / Người đóng góp / Đã gửi / Tỷ lệ được duyệt" — không khớp dữ liệu hiển thị | Cung cấp tên cột đúng, hoặc cho phép tôi đặt theo dữ liệu? |
 | B05 | 🟠 | **Hai modal Từ chối khác nhau**: MD-03 (`145:604`: Sai nội dung/Trùng lặp/Vi phạm bản quyền/Chất lượng thấp/Khác; ≥10 ký tự) vs SCR32 (`397:1202`: Sai đáp án/Vi phạm bản quyền/Nội dung không phù hợp/Chất lượng chưa đạt/Lý do khác; ≤500 ký tự). **Hai modal Duyệt**: MD-07 (đơn giản) vs SCR32 (có "Lên lịch hiển thị" + ghi chú) | Dùng bộ nào? (đề xuất: SCR32 vì mới hơn, gộp rule ≥10 & ≤500) |
@@ -76,3 +76,13 @@
 | 7 | B03 | Được thay placeholder bằng dữ liệu thật |
 | 8 | C01 | Speaking: câu hỏi ghi sẵn trên màn hình, thí sinh ghi âm rồi nộp, AI chấm theo câu trả lời |
 | 9 | D01 | Đồng ý tạo và push nhánh `docs` |
+
+### Vòng 2 (28/11/2026)
+| # | Mục | Quyết định |
+|---|---|---|
+| 1 | R1 | Mod/Admin tạo khóa học không cần duyệt. Contributor tạo được nhưng cần Mod/Admin duyệt |
+| 2 | R2 | Forum có bình luận/trả lời |
+| 3 | R4 | Đăng nhập máy mới đá phiên cũ, không gửi email |
+| 4 | R3, R5 | Tạo bản nháp màn hình trên Figma để chủ dự án xem |
+| 5 | R6 | Chọn layout theo đa số Figma. Web điện thoại mặc định sidebar thu gọn |
+| 6 | R7 | Ghi rõ từng mục đang áp dụng theo đề xuất → `02-api-specification.md` mục 12.2 |
