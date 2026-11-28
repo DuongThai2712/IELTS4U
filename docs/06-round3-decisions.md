@@ -249,6 +249,6 @@ Câu hỏi cần trả lời: Examiner là ai (vai trò mới hay người thậ
 - Trong lịch sử phiên làm việc còn lưu được, không có thao tác nào của Claude đặt liên kết tới SCR32 hay tới MD-07.
 
 API tìm kiếm chung (bổ sung vào `02`):
-- `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3`, quyền G/U, `q` ≥ 2 ký tự.
+- `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3`, quyền U (vòng 8), `q` ≥ 2 ký tự.
 - Trả `{EXAM: [...], COURSE: [...], POST: [...], USER: [...]}`. Nhóm USER chỉ trả khi đã đăng nhập và tuân theo quy tắc của `/users/search` (email phải trùng khớp hoàn toàn).
 - Chỉ trả nội dung `APPROVED`/đã xuất bản. Giới hạn 30 lần/phút.

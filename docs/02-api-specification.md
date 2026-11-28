@@ -94,7 +94,7 @@ Tải tệp về: server trả **URL ký tạm thời** (sống 5 phút) qua `GE
 
 | Vai trò | Mã | Mô tả (theo quyết định #4) |
 |---|---|---|
-| Khách | `GUEST` | Chưa đăng nhập |
+| Khách | `GUEST` | Chưa đăng nhập. **Chỉ thấy SCR01** và các màn đăng ký, đăng nhập, quên mật khẩu (vòng 8, E1) |
 | Người học | `USER` | Vai trò mặc định sau khi đăng ký |
 | Người đóng góp | `CONTRIBUTOR` | **Giống hệt USER, chỉ thêm quyền đăng bài**: tạo, sửa, gửi duyệt, rút, xóa nội dung đóng góp, **kể cả khóa học/bài giảng/video/flashcard (bắt buộc qua duyệt)** |
 | Kiểm duyệt viên | `MODERATOR` | Duyệt/từ chối nội dung **của Contributor**, xử lý báo cáo vi phạm, quản lý thư viện, bài đăng, khóa học. Nội dung **do Mod tạo** (đề thi, câu hỏi, bài mẫu, khóa học…) **phải được Admin duyệt** (vòng 3, X3). Đổi role USER ↔ CONTRIBUTOR |
@@ -240,12 +240,12 @@ Các loại câu hỏi L/R: `MCQ_SINGLE`, `MCQ_MULTI`, `TFNG`, `YNNG`, `MATCHING
 ### 4.2 Danh sách & chi tiết đề (SCR21, SCR22 tổng quan, DD01–DD03)
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/exams?q=&source=&status=&sort=&page=` | G/U | `status` là trạng thái riêng của người đang đăng nhập: `NOT_STARTED` \| `IN_PROGRESS` \| `COMPLETED` (DD02; khách bỏ qua). `sort`: `newest`\|`oldest`\|`title_asc`\|`title_desc` (DD03). Mỗi đề trả số câu/task/part của từng kỹ năng |
-| GET | `/exams/{id}` | G/U | Tiêu đề, `rating_avg`, `rating_count`, `published_at`, `attempt_count`, các kỹ năng (số part, số câu, thời lượng) và `my_progress_percent` |
+| GET | `/exams?q=&source=&status=&sort=&page=` | U | `status` là trạng thái riêng của người đang đăng nhập: `NOT_STARTED` \| `IN_PROGRESS` \| `COMPLETED` (DD02). `sort`: `newest`\|`oldest`\|`title_asc`\|`title_desc` (DD03). Mỗi đề trả số câu/task/part của từng kỹ năng |
+| GET | `/exams/{id}` | U | Tiêu đề, `rating_avg`, `rating_count`, `published_at`, `attempt_count`, các kỹ năng (số part, số câu, thời lượng) và `my_progress_percent` |
 | PUT | `/exams/{id}/reviews/me` | U | `{stars: 1..5, comment?: ≤ 1000}` – màn nháp **SCR37b** (mở từ nút "★ Đánh giá đề thi" ở SCR34). Chỉ người đã nộp ít nhất 1 bài của đề mới được chấm. Mỗi người 1 đánh giá, sửa được |
-| GET | `/exams/{id}/reviews?page=` | G/U | Danh sách đánh giá công khai của đề |
+| GET | `/exams/{id}/reviews?page=` | U | Danh sách đánh giá công khai của đề |
 
-Khách xem được danh sách và chi tiết đề. Bấm "Làm bài" → yêu cầu đăng nhập (trang chủ ghi "Cần đăng nhập"). ⚠️ GIẢ ĐỊNH C07.
+**Khách không xem được gì ngoài SCR01** (vòng 8, E1). Mọi API nội dung trả `401 UNAUTHENTICATED` khi không có token; frontend chuyển về SCR01.
 
 ### 4.3 Bắt đầu một lượt làm bài (Chọn chế độ, MD04, Hướng dẫn)
 `POST /attempts` (U)
@@ -434,8 +434,8 @@ Bài đăng có hai nguồn: Moderator/Admin soạn trực tiếp (không cần 
 
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/posts?category=&q=&page=` | G/U | Danh sách công khai (bài ghim đứng đầu). `category` ∈ `ANNOUNCEMENT` (Thông báo) \| `TIP` (Mẹo học) \| `NEWS` (Tin tức) \| `DISCUSSION` (⚠️ GIẢ ĐỊNH cho bài của Contributor) |
-| GET | `/posts/{id}` | G/U | Chi tiết |
+| GET | `/posts?category=&q=&page=` | U | Danh sách công khai (bài ghim đứng đầu). `category` ∈ `ANNOUNCEMENT` (Thông báo) \| `TIP` (Mẹo học) \| `NEWS` (Tin tức) \| `DISCUSSION` (⚠️ GIẢ ĐỊNH cho bài của Contributor) |
+| GET | `/posts/{id}` | U | Chi tiết |
 | GET | `/mod/posts?status=DRAFT\|SCHEDULED\|PUBLISHED&category=&q=` | M | `meta.counts = {all: 14, DRAFT: 3, SCHEDULED: 2, PUBLISHED: 9}` |
 | POST | `/mod/posts` | M | "Soạn bài đăng": `{title, category, body_markdown, cover_upload_id?, publish_at?, pinned}` |
 | PATCH | `/mod/posts/{id}` | M | |
@@ -445,8 +445,8 @@ Bài đăng có hai nguồn: Moderator/Admin soạn trực tiếp (không cần 
 **Bình luận / trả lời** (vòng 2 #2: có). Lồng tối đa 2 cấp: bình luận → trả lời.
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/posts/{id}/comments?sort=newest\|top&cursor=` | G/U | Bình luận cấp 1, mỗi bình luận kèm 3 trả lời đầu và `reply_count` |
-| GET | `/comments/{id}/replies?cursor=` | G/U | Các trả lời còn lại |
+| GET | `/posts/{id}/comments?sort=newest\|top&cursor=` | U | Bình luận cấp 1, mỗi bình luận kèm 3 trả lời đầu và `reply_count` |
+| GET | `/comments/{id}/replies?cursor=` | U | Các trả lời còn lại |
 | POST | `/posts/{id}/comments` | U | `{body (≤ 2000), parent_id?}`. Hiển thị ngay, không cần duyệt trước, kiểm duyệt sau qua báo cáo vi phạm (`target_type=COMMENT`). Sinh thông báo `POST_REPLY` cho tác giả |
 | PATCH | `/comments/{id}` | Người viết | Sửa trong 15 phút đầu, hiện nhãn "đã chỉnh sửa" |
 | DELETE | `/comments/{id}` | Người viết, M | Xóa mềm, hiện "Bình luận đã bị xóa" |
@@ -487,15 +487,15 @@ Course ─┬─ Chapter (Chương 1: Tên chương)
 ### 7.2 Người học (SCR35, SCR36, SCR37)
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/courses?q=&level=&skill=&page=` | G/U | Thẻ khóa học: ảnh, tiêu đề, mô tả ngắn, số bài học, số giờ, `rating_avg`, `rating_count` |
-| GET | `/courses/{id}` | G/U | Tab Giới thiệu: mô tả, "Bạn sẽ học được gì?", trình độ (Cơ bản), số học viên, `my_enrollment` |
-| GET | `/courses/{id}/curriculum` | G/U | Tab Nội dung: chương → bài, kèm tiến độ của tôi ("2/5") |
+| GET | `/courses?q=&level=&skill=&page=` | U | Thẻ khóa học: ảnh, tiêu đề, mô tả ngắn, số bài học, số giờ, `rating_avg`, `rating_count` |
+| GET | `/courses/{id}` | U | Tab Giới thiệu: mô tả, "Bạn sẽ học được gì?", trình độ (Cơ bản), số học viên, `my_enrollment` |
+| GET | `/courses/{id}/curriculum` | U | Tab Nội dung: chương → bài, kèm tiến độ của tôi ("2/5") |
 | POST | `/courses/{id}/enroll` | U | Đăng ký học (tính vào "100k học viên") |
 | GET | `/courses/{id}/lessons/{lesson_id}` | U (đã đăng ký) | SCR36: nội dung bài. Video trả **URL HLS ký tạm thời** |
 | PUT | `/courses/{id}/lessons/{lesson_id}/progress` | U | `{completed: true, position_seconds?}` |
 | POST | `/lessons/{lesson_id}/flashcards/review` | U | `{card_id, grade: AGAIN\|HARD\|GOOD\|EASY}`. Lặp lại ngắt quãng (SM-2) |
 | GET | `/me/flashcards/due?limit=` | U | Các thẻ đến hạn ôn |
-| GET | `/courses/{id}/reviews?sort=featured\|newest&page=` | G/U | `meta.summary = {avg, count, distribution: {5: 78, 4: 15, 3: 5, 2: 1, 1: 1}}` (%) |
+| GET | `/courses/{id}/reviews?sort=featured\|newest&page=` | U | `meta.summary = {avg, count, distribution: {5: 78, 4: 15, 3: 5, 2: 1, 1: 1}}` (%) |
 | PUT | `/courses/{id}/reviews/me` | U (đã đăng ký) | SCR37: `{stars, comment?}`. Mỗi người 1 đánh giá, công khai |
 | DELETE | `/courses/{id}/reviews/me` | U | |
 
@@ -705,7 +705,7 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | 7 | C04 | OCR viết tay | Tối đa 4 ảnh/task. Văn bản OCR được đưa vào ô soạn để người học sửa trước khi nộp. Chấm theo văn bản cuối cùng | Mục 4.4 |
 | 8 | C05 | Khóa đăng nhập | Khóa theo cặp (tài khoản, IP) 15 phút sau 5 lần sai, kèm CAPTCHA theo IP | Mục 11.2 |
 | 9 | C06 | "Email chưa xác thực" lộ email tồn tại | Chỉ báo khi mật khẩu đúng | `403 EMAIL_NOT_VERIFIED` |
-| 10 | C07 | Khách xem được gì | Xem trang chủ, danh sách và chi tiết đề, khóa học, bài đăng. Làm bài/học/bình luận phải đăng nhập | Quyền `G` |
+| 10 | C07 | Khách xem được gì | ~~Xem trang chủ, đề, khóa học, bài đăng~~ → **vòng 8 (E1): khách chỉ thấy SCR01**, đăng nhập rồi mới vào được bất cứ màn nào | Mọi API nội dung là `U` |
 | 11 | C08 | Moderator vs Admin | Moderator: duyệt nội dung, báo cáo vi phạm, thư viện, bài đăng, khóa học, xem báo cáo hệ thống, đổi role USER↔CONTRIBUTOR. Chỉ Admin: cấp Mod/Admin, bảo mật, cài đặt, nhật ký, xuất Excel | Mục 2 |
 | 12 | B04 | Tiêu đề cột bị copy sai | SCR27: Mã bài · Người làm · Kỹ năng · Điểm · Trạng thái · Thời gian nộp. "Đóng góp của tôi": Tiêu đề · Loại · Trạng thái · Ngày gửi · Lượt dùng | Trường trả về theo tên cột mới |
 | 13 | B05 | Hai bộ modal duyệt/từ chối | Dùng bộ **SCR32**. Lý do từ chối = hợp hai danh sách. Nhận xét 10–500 ký tự | Mục 6.4 |
@@ -736,5 +736,5 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | X9 | Chuyên mục "Thảo luận" | **Giữ** | `posts.category`: `ANNOUNCEMENT`\|`TIPS`\|`NEWS`\|`DISCUSSION` |
 | Q2 | Đóng góp của tôi | Chỉ hiện nội dung của chính Contributor | `GET /me/contributions` luôn lọc theo người gọi |
 | Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | — |
-| Q9 | Tìm kiếm | **Tìm chung** (DD11) | `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3` (G/U, `q` ≥ 2 ký tự, chỉ nội dung đã xuất bản, nhóm USER theo quy tắc `/users/search`, 30/phút) |
+| Q9 | Tìm kiếm | **Tìm chung** (DD11) | `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3` (U, `q` ≥ 2 ký tự, chỉ nội dung đã xuất bản, nhóm USER theo quy tắc `/users/search`, 30/phút) |
 | C2 | Trang chủ khách | Bỏ "Trang chủ · Chưa đăng nhập". **SCR01** là trang cho khách, đăng nhập xong vào SCR44. Đăng xuất về SCR01 | Không đổi |

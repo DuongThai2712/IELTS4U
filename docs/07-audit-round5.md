@@ -90,3 +90,12 @@ Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ t
 | Q1 | 🟠 | Speaking trực tiếp với Examiner |
 | G9 | 🟡 | Footer SCR01 có "Về chúng tôi", "Điều khoản dịch vụ", "Hỗ trợ & liên hệ" nhưng **không có màn đích**. Đăng ký thường cần trang Điều khoản để người dùng đồng ý |
 | G10 | 🟡 | SCR02 Đăng nhập và SCR03 Đăng ký **không có lối quay về SCR01** (thiếu logo bấm được hoặc nút "← Trang chủ") |
+
+## H. Vòng 8 (28/11/2026)
+
+| ID | Chủ dự án | Đã làm |
+|---|---|---|
+| E1 | **Khách không xem được gì**, theo quyết định mới | `02`: mọi API đề thi, đánh giá đề, khóa học, bài đăng, bình luận và `/search` chuyển từ `G/U` sang **`U`**. Khách chỉ gọi được API xác thực (`/auth/*`) và beacon `/analytics/events`. Frontend chặn mọi route ngoài SCR01, SCR02–SCR05, SCR07, SCR08 và chuyển về SCR01 |
+| G10 | Dựng thử | Thêm link **"← Về trang chủ"** (clone kiểu chữ "← Quay lại khóa học" của SCR37), canh phải ngang logo. Logo bấm được → SCR01. Áp dụng cho 20 màn xác thực: SCR02 ×6, SCR03 ×3, SCR04 ×4, SCR05 ×2, SCR07 ×3, SCR08 ×2. **Không** áp cho SCR06 Mục tiêu học tập vì lúc đó người dùng đã đăng nhập |
+
+Còn mở: **Q1** (Speaking với Examiner) và **G9** (các trang ở footer SCR01).
