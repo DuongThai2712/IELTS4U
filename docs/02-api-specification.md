@@ -668,6 +668,7 @@ Mỗi job có `model_version` và được lưu lại để kiểm toán và ch�
 | `/attempts/*/answers` | 12/phút/lượt làm bài |
 | Nhắn tin | 20 tin/10 giây |
 | `/users/search` | 30/phút |
+| `/search` | 30/phút |
 | `/ai/chat/*` | 30 tin/giờ |
 
 ### 11.5 Khác
@@ -734,4 +735,5 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | X8 | MD-03/MD-07 và SCR32 | Theo chỉnh sửa của chủ dự án: SCR32 Phê duyệt → MD-07 xác nhận cuối. MD-03 chờ chốt (Q10, `06`) | Không đổi (6.4) |
 | X9 | Chuyên mục "Thảo luận" | **Giữ** | `posts.category`: `ANNOUNCEMENT`\|`TIPS`\|`NEWS`\|`DISCUSSION` |
 | Q2 | Đóng góp của tôi | Chỉ hiện nội dung của chính Contributor | `GET /me/contributions` luôn lọc theo người gọi |
-| Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | Đích của tìm kiếm chưa chốt (Q9 ở `06`) |
+| Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | — |
+| Q9 | Tìm kiếm | **Tìm chung** (DD11) | `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3` (G/U, `q` ≥ 2 ký tự, chỉ nội dung đã xuất bản, nhóm USER theo quy tắc `/users/search`, 30/phút) |

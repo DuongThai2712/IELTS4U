@@ -230,6 +230,25 @@ Câu hỏi cần trả lời: Examiner là ai (vai trò mới hay người thậ
 ### Câu hỏi mới
 | # | Câu hỏi | Đang tạm làm |
 |---|---|---|
-| Q9 | Bấm icon tìm kiếm thì mở gì? Tìm chung (đề thi, khóa học, bài đăng, người dùng) hay chỉ tìm đề thi? Figma chưa có màn kết quả tìm kiếm chung | Icon chưa nối luồng. Đề xuất: ô tìm kiếm xổ xuống, kết quả chia nhóm Đề thi / Khóa học / Diễn đàn / Người dùng |
+| Q9 | ✅ **Chốt: tìm chung.** Bấm icon tìm kiếm thì mở gì? Tìm chung (đề thi, khóa học, bài đăng, người dùng) hay chỉ tìm đề thi? Figma chưa có màn kết quả tìm kiếm chung | Icon chưa nối luồng. Đề xuất: ô tìm kiếm xổ xuống, kết quả chia nhóm Đề thi / Khóa học / Diễn đàn / Người dùng |
 | Q10 | MD-03 (Từ chối nội dung) vẫn không có màn nào mở tới. Giữ lại làm bước xác nhận sau SCR32 Từ chối (giống MD-07), hay bỏ? | Không thay đổi, chờ chủ dự án |
-| Q11 | Thanh trên mobile không còn chỗ cho icon tìm kiếm | Đề xuất: đặt ô tìm kiếm ở đầu sidebar mobile |
+| Q11 | ✅ **Chốt: đồng ý.** Thanh trên mobile không còn chỗ cho icon tìm kiếm | Đề xuất: đặt ô tìm kiếm ở đầu sidebar mobile |
+
+## 11. Vòng 5 (28/11/2026)
+
+| Mục | Chủ dự án | Đã làm |
+|---|---|---|
+| Q9 | Tìm kiếm **chung** | Dựng **DD11 · Tìm kiếm chung** (`2040:437`), là overlay Manual xổ dưới icon kính lúp, canh phải, rộng 420px, cùng kiểu thẻ với DD09. Gồm ô nhập và 4 nhóm kết quả: Đề thi / Khóa học / Diễn đàn / Người dùng. Mỗi kết quả → màn chi tiết. "Xem thêm ›" → màn tìm kiếm riêng của module (SCR21 tìm thấy, SCR35, SCR41, SCR-17). Đã nối icon tìm kiếm trên 49 màn |
+| Q11 | Đồng ý | Thêm ô "Tìm kiếm..." ở đầu sidebar mobile (M02, M02b), clone từ ô tìm kiếm SCR21. Chưa nối luồng vì chưa có màn kết quả tìm kiếm cho mobile |
+| Q10 | Hỏi lại: SCR32 do Claude tự thêm hay đã có trước? | Xem giải thích bên dưới |
+
+**Về Q10 (nguồn gốc SCR32):**
+- SCR32 (`397:1202` Từ chối, `397:1298` Phê duyệt) **đã có sẵn trong file của nhóm** từ trước khi Claude chỉnh sửa Figma.
+- Bằng chứng: báo cáo đối chiếu đầu tiên (`01`, mục B05, commit đầu) đã liệt kê SCR32 và MD-03/MD-07, trước mọi lần ghi lên Figma.
+- ID dạng `397:…` thuộc dải ID của nhóm. Mọi frame do Claude tạo đều có ID từ `2004:…` trở đi và tên có chữ "BẢN NHÁP".
+- Trong lịch sử phiên làm việc còn lưu được, không có thao tác nào của Claude đặt liên kết tới SCR32 hay tới MD-07.
+
+API tìm kiếm chung (bổ sung vào `02`):
+- `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3`, quyền G/U, `q` ≥ 2 ký tự.
+- Trả `{EXAM: [...], COURSE: [...], POST: [...], USER: [...]}`. Nhóm USER chỉ trả khi đã đăng nhập và tuân theo quy tắc của `/users/search` (email phải trùng khớp hoàn toàn).
+- Chỉ trả nội dung `APPROVED`/đã xuất bản. Giới hạn 30 lần/phút.
