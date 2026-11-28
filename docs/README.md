@@ -7,3 +7,4 @@
 | 2 | [`02-api-specification.md`](02-api-specification.md) | Đặc tả danh sách API v1 (REST + WebSocket + hợp đồng AI Service) |
 | 3 | [`03-figma-draft-screens.md`](03-figma-draft-screens.md) | Màn hình bổ sung (bản nháp) đã tạo trên Figma: SCR38–SCR43, SCR33 + MD09, header người học mới và bảng màu dùng chung |
 | 4 | [`04-prototype-flows.md`](04-prototype-flows.md) | Kiểm tra & kéo luồng prototype: 10 luồng, liên kết đã sửa, lỗ hổng thiết kế |
+| 5 | [`05-gap-audit.md`](05-gap-audit.md) | Rà soát tổng thể: mâu thuẫn còn tồn tại, màn còn thiếu, nút chưa nối |
