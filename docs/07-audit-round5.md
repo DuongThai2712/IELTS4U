@@ -31,7 +31,7 @@ Không xét MD-03 (chủ dự án sẽ xem sau).
 | C2 | 🟠 | **Hai trang chủ cho khách**: SCR01 Onboarding (`58:158`, header kiểu A cũ, không màn nào dẫn tới) và "Trang chủ · Chưa đăng nhập" (`498:371`, là điểm bắt đầu luồng 1, header kiểu riêng có nút Đăng nhập/Đăng kí) | Dùng `498:371`. Đánh dấu SCR01 là bản cũ, hoặc cho biết SCR01 dùng vào lúc nào |
 | C3 | 🟡 | **Dashboard tiến độ** chỉ vào được qua tab ở màn Hồ sơ. Mục "Tài khoản" đã bỏ, menu avatar không có Dashboard | Thêm "Dashboard tiến độ" vào menu avatar (DD09) |
 | C4 | 🟡 | Mobile: icon tin nhắn và ô tìm kiếm trong sidebar chưa có màn đích (chưa có Hộp thư và kết quả tìm kiếm cho mobile) | Dựng thêm 2 màn mobile, hoặc để khi code tự suy theo quy tắc mobile |
-| C5 | 🟠 | Q1, Speaking với Examiner: vẫn chờ chủ dự án (vị trí ở `06` mục 10) | — |
+| C5 | 🟠 | Q1, Speaking với Examiner → ✅ vòng 9: đã bỏ | — |
 
 ## D. Vòng 6 (28/11/2026): chủ dự án trả lời C1–C5
 
@@ -59,7 +59,7 @@ Còn mở: **Q1** (Speaking với Examiner) và **MD-03**. Chủ dự án sẽ t
 **Frame không có liên kết tới:** là **trạng thái phụ** (lỗi, rỗng, hover, đang tải) hoặc biến thể. Đây là thông lệ thiết kế, không phải mâu thuẫn. Ngoại lệ:
 - MD06b: rẽ nhánh theo `attempt.mode` khi code (Q5).
 - M02 (khung sidebar riêng): bản dùng thật là M02b.
-- MD-03: chờ chủ dự án.
+- MD-03: ✅ đã bỏ ở vòng 7.
 
 **⚠️ Mâu thuẫn mới cần chủ dự án quyết:**
 
@@ -129,3 +129,24 @@ Chủ dự án duyệt bảng ở mục I và chọn **đổi khung ảnh thành
 
 Câu hỏi mẫu là dữ liệu minh họa. Khi code, nội dung lấy từ `parts[].questions` của đề. Số thứ tự "Câu x/n" lấy từ `question_count`.
 Còn mở: **G9** (các trang ở footer SCR01).
+
+## K. Rà soát lần 5 (sau vòng 10)
+
+**Kiểm tra tự động:**
+- 162 frame, 1.245 liên kết, **0 liên kết hỏng**.
+- 49/49 header người học đạt.
+- Không còn chữ examiner/meeting/waiting room/A-IELTS/1 thiết bị/không cần duyệt trên màn hình. "Introduction and interview" là tên chính thức của Speaking Part 1 trong IELTS, giữ nguyên.
+
+**Đã tự sửa trong tài liệu:**
+- `02`: chuyên mục `DISCUSSION` bỏ nhãn "GIẢ ĐỊNH" (đã chốt X9).
+- Thống nhất mã chuyên mục `TIP`. Trước đó mục 12.4 viết nhầm thành `TIPS`.
+- `06`, `07`: đánh dấu Q1, Q10/MD-03 đã xong.
+
+**Còn lại:**
+
+| ID | Mức | Nội dung | Đề xuất |
+|---|---|---|---|
+| G9 | 🟡 | Footer SCR01 có 3 trang chưa có màn | Dựng nháp, hoặc để sau |
+| K1 | 🟡 | Đơn vị đánh giá chưa thống nhất: đề thi và khóa học ghi "(1,000 votes)" hoặc "(12.5k votes)" (SCR22, SCR25, SCR35), còn thẻ khóa học ở SCR44 ghi "(12.5k đánh giá)" | Dùng "đánh giá" thống nhất |
+| K2 | 🟡 | Dữ liệu mẫu còn chữ "Summer" trong ô nhập SCR02/03/07 (`summer@example.com`, `Summer12345678`, tên "Summer"). Trang "Logo" và "Summer Band Button System" vẫn mang tên cũ | Đổi dữ liệu mẫu (ví dụ `minhanh@example.com`). Đổi tên 2 trang hệ thống thiết kế nếu muốn |
+| K3 | ℹ️ | `02` còn **14 mục ⚠️ GIẢ ĐỊNH** chưa được xác nhận riêng (mục 12.2, đang áp dụng theo đề xuất). Ví dụ: dung lượng video 2 GB, tối đa 4 ảnh viết tay/task, xóa mềm bài thi, chỉ bạn bè mới nhắn tin được, cách tính % tiến độ, định nghĩa KPI "lượt truy cập" | Chủ dự án duyệt danh sách mục 12.2 một lần |

@@ -195,7 +195,7 @@ So sánh: màn admin "Bài đăng" gốc (`364:6249`) chỉ có **Thông báo / 
 | Mục | Chủ dự án chốt | Đã làm |
 |---|---|---|
 | X8 | Theo chỉnh sửa của chủ dự án trên Figma | Trong file hiện tại, nút "Duyệt tài liệu" ở SCR32 (`Frame 424`) **dẫn tới MD-07** (`145:623`). Vậy luồng duyệt là: SCR-15 → SCR32 Phê duyệt (chọn hiển thị ngay hoặc lên lịch, ghi chú) → **MD-07 xác nhận lần cuối** → hàng chờ SCR-14. Đã nối nút "Hủy" của MD-07 về SCR-15. **MD-03 vẫn chưa có lối vào**: luồng từ chối đang dùng SCR32 Từ chối (xem Q10) |
-| X9 | Giữ "Thảo luận" | `posts.category` gồm `ANNOUNCEMENT`, `TIPS`, `NEWS`, `DISCUSSION` (bài của Contributor) |
+| X9 | Giữ "Thảo luận" | `posts.category` gồm `ANNOUNCEMENT`, `TIP`, `NEWS`, `DISCUSSION` (bài của Contributor) |
 | Q1 | Cần vị trí chính xác, chủ dự án sẽ trả lời sau | Xem bảng dưới |
 | Q2 | "Đóng góp của tôi" chỉ hiện bài của chính Contributor đó | Đúng với `GET /me/contributions` (luôn lọc theo người gọi, không nhận `user_id`). Mục này trong menu tài khoản chỉ hiện với role ≥ CONTRIBUTOR |
 | Q3 | Header A | Bản **SCR40 · Contributor** (`2038:846`): header A, nút "Xuất bản" đổi thành **"Gửi duyệt"**, breadcrumb → Đóng góp của tôi. Chip "Khóa học" ở SCR29 → màn này |
@@ -231,7 +231,7 @@ Câu hỏi cần trả lời: Examiner là ai (vai trò mới hay người thậ
 | # | Câu hỏi | Đang tạm làm |
 |---|---|---|
 | Q9 | ✅ **Chốt: tìm chung.** Bấm icon tìm kiếm thì mở gì? Tìm chung (đề thi, khóa học, bài đăng, người dùng) hay chỉ tìm đề thi? Figma chưa có màn kết quả tìm kiếm chung | Icon chưa nối luồng. Đề xuất: ô tìm kiếm xổ xuống, kết quả chia nhóm Đề thi / Khóa học / Diễn đàn / Người dùng |
-| Q10 | MD-03 (Từ chối nội dung) vẫn không có màn nào mở tới. Giữ lại làm bước xác nhận sau SCR32 Từ chối (giống MD-07), hay bỏ? | Không thay đổi, chờ chủ dự án |
+| Q10 | MD-03 (Từ chối nội dung) vẫn không có màn nào mở tới. Giữ lại làm bước xác nhận sau SCR32 Từ chối (giống MD-07), hay bỏ? | ✅ Vòng 7: **đã bỏ MD-03** |
 | Q11 | ✅ **Chốt: đồng ý.** Thanh trên mobile không còn chỗ cho icon tìm kiếm | Đề xuất: đặt ô tìm kiếm ở đầu sidebar mobile |
 
 ## 11. Vòng 5 (28/11/2026)

@@ -434,7 +434,7 @@ Bài đăng có hai nguồn: Moderator/Admin soạn trực tiếp (không cần 
 
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | `/posts?category=&q=&page=` | U | Danh sách công khai (bài ghim đứng đầu). `category` ∈ `ANNOUNCEMENT` (Thông báo) \| `TIP` (Mẹo học) \| `NEWS` (Tin tức) \| `DISCUSSION` (⚠️ GIẢ ĐỊNH cho bài của Contributor) |
+| GET | `/posts?category=&q=&page=` | U | Danh sách công khai (bài ghim đứng đầu). `category` ∈ `ANNOUNCEMENT` (Thông báo) \| `TIP` (Mẹo học) \| `NEWS` (Tin tức) \| `DISCUSSION` (Thảo luận, bài của Contributor – đã xác nhận vòng 4, X9) |
 | GET | `/posts/{id}` | U | Chi tiết |
 | GET | `/mod/posts?status=DRAFT\|SCHEDULED\|PUBLISHED&category=&q=` | M | `meta.counts = {all: 14, DRAFT: 3, SCHEDULED: 2, PUBLISHED: 9}` |
 | POST | `/mod/posts` | M | "Soạn bài đăng": `{title, category, body_markdown, cover_upload_id?, publish_at?, pinned}` |
@@ -733,7 +733,7 @@ Mỗi dòng dưới đây là một quyết định tạm. Chủ dự án chỉ 
 | X6 | Rút nội dung | "Rút về Nháp" | `POST /contributions/{id}/withdraw` (6.2) |
 | X7 | Contributor tạo khóa học | Thêm loại "Khóa học" ở SCR29 | `type = COURSE` (6.1, 7.3) |
 | X8 | MD-03/MD-07 và SCR32 | Theo chỉnh sửa của chủ dự án: SCR32 Phê duyệt → MD-07 xác nhận cuối. **MD-03 đã bỏ** (vòng 7). Từ chối chỉ dùng SCR32 | Không đổi (6.4) |
-| X9 | Chuyên mục "Thảo luận" | **Giữ** | `posts.category`: `ANNOUNCEMENT`\|`TIPS`\|`NEWS`\|`DISCUSSION` |
+| X9 | Chuyên mục "Thảo luận" | **Giữ** | `posts.category`: `ANNOUNCEMENT`\|`TIP`\|`NEWS`\|`DISCUSSION` |
 | Q2 | Đóng góp của tôi | Chỉ hiện nội dung của chính Contributor | `GET /me/contributions` luôn lọc theo người gọi |
 | Q4 | Thanh điều hướng người học | Bỏ mục "Tài khoản" (đã có menu ở avatar), thêm icon tìm kiếm | — |
 | Q9 | Tìm kiếm | **Tìm chung** (DD11) | `GET /search?q=&types=EXAM,COURSE,POST,USER&limit_per_type=3` (U, `q` ≥ 2 ký tự, chỉ nội dung đã xuất bản, nhóm USER theo quy tắc `/users/search`, 30/phút) |
