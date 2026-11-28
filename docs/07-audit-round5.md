@@ -150,3 +150,21 @@ Còn mở: **G9** (các trang ở footer SCR01).
 | K1 | 🟡 | Đơn vị đánh giá chưa thống nhất: đề thi và khóa học ghi "(1,000 votes)" hoặc "(12.5k votes)" (SCR22, SCR25, SCR35), còn thẻ khóa học ở SCR44 ghi "(12.5k đánh giá)" | Dùng "đánh giá" thống nhất |
 | K2 | 🟡 | Dữ liệu mẫu còn chữ "Summer" trong ô nhập SCR02/03/07 (`summer@example.com`, `Summer12345678`, tên "Summer"). Trang "Logo" và "Summer Band Button System" vẫn mang tên cũ | Đổi dữ liệu mẫu (ví dụ `minhanh@example.com`). Đổi tên 2 trang hệ thống thiết kế nếu muốn |
 | K3 | ℹ️ | `02` còn **14 mục ⚠️ GIẢ ĐỊNH** chưa được xác nhận riêng (mục 12.2, đang áp dụng theo đề xuất). Ví dụ: dung lượng video 2 GB, tối đa 4 ảnh viết tay/task, xóa mềm bài thi, chỉ bạn bè mới nhắn tin được, cách tính % tiến độ, định nghĩa KPI "lượt truy cập" | Chủ dự án duyệt danh sách mục 12.2 một lần |
+
+## L. Vòng 11 (28/11/2026)
+
+| ID | Chủ dự án | Đã làm |
+|---|---|---|
+| G9 | Dựng nháp | 3 trang cho khách, dựng từ khối của SCR01: logo, chân trang, Heading1 màu cam, Heading3, Body2. Góc phải có nút Đăng kí / Đăng nhập (Button S), trên tiêu đề có link "← Về trang chủ". Chỉ hiển thị nội dung tĩnh, **không gọi API**, nên đúng quy tắc E1 (khách chỉ dùng API xác thực) |
+| K1 | Sửa | Thay "votes" bằng **"đánh giá"** ở 9 chỗ (SCR22 chi tiết đề, SCR25 ×6, SCR35 ×3). Số theo kiểu Việt Nam: "(1.000 đánh giá)", "(12.5k đánh giá)" như thẻ khóa học ở SCR44 |
+| K2 | Giữ nguyên dữ liệu mẫu | Không đổi |
+
+**3 trang mới:**
+- **SCR47 · Về chúng tôi** (`2056:435`): sứ mệnh, điểm khác biệt, kiểm duyệt nội dung, đội ngũ (IS207).
+- **SCR48 · Điều khoản dịch vụ** (`2056:481`): tài khoản (tối đa 3 thiết bị, chống tạo nhiều tài khoản từ 1 IP), nội dung đóng góp, hành vi bị cấm, điểm AI chỉ mang tính tham khảo, dữ liệu cá nhân và quyền xóa, thay đổi điều khoản. **Văn bản nháp, cần rà soát pháp lý trước khi phát hành.**
+- **SCR49 · Hỗ trợ & liên hệ** (`2056:533`): thông tin liên hệ lấy từ chân trang, và 4 câu hỏi thường gặp (quên mật khẩu, email xác thực, bị đăng xuất, đóng góp đề). Không có biểu mẫu gửi yêu cầu, vì khách không được gọi API ngoài xác thực.
+
+**Nối luồng:**
+- Link chân trang trên SCR01 và trên cả 3 trang trỏ tới nhau.
+- Dòng "Tôi đồng ý với **Điều khoản dịch vụ**" ở SCR03 (3 trạng thái) → SCR48.
+- Logo / "← Về trang chủ" → SCR01. Đăng nhập → SCR02, Đăng kí → SCR03.
