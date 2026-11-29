@@ -224,3 +224,27 @@ Còn mở: **G9** (các trang ở footer SCR01).
 
 - Đã nối trên **22 màn quản trị**, tổng 65 liên kết.
 - Ghi chú: Admin/Mod mở Hồ sơ và Bảo mật thì dùng chung màn SCR09/SCR11 (header người học), vì Figma chưa có màn hồ sơ riêng cho quản trị.
+
+## Q. Rà soát lần 8 (sau vòng 13)
+
+**Kiểm tra tự động:**
+- 1.347 liên kết, **0 liên kết hỏng**.
+- 22/22 header quản trị: mọi mục đã nối (trừ mục đang chọn trên chính màn đó).
+- Lần đầu quét **mọi nút (Button) chưa nối** trên toàn file.
+
+**Đã tự sửa:**
+- SCR21 Danh sách bài thi (Default và Tìm thấy): 4 nút **"Xem chi tiết"** trên thẻ đề chưa nối → SCR22 chi tiết đề.
+- Bản nháp SCR40 / 40a–c: "Xuất bản" → SCR45; "Xem trước" → SCR36 (góc nhìn người học).
+- SCR40 Contributor: "Gửi duyệt" → Đóng góp của tôi.
+
+**Nút chưa nối nhưng hợp lệ (không cần màn đích):**
+- Bộ lọc trong trang: Tất cả / Listening / … ở SCR33, SCR35; chuyên mục ở SCR41.
+- Nút ở trạng thái đang chạy: "Đang đăng nhập…", "Gửi lại sau 00:45", "Đang đăng xuất…".
+- "Lưu nháp", "Phân giải bằng AI", "Lưu cấu hình", "Gửi" bình luận: thao tác tại chỗ, kết quả hiện ngay trên cùng màn.
+
+**Còn hỏi:**
+
+| ID | Mức | Nội dung | Đề xuất |
+|---|---|---|---|
+| Q12 | 🟡 | SCR10 Mục tiêu học tập: nút "Lưu thay đổi" **không có trạng thái "Lưu thành công"** (SCR09 Hồ sơ có) | Dùng toast giống "Toast · Đã xóa bài làm" với chữ "Đã lưu mục tiêu", hoặc thêm frame SCR10 – Lưu thành công nhân bản từ SCR09 |
+| Q13 | 🟡 | Admin/Mod dùng chung màn Hồ sơ và Bảo mật (header người học) | Giữ, hoặc dựng bản có header quản trị |
