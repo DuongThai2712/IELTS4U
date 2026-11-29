@@ -248,3 +248,7 @@ Còn mở: **G9** (các trang ở footer SCR01).
 |---|---|---|---|
 | Q12 | 🟡 | SCR10 Mục tiêu học tập: nút "Lưu thay đổi" **không có trạng thái "Lưu thành công"** (SCR09 Hồ sơ có) | Dùng toast giống "Toast · Đã xóa bài làm" với chữ "Đã lưu mục tiêu", hoặc thêm frame SCR10 – Lưu thành công nhân bản từ SCR09 |
 | Q13 | 🟡 | Admin/Mod dùng chung màn Hồ sơ và Bảo mật (header người học) | Giữ, hoặc dựng bản có header quản trị |
+
+## R. Vòng 14 (29/11/2026)
+- **Q12 → (a):** dựng **Toast · Đã lưu mục tiêu** (`2062:441`), nhân bản "Toast · Đã xóa bài làm". Đây là overlay Manual, hiện ngay dưới nút "Lưu thay đổi" của SCR10 và tự đóng sau 2 giây (`AFTER_TIMEOUT` → đóng). API: `PUT /me/goals` trả 200 thì hiện toast, lỗi thì hiện lỗi tại form.
+- **Q13 → giữ nguyên:** Admin/Mod dùng chung SCR09 Hồ sơ và SCR11 Bảo mật với người học. Từ đó bấm "Giao diện quản trị"… **lưu ý:** header người học không có lối quay lại khu quản trị. Khi code, người có role ≥ MODERATOR thấy thêm mục **"Khu quản trị" → SCR46** trong menu avatar DD09. Figma chưa thể hiện mục này.
