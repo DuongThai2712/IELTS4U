@@ -141,3 +141,14 @@ Commit code: `3b0d070` trên `feature/system-build`. Kiểm thử 21/21 đạt.
    - (c) Mở chế độ **xem và sửa nhanh** thông tin người dùng ngay trên bảng (vai trò, khóa/mở khóa…);
    - (d) Khác (mô tả giúp).
 2. **IP chặn thủ công không nằm trong bảng.** Bảng SCR39 chỉ liệt kê IP tạo nhiều tài khoản. Một IP chặn bằng tay mà không tạo tài khoản nào sẽ không hiện ở đâu, nên không "Bỏ chặn" được từ giao diện (chỉ được tính vào chỉ số "IP bị chặn"). Đề xuất: bấm thẻ chỉ số **"IP bị chặn"** mở danh sách IP đang bị chặn, mỗi dòng có "Bỏ chặn". Đồng ý không?
+
+## 8. Vòng 20 (29/11/2026)
+
+| # | Quyết định | Đã làm |
+|---|---|---|
+| 1 | "Dữ liệu mẫu" chỉ để trình bày, kết hợp (b) và (c) | Bấm nút mở thẻ (cùng kiểu DD10/DD12, canh phải dưới nút) gồm 2 phần. **HIỂN THỊ CỘT**: bật/tắt Email, Vai trò, Ngày tạo, Hoạt động gần nhất; lựa chọn được nhớ trong trình duyệt (`localStorage`). **CHỈNH SỬA** → "Sửa nhanh trên bảng": nhãn vai trò thành ô chọn (chỉ các vai trò người thao tác được phép đặt, như SCR13), đổi xong mở MD2 để xác nhận; với Admin, cột cuối có thêm nút "Khóa" / "Mở khóa" (hộp khóa có ô lý do, cảnh báo thu hồi mọi phiên) |
+| 2 | Danh sách IP bị chặn từ thẻ "IP bị chặn" | Thẻ chỉ số "IP bị chặn" bấm được, mở hộp "IP ĐANG BỊ CHẶN" (khung MD2): IP/dải, lý do, hạn chặn hoặc "vĩnh viễn", nút "Bỏ chặn". Bỏ chặn xong, chỉ số và bảng cập nhật ngay |
+
+Các hộp thoại biểu mẫu quản trị (Chặn IP thủ công, Khóa tài khoản, IP đang bị chặn) dùng chung `components/admin/AdminForm.module.css`. MD2 chuyển sang `components/admin/RoleConfirm.tsx` để SCR12 và SCR13 cùng dùng.
+
+Commit: nhánh `feature/system-build`. Module 7 hoàn tất; bước tiếp theo là giai đoạn 2 (Module 1 + A-IELTS).
