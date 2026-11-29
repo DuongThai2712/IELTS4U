@@ -1,4 +1,4 @@
-/* Hộp "Chặn IP thủ công" — dựng thẳng trong code theo khung MD2 (116:1037) và ô nhập SCR39 (chủ dự án duyệt vòng 19). */
+/* Hộp thoại biểu mẫu của khu quản trị (Chặn IP thủ công, Khóa tài khoản, IP đang bị chặn) — dựng thẳng trong code theo khung MD2 (116:1037) và ô nhập SCR39 (chủ dự án duyệt vòng 19). */
 .box { width: 915px; background: #f7f0df; border-radius: 20px; padding: 56px 44px 29px; }
 .title { margin: 0; font-weight: 600; font-size: 30px; line-height: normal; color: #2f2a24; }
 .card { margin-top: 20px; width: 827px; background: #fff; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.04)); }
@@ -19,3 +19,15 @@
 .ok:disabled, .cancel:disabled { opacity: 0.6; cursor: default; }
 .cancel:focus-visible, .ok:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .formErr { margin-top: 16px; }
+.who { font-weight: 600; font-size: 24px; color: #2f2a24; line-height: normal; }
+.whoSub { margin-top: 4px; font-weight: 300; font-size: 16px; color: #6d665d; line-height: normal; }
+.list { display: flex; flex-direction: column; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eedfc1; }
+.item:last-child { border-bottom: 0; }
+.itemMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: normal; }
+.itemMain strong { font-weight: 600; font-size: 14px; color: #292a26; }
+.itemMain span { font-size: 13px; color: #8a8980; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unblock { padding: 5px 10px; border-radius: 6px; background: #fff; border: 1px solid #e6c797; color: #886234; font-family: inherit; font-weight: 500; font-size: 12px; cursor: pointer; }
+.unblock:disabled { opacity: 0.6; cursor: default; }
+.empty { font-size: 14px; color: #8a8980; }
+.scroll { max-height: 360px; overflow: auto; }

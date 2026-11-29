@@ -62,3 +62,6 @@
 .all { font-weight: 600; font-size: 14px; color: var(--brand); line-height: normal; }
 .saveErr { margin: 0; font-size: 13px; color: #b42318; text-align: right; }
 .log:focus-visible, .act:focus-visible, .all:focus-visible, .line input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.kpiBtn { border: 0; padding: 0; text-align: left; cursor: pointer; font-family: inherit; }
+.kpiBtn:hover { background: #fdf8ef; }
+.kpiBtn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }

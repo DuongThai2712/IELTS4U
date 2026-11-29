@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { RequireAuth } from '@/components/RequireAuth';
 import { StateInner } from '@/components/state/StateScreen';
 import { api, ApiError } from '@/lib/api';
+import { BlockedIpsDialog } from '@/components/admin/BlockedIpsDialog';
 import { BlockIpDialog } from './BlockIpDialog';
 import s from './page.module.css';
 
@@ -61,6 +62,7 @@ function SecurityPage() {
   const [failed, setFailed] = useState(false);
   const [busyIp, setBusyIp] = useState('');
   const [manual, setManual] = useState(false);
+  const [blockedList, setBlockedList] = useState(false);
 
   const toForm = (c: Settings) => ({ max_sessions_per_user: String(c.max_sessions_per_user), session_idle_days: String(c.session_idle_days), login_max_failures: String(c.login_max_failures), login_lock_minutes: String(c.login_lock_minutes), window_minutes: String(c.signup_per_ip.window_minutes), captcha_after: String(c.signup_per_ip.captcha_after), block_after: String(c.signup_per_ip.block_after) });
 
@@ -152,7 +154,7 @@ function SecurityPage() {
         <div className={`${s.kpi} ${s.kpiMain}`}><span>Phiên hoạt động</span><strong>{sum.active_sessions}</strong></div>
         <div className={s.kpi}><span>Đăng nhập lỗi (24h)</span><strong>{sum.failed_logins_24h}</strong></div>
         <div className={s.kpi}><span>Tài khoản bị khóa</span><strong>{sum.locked_accounts}</strong></div>
-        <div className={s.kpi}><span>IP bị chặn</span><strong>{sum.blocked_ips}</strong></div>
+        <button type="button" className={`${s.kpi} ${s.kpiBtn}`} onClick={() => setBlockedList(true)} aria-label={`IP bị chặn: ${sum.blocked_ips}. Xem danh sách`}><span>IP bị chặn</span><strong>{sum.blocked_ips}</strong></button>
       </div>
 
       <div className={s.row}>
@@ -230,6 +232,7 @@ function SecurityPage() {
         </div>
       </div>
       <BlockIpDialog open={manual} onClose={() => setManual(false)} onDone={() => void loadLive()} />
+      <BlockedIpsDialog open={blockedList} onClose={() => setBlockedList(false)} onChanged={() => void loadLive()} />
     </div>
   );
 }

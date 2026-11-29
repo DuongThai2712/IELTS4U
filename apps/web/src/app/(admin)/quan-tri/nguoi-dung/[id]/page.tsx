@@ -6,7 +6,7 @@ import { StateInner } from '@/components/state/StateScreen';
 import { api, ApiError } from '@/lib/api';
 import { useAuth, type Role } from '@/lib/auth';
 import { relTime, ROLE_LABEL, ROLE_PERMS, ROLES, vnDate } from '@/lib/roles';
-import { RoleConfirm } from './RoleConfirm';
+import { RoleConfirm } from '@/components/admin/RoleConfirm';
 import s from './page.module.css';
 
 /* eslint-disable @next/next/no-img-element */

@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { LockDialog } from '@/components/admin/LockDialog';
+import { RoleConfirm } from '@/components/admin/RoleConfirm';
 import { StateInner } from '@/components/state/StateScreen';
 import { api, apiDownload, ApiError } from '@/lib/api';
 import { useAuth, type Role } from '@/lib/auth';
@@ -9,7 +11,25 @@ import { avatarSwatch, relTime, ROLE_LABEL, ROLES, vnDate } from '@/lib/roles';
 import s from './page.module.css';
 
 /* eslint-disable @next/next/no-img-element */
-interface Row { id: string; full_name: string; email: string; role: Role; created_at: string; last_active_at: string | null }
+interface Row { id: string; full_name: string; email: string; role: Role; status: string; created_at: string; last_active_at: string | null }
+
+/** "Dữ liệu mẫu" (chủ dự án, vòng 20): (b) chọn cột hiển thị + (c) sửa nhanh trên bảng. Lựa chọn cột nhớ theo trình duyệt. */
+type Col = 'email' | 'role' | 'created' | 'last';
+const COLS: { k: Col; label: string }[] = [
+  { k: 'email', label: 'Email' },
+  { k: 'role', label: 'Vai trò' },
+  { k: 'created', label: 'Ngày tạo' },
+  { k: 'last', label: 'Hoạt động gần nhất' },
+];
+const COLS_KEY = 'ielts4u.admin.users.cols';
+function loadCols(): Record<Col, boolean> {
+  const all = { email: true, role: true, created: true, last: true };
+  try {
+    return { ...all, ...(JSON.parse(localStorage.getItem(COLS_KEY) ?? '{}') as Partial<Record<Col, boolean>>) };
+  } catch {
+    return all;
+  }
+}
 interface Meta { page: number; page_size: number; total: number; total_pages: number; counts_by_role: Record<Role | 'total', number> }
 
 const SORTS = [
@@ -46,6 +66,59 @@ function UsersPage() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [cols, setCols] = useState<Record<Col, boolean>>({ email: true, role: true, created: true, last: true });
+  const [quick, setQuick] = useState(false);
+  const [roleEdit, setRoleEdit] = useState<{ u: Row; to: Role } | null>(null);
+  const [roleBusy, setRoleBusy] = useState(false);
+  const [roleErr, setRoleErr] = useState('');
+  const [lockUser, setLockUser] = useState<Row | null>(null);
+  const [reload, setReload] = useState(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setCols(loadCols()), []);
+  useEffect(() => {
+    if (!panel) return;
+    const h = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !panelRef.current?.contains(e.target as Node)) setPanel(false);
+    };
+    document.addEventListener('mousedown', h);
+    document.addEventListener('keydown', h);
+    return () => {
+      document.removeEventListener('mousedown', h);
+      document.removeEventListener('keydown', h);
+    };
+  }, [panel]);
+  function toggleCol(k: Col) {
+    const next = { ...cols, [k]: !cols[k] };
+    setCols(next);
+    try {
+      localStorage.setItem(COLS_KEY, JSON.stringify(next));
+    } catch {
+      /* bỏ qua */
+    }
+  }
+  /** Vai trò mà người đang thao tác được phép đặt cho u (giống SCR13 và API). */
+  const allowedRoles = (u: Row): Role[] => {
+    if (!me || u.id === me.id) return [];
+    if (me.role === 'ADMIN') return ROLES;
+    const basic: Role[] = ['USER', 'CONTRIBUTOR'];
+    return me.role === 'MODERATOR' && basic.includes(u.role) ? basic : [];
+  };
+  async function saveRole() {
+    if (!roleEdit) return;
+    setRoleBusy(true);
+    setRoleErr('');
+    try {
+      await api(`/admin/users/${encodeURIComponent(roleEdit.u.id)}/role`, { method: 'PATCH', body: { role: roleEdit.to } });
+      setRoleEdit(null);
+      setReload((n) => n + 1);
+    } catch (e) {
+      setRoleErr(e instanceof ApiError ? e.message : 'Không thể đổi vai trò. Vui lòng thử lại.');
+    } finally {
+      setRoleBusy(false);
+    }
+  }
 
   useEffect(() => {
     const t = setTimeout(() => setQDebounced(q.trim()), 300);
@@ -69,7 +142,7 @@ function UsersPage() {
     return () => {
       alive = false;
     };
-  }, [query]);
+  }, [query, reload]);
 
   async function exportXlsx() {
     setExporting(true);
@@ -93,6 +166,7 @@ function UsersPage() {
 
   if (error && !rows) return <StateInner kind="error" />;
   const c = meta?.counts_by_role;
+  const actWide = quick && me?.role === 'ADMIN';
   const from = meta && meta.total ? (meta.page - 1) * meta.page_size + 1 : 0;
   const to = meta ? Math.min(meta.page * meta.page_size, meta.total) : 0;
 
@@ -144,21 +218,40 @@ function UsersPage() {
           <img src="/figma/admin/chevron-down.svg" alt="" width={14} height={14} />
         </div>
         <div className={s.spacer} />
-        {/* "Dữ liệu mẫu": Figma chưa định nghĩa hành vi — chờ chủ dự án. */}
-        <button type="button" className={s.sample}>
-          <img src="/figma/admin/sliders.svg" alt="" width={16} height={16} />
-          Dữ liệu mẫu
-        </button>
+        <div className={s.sampleWrap} ref={panelRef}>
+          <button type="button" className={s.sample} aria-haspopup="dialog" aria-expanded={panel} onClick={() => setPanel(!panel)}>
+            <img src="/figma/admin/sliders.svg" alt="" width={16} height={16} />
+            Dữ liệu mẫu
+          </button>
+          {panel && (
+            <div className={s.panel} role="dialog" aria-label="Dữ liệu mẫu">
+              <p className={s.panelSec}>HIỂN THỊ CỘT</p>
+              {COLS.map((c) => (
+                <label key={c.k} className={s.check}>
+                  <input type="checkbox" checked={cols[c.k]} onChange={() => toggleCol(c.k)} />
+                  {c.label}
+                </label>
+              ))}
+              <div className={s.panelRule} />
+              <p className={s.panelSec}>CHỈNH SỬA</p>
+              <label className={s.check}>
+                <input type="checkbox" checked={quick} onChange={() => setQuick(!quick)} />
+                Sửa nhanh trên bảng
+              </label>
+              <p className={s.panelHint}>Đổi vai trò ngay trên bảng{me?.role === 'ADMIN' ? ', khóa / mở khóa tài khoản' : ''}.</p>
+            </div>
+          )}
+        </div>
       </div>
       <div className={s.table}>
         <div className={s.thead} role="row">
           <div className={s.cNo}>#</div>
           <div className={s.cName}>Người dùng</div>
-          <div className={s.cEmail}>Email</div>
-          <div className={s.cRole}>Vai trò</div>
-          <div className={s.cDate}>Ngày tạo</div>
-          <div className={s.cLast}>Hoạt động gần nhất</div>
-          <div className={s.cAct}>{'​'}</div>
+          {cols.email && <div className={s.cEmail}>Email</div>}
+          {cols.role && <div className={s.cRole}>Vai trò</div>}
+          {cols.created && <div className={s.cDate}>Ngày tạo</div>}
+          <div className={s.cLast}>{cols.last ? 'Hoạt động gần nhất' : '\u200b'}</div>
+          <div className={`${s.cAct} ${actWide ? s.cActWide : ''}`}>{'\u200b'}</div>
         </div>
         {rows && rows.length === 0 ? (
           <div className={s.empty}>Không tìm thấy người dùng phù hợp</div>
@@ -168,11 +261,26 @@ function UsersPage() {
               <div key={u.id} className={s.row}>
                 <div className={s.cNo}><img src={avatarSwatch(u.id)} alt="" /></div>
                 <div className={s.cName}>{u.full_name}</div>
-                <div className={s.cEmail}>{u.email}</div>
-                <div className={s.cRole}><span className={`${s.badge} ${s[u.role]}`}>{ROLE_LABEL[u.role]}</span></div>
-                <div className={s.cDate}>{vnDate(u.created_at)}</div>
-                <div className={s.cLast}>{relTime(u.last_active_at)}</div>
-                <div className={s.cAct}>
+                {cols.email && <div className={s.cEmail}>{u.email}</div>}
+                {cols.role && (
+                  <div className={s.cRole}>
+                    {quick && allowedRoles(u).length ? (
+                      <select className={`${s.badge} ${s[u.role]} ${s.roleSel}`} value={u.role} onChange={(e) => (setRoleErr(''), setRoleEdit({ u, to: e.target.value as Role }))} aria-label={`Vai trò của ${u.full_name}`}>
+                        {allowedRoles(u).map((r) => (
+                          <option key={r} value={r}>{ROLE_LABEL[r]}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className={`${s.badge} ${s[u.role]}`}>{ROLE_LABEL[u.role]}</span>
+                    )}
+                  </div>
+                )}
+                {cols.created && <div className={s.cDate}>{vnDate(u.created_at)}</div>}
+                <div className={s.cLast}>{cols.last ? relTime(u.last_active_at) : ''}</div>
+                <div className={`${s.cAct} ${actWide ? s.cActWide : ''}`}>
+                  {actWide && u.id !== me?.id && (
+                    <button type="button" className={s.lock} onClick={() => setLockUser(u)}>{u.status === 'LOCKED' ? 'Mở khóa' : 'Khóa'}</button>
+                  )}
                   <Link href={`/quan-tri/nguoi-dung/${u.id}`} className={s.view} aria-label={`Xem ${u.full_name}`}>Xem</Link>
                 </div>
               </div>
@@ -206,6 +314,10 @@ function UsersPage() {
           </div>
         </div>
       )}
+      {roleEdit && (
+        <RoleConfirm open name={roleEdit.u.full_name} from={roleEdit.u.role} to={roleEdit.to} busy={roleBusy} error={roleErr} onCancel={() => setRoleEdit(null)} onConfirm={saveRole} />
+      )}
+      <LockDialog user={lockUser} onClose={() => setLockUser(null)} onDone={() => setReload((n) => n + 1)} />
     </div>
   );
 }

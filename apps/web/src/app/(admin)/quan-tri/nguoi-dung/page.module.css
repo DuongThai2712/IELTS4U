@@ -57,3 +57,16 @@
 .sizeSel { border-radius: 6px; }
 .sizeSel img { right: 12px; }
 .view:focus-visible, .pg:focus-visible, .export:focus-visible, .sample:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Bảng "Dữ liệu mẫu" (vòng 20): cùng kiểu thẻ với DD10/DD12, canh phải dưới nút. */
+.sampleWrap { position: relative; }
+.panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 260px; background: #fff; border: 1px solid #e0d6c0; border-radius: 12px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.08)); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.panelSec { margin: 0; font-weight: 600; font-size: 13px; color: var(--brand); line-height: normal; }
+.panelRule { height: 1px; background: #eedfc1; margin: 4px 0; }
+.panelHint { margin: 0; font-size: 12px; color: #8a8980; line-height: normal; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #292a26; line-height: normal; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+.roleSel { border: 0; font-family: inherit; cursor: pointer; appearance: auto; }
+.roleSel:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.cActWide { width: 140px; gap: 8px; }
+.lock { padding: 5px 12px; border-radius: 6px; background: #fde2e2; border: 0; font-family: inherit; font-weight: 500; font-size: 12px; color: #b91c1c; line-height: normal; cursor: pointer; }
+.lock:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

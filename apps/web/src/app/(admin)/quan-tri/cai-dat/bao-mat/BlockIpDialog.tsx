@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Modal } from '@/components/Modal';
 import { api, ApiError } from '@/lib/api';
-import s from './BlockIpDialog.module.css';
+import s from '@/components/admin/AdminForm.module.css';
 
 /* eslint-disable @next/next/no-img-element */
 const DURATIONS = [
