@@ -262,3 +262,19 @@ Còn mở: **G9** (các trang ở footer SCR01).
 | Khu quản trị | role ≥ MODERATOR |
 
   Frame trên Figma hiện **đủ 7 mục** để duyệt giao diện. Server vẫn kiểm tra quyền ở mọi API `/mod/*` và `/admin/*`; việc ẩn mục trên menu không thay cho kiểm tra quyền.
+
+## S. Rà soát lần 9 (sau vòng 14)
+
+**Kiểm tra tự động:**
+- 168 frame, 1.363 liên kết, **0 liên kết hỏng**.
+- 49/49 header người học và 22/22 header quản trị đã nối đủ, trừ mục đang chọn trên chính màn đó.
+- Mọi bản nháp đều có lối vào, trừ 2 khung hợp lệ: MD06b (rẽ nhánh khi code, Q5) và M02 (bản dùng thật là M02b).
+
+**Không còn mâu thuẫn mới** giữa hướng dẫn, Figma và tài liệu.
+
+**Việc còn treo (không phải mâu thuẫn):**
+
+| ID | Nội dung |
+|---|---|
+| K3 | 14 mục ⚠️ GIẢ ĐỊNH ở `02` mục 12.2 chưa được xác nhận riêng |
+| T1 | Các màn **"BẢN NHÁP"** (SCR38–49, DD08–DD13, MD06b, MD10–MD14, M01–M05, toast…) theo `03` là "chưa phải thiết kế chuẩn cho tới khi được duyệt". Cần chủ dự án **duyệt chung một lần**, ví dụ bằng cách bỏ chữ "BẢN NHÁP" khỏi tên frame, trước khi bắt đầu code |
