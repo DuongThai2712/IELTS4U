@@ -183,3 +183,15 @@ Còn mở: **G9** (các trang ở footer SCR01).
 | ID | Mức | Mâu thuẫn | Đề xuất |
 |---|---|---|---|
 | M1 | 🟠 | Hướng dẫn (Module 5) yêu cầu **báo cáo lượt truy cập**. SCR28 "Báo cáo hệ thống" (`336:2607`, `362:4604`) có các KPI: Người dùng mới · Người dùng hoạt động · Bài nộp · **Lượt thử** · Bài chấm AI. **Không có ô "Lượt truy cập"**, và "Lượt thử" chưa rõ nghĩa: lượt bắt đầu làm bài, hay trùng với "Bài nộp"? SCR46 Tổng quan (bản nháp) đã đặt ô này là "Lượt truy cập" | Đổi "Lượt thử" thành **"Lượt truy cập"** (= phiên truy cập, định nghĩa A09). Số bài đã nộp giữ ở "Bài nộp" (= lượt thi) |
+
+## N. Vòng 12 (29/11/2026)
+- **M1:** chủ dự án đồng ý. Ô "Lượt thử" trên SCR28 (`336:2742` và `362:4732`) đổi thành **"Lượt truy cập"**. Không còn chữ "Lượt thử" nào trong file.
+- Bộ KPI của SCR28 và SCR46 giờ giống nhau và khớp `02` mục 8:
+
+| Ô | Trường API | Định nghĩa |
+|---|---|---|
+| Người dùng mới | `new_users` | Tài khoản đã xác thực email trong kỳ |
+| Người dùng hoạt động | `active_users` | Có ít nhất 1 hành động đã đăng nhập trong kỳ |
+| Bài nộp (= lượt thi) | `attempts` | Số bài đã nộp trong kỳ |
+| Lượt truy cập | `visits` | Số phiên truy cập, ngắt khi rảnh quá 30 phút |
+| Bài chấm bởi AI | — | Số bài được chấm bằng AI |
