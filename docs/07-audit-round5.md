@@ -168,3 +168,18 @@ Còn mở: **G9** (các trang ở footer SCR01).
 - Link chân trang trên SCR01 và trên cả 3 trang trỏ tới nhau.
 - Dòng "Tôi đồng ý với **Điều khoản dịch vụ**" ở SCR03 (3 trạng thái) → SCR48.
 - Logo / "← Về trang chủ" → SCR01. Đăng nhập → SCR02, Đăng kí → SCR03.
+
+## M. Rà soát lần 6 (sau vòng 11)
+
+**Kiểm tra tự động:**
+- 165 frame, 1.269 liên kết, **0 liên kết hỏng**.
+- 49/49 header người học đạt.
+- Không còn "votes", "(1,000", "examiner", "A-IELTS". "SUMMER BAND" chỉ còn ở 2 trang hệ thống thiết kế, giữ theo K2.
+- **Nhóm màn của khách** (SCR01, SCR47–49, đăng nhập, đăng ký, quên mật khẩu, xác thực) **không dẫn sang màn nào cần đăng nhập**. Các liên kết còn lại chỉ là trạng thái tương tác bên trong component (ô nhập, checkbox, mascot). Các trang khách không có nút chatbot. Cả hai đều đúng E1.
+- `02`: không còn API nội dung nào cho khách. Quyền `G` chỉ còn ở `/auth/*` và beacon `/analytics/events`.
+
+**⚠️ Mâu thuẫn mới:**
+
+| ID | Mức | Mâu thuẫn | Đề xuất |
+|---|---|---|---|
+| M1 | 🟠 | Hướng dẫn (Module 5) yêu cầu **báo cáo lượt truy cập**. SCR28 "Báo cáo hệ thống" (`336:2607`, `362:4604`) có các KPI: Người dùng mới · Người dùng hoạt động · Bài nộp · **Lượt thử** · Bài chấm AI. **Không có ô "Lượt truy cập"**, và "Lượt thử" chưa rõ nghĩa: lượt bắt đầu làm bài, hay trùng với "Bài nộp"? SCR46 Tổng quan (bản nháp) đã đặt ô này là "Lượt truy cập" | Đổi "Lượt thử" thành **"Lượt truy cập"** (= phiên truy cập, định nghĩa A09). Số bài đã nộp giữ ở "Bài nộp" (= lượt thi) |
