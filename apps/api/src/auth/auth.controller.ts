@@ -9,7 +9,7 @@ import { AppError } from '../common/errors';
 import { parse } from '../common/zod';
 import { AuthService } from './auth.service';
 import { passwordSchema } from './password.service';
-import { REFRESH_TTL_MS } from './session.service';
+import { ABSOLUTE_TTL_MS } from './session.service';
 
 const prod = () => config().NODE_ENV === 'production';
 export const RT_COOKIE = () => (prod() ? '__Secure-rt' : 'rt');
@@ -41,8 +41,8 @@ export class AuthController {
 
   private setSessionCookies(res: Response, refreshToken: string) {
     const secure = prod();
-    res.cookie(RT_COOKIE(), refreshToken, { httpOnly: true, secure, sameSite: 'strict', path: RT_PATH, maxAge: REFRESH_TTL_MS });
-    res.cookie(CSRF_COOKIE, randomToken(), { httpOnly: false, secure, sameSite: 'strict', path: '/', maxAge: REFRESH_TTL_MS });
+    res.cookie(RT_COOKIE(), refreshToken, { httpOnly: true, secure, sameSite: 'strict', path: RT_PATH, maxAge: ABSOLUTE_TTL_MS });
+    res.cookie(CSRF_COOKIE, randomToken(), { httpOnly: false, secure, sameSite: 'strict', path: '/', maxAge: ABSOLUTE_TTL_MS });
   }
 
   private clearSessionCookies(res: Response) {

@@ -5,6 +5,8 @@ import { PrismaService } from './prisma.service';
 /** Cấu hình bảo mật chỉnh được ở /admin/settings/security (docs/02 mục 3.7). */
 export const securitySettingsSchema = z.object({
   max_sessions_per_user: z.number().int().min(1).max(10),
+  /** SCR39 "Hết hạn khi không hoạt động" (ngày). */
+  session_idle_days: z.number().int().min(1).max(90).default(30),
   login_max_failures: z.number().int().min(3).max(20),
   login_lock_minutes: z.number().int().min(1).max(1440),
   signup_per_ip: z.object({
@@ -17,6 +19,7 @@ export type SecuritySettings = z.infer<typeof securitySettingsSchema>;
 
 export const DEFAULT_SECURITY: SecuritySettings = {
   max_sessions_per_user: 3,
+  session_idle_days: 30,
   login_max_failures: 5,
   login_lock_minutes: 15,
   signup_per_ip: { window_minutes: 60, captcha_after: 3, block_after: 10 },

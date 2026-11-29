@@ -156,6 +156,16 @@ describe('Đăng nhập, phiên, tối đa 3 thiết bị', () => {
     assert.ok(ev >= 1);
   });
 
+  test('dùng lại refresh token thu hồi TOÀN BỘ phiên của tài khoản (SCR39)', async () => {
+    await registerVerified('rt2@test.vn');
+    const a = await login('rt2@test.vn', dev(1));
+    const b = await login('rt2@test.vn', dev(2));
+    const jar = cookieJar(a.setCookie);
+    await call('POST', '/auth/refresh', { cookies: jarHeader(jar), csrf: jar.csrf });
+    await call('POST', '/auth/refresh', { cookies: jarHeader(jar), csrf: jar.csrf });
+    assert.equal((await call('GET', '/me', { token: b.json.access_token })).status, 401, 'phiên thiết bị khác cũng bị thu hồi');
+  });
+
   test('đăng xuất thu hồi phiên hiện tại', async () => {
     await registerVerified('out@test.vn');
     const l = await login('out@test.vn');
@@ -274,6 +284,39 @@ describe('Quản trị người dùng & phân quyền', () => {
     assert.equal(s.json.max_sessions_per_user, 3);
     const bad = await call('PUT', '/admin/settings/security', { token: admin, body: { ...s.json, signup_per_ip: { window_minutes: 60, captcha_after: 5, block_after: 5 } } });
     assert.equal(bad.status, 400);
+  });
+
+  test('SCR39: chỉ số tổng quan, IP tạo nhiều tài khoản, sự kiện; hết hạn khi không hoạt động cấu hình được', async () => {
+    assert.equal((await call('GET', '/admin/security/summary', { token: mod })).status, 403, 'chỉ Admin');
+    const sum = await call('GET', '/admin/security/summary', { token: admin });
+    assert.equal(sum.status, 200);
+    for (const k of ['active_sessions', 'failed_logins_24h', 'locked_accounts', 'blocked_ips']) assert.equal(typeof sum.json[k], 'number');
+    assert.ok(sum.json.locked_accounts >= 1 && sum.json.blocked_ips >= 1);
+
+    const ips = await call('GET', '/admin/security/ip-signups', { token: admin });
+    assert.equal(ips.status, 200);
+    for (const r of ips.json.data) assert.ok(['BLOCKED', 'CAPTCHA', 'WATCH'].includes(r.status) && r.ip_masked);
+
+    const ev = await call('GET', '/admin/security/events?page_size=50', { token: admin });
+    const reuse = ev.json.data.find((e) => e.type === 'REFRESH_REUSE');
+    assert.ok(reuse.user?.full_name, 'sự kiện kèm tên người dùng');
+    assert.ok(!reuse.ip || reuse.ip.includes('x'), 'IP đã che');
+
+    const s = (await call('GET', '/admin/settings/security', { token: admin })).json;
+    assert.equal(s.session_idle_days, 30);
+    const put = await call('PUT', '/admin/settings/security', { token: admin, body: { ...s, session_idle_days: 7 } });
+    assert.equal(put.json.session_idle_days, 7);
+    assert.equal((await call('PUT', '/admin/settings/security', { token: admin, body: { ...s, session_idle_days: 0 } })).status, 400);
+    await call('PUT', '/admin/settings/security', { token: admin, body: { ...s, session_idle_days: 30 } });
+  });
+
+  test('chi tiết người dùng có số nội dung đã đóng góp; Admin tìm được theo IP đăng ký, Moderator thì không', async () => {
+    const u = await prisma.user.findUnique({ where: { email: 'usr@test.vn' } });
+    const d = await call('GET', `/admin/users/${u.id}`, { token: mod });
+    assert.equal(d.json.contributions_count, 0);
+    await prisma.user.update({ where: { id: u.id }, data: { signupIp: '203.0.113.77' } });
+    assert.equal((await call('GET', '/admin/users?q=203.0.113.77', { token: admin })).json.data.length, 1);
+    assert.equal((await call('GET', '/admin/users?q=203.0.113.77', { token: mod })).json.data.length, 0);
   });
 });
 

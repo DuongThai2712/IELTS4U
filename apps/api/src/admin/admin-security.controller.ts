@@ -10,6 +10,8 @@ import { IpBlockService } from '../infra/ip-block.service';
 import { PrismaService } from '../infra/prisma.service';
 import { SecurityEventsService } from '../infra/security-events.service';
 import { securitySettingsSchema, SettingsService } from '../infra/settings.service';
+import { SessionService } from '../auth/session.service';
+import { ipInCidr, maskIp } from '../common/ip';
 
 @Controller('admin')
 @MinRole('ADMIN')
@@ -19,12 +21,31 @@ export class AdminSecurityController {
     private readonly settings: SettingsService,
     private readonly ipBlocks: IpBlockService,
     private readonly events: SecurityEventsService,
+    private readonly sessions: SessionService,
   ) {}
+
+  private async activeBlocks() {
+    return this.prisma.ipBlock.findMany({ where: { OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] } });
+  }
+
+  /** SCR39 — 4 chỉ số tổng quan. */
+  @Get('security/summary')
+  async summary() {
+    const now = new Date();
+    const idle = await this.sessions.idleMs();
+    const [active_sessions, failed_logins_24h, locked_accounts, blocked_ips] = await Promise.all([
+      this.prisma.session.count({ where: { revokedAt: null, absoluteExpiresAt: { gt: now }, lastActiveAt: { gt: new Date(now.getTime() - idle) } } }),
+      this.prisma.loginHistory.count({ where: { success: false, createdAt: { gte: new Date(now.getTime() - 86400e3) } } }),
+      this.prisma.user.count({ where: { OR: [{ status: 'LOCKED' }, { lockedUntil: { gt: now } }] } }),
+      this.prisma.ipBlock.count({ where: { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] } }),
+    ]);
+    return { active_sessions, failed_logins_24h, locked_accounts, blocked_ips };
+  }
 
   /** Phát hiện nhiều tài khoản tạo từ 1 IP (quyết định #5). */
   @Get('security/ip-signups')
   async ipSignups(@Query() query: unknown) {
-    const d = parse(z.object({ window: z.enum(['1h', '24h', '7d']).default('1h'), min_accounts: z.coerce.number().int().min(2).max(1000).default(3) }), query);
+    const d = parse(z.object({ window: z.enum(['1h', '24h', '7d']).default('24h'), min_accounts: z.coerce.number().int().min(2).max(1000).default(2) }), query);
     const ms = { '1h': 3600e3, '24h': 86400e3, '7d': 7 * 86400e3 }[d.window];
     const since = new Date(Date.now() - ms);
     const users = await this.prisma.user.findMany({
@@ -35,11 +56,16 @@ export class AdminSecurityController {
     });
     const byIp = new Map<string, typeof users>();
     for (const u of users) byIp.set(u.signupIp!, [...(byIp.get(u.signupIp!) ?? []), u]);
+    const [blocks, cfg] = await Promise.all([this.activeBlocks(), this.settings.security()]);
     const data = [...byIp.entries()]
       .filter(([, list]) => list.length >= d.min_accounts)
       .map(([ip, list]) => ({
         ip,
+        ip_masked: maskIp(ip),
         account_count: list.length,
+        // Đã chặn / Bắt CAPTCHA / Theo dõi (SCR39).
+        status: blocks.some((b) => ipInCidr(ip, b.cidr)) ? 'BLOCKED' : list.length >= cfg.signup_per_ip.captcha_after ? 'CAPTCHA' : 'WATCH',
+        block_id: blocks.find((b) => ipInCidr(ip, b.cidr))?.id ?? null,
         accounts: list.map((u) => ({ id: u.id, full_name: u.fullName, email: u.email, created_at: u.createdAt.toISOString() })),
         first_at: list[list.length - 1].createdAt.toISOString(),
         last_at: list[0].createdAt.toISOString(),
@@ -71,8 +97,13 @@ export class AdminSecurityController {
       this.prisma.securityEvent.count({ where }),
       this.prisma.securityEvent.findMany({ where, orderBy: { createdAt: 'desc' }, skip: (d.page - 1) * d.page_size, take: d.page_size }),
     ]);
+    const ids = [...new Set(rows.map((r) => r.userId).filter((v): v is string => !!v))];
+    const users = new Map((await this.prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, fullName: true, email: true } })).map((u) => [u.id, u]));
     return {
-      data: rows.map((r) => ({ id: r.id, type: r.type, user_id: r.userId, ip: r.ip, details: r.details, created_at: r.createdAt.toISOString() })),
+      data: rows.map((r) => {
+        const u = r.userId ? users.get(r.userId) : undefined;
+        return { id: r.id, type: r.type, user_id: r.userId, user: u ? { full_name: u.fullName, email: u.email } : null, ip: r.ip ? maskIp(r.ip) : null, details: r.details, created_at: r.createdAt.toISOString() };
+      }),
       meta: { page: d.page, page_size: d.page_size, total, total_pages: Math.ceil(total / d.page_size) },
     };
   }

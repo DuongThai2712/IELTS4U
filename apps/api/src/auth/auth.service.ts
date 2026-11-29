@@ -14,7 +14,7 @@ import { SecurityEventsService } from '../infra/security-events.service';
 import { SettingsService } from '../infra/settings.service';
 import * as Mail from './mail-templates';
 import { PasswordService } from './password.service';
-import { DeviceInfo, REFRESH_TTL_MS, SessionService } from './session.service';
+import { DeviceInfo, SessionService } from './session.service';
 import { ACCESS_TTL_SECONDS, TokenService } from './token.service';
 
 const VERIFY_TTL_MS = 24 * 3600 * 1000;
@@ -86,8 +86,10 @@ export class AuthService {
       await this.prisma.ipBlock.create({ data: { id: newId(), cidr: bucket.includes('::/64') ? bucket : bucket, reason: 'Tạo quá nhiều tài khoản từ 1 IP', expiresAt } });
       this.ipBlocks.invalidate();
       const ids = await this.redis.zrange(zkey, 0, -1);
+      const first = await this.redis.zrange(zkey, 0, 0, 'WITHSCORES');
+      const spanMinutes = first[1] ? Math.max(1, Math.round((now - Number(first[1])) / 60_000)) : sec.window_minutes;
       await this.prisma.user.updateMany({ where: { id: { in: ids } }, data: { flaggedSignupIp: true } });
-      await this.events.record('SIGNUP_IP_THRESHOLD', { ip, details: { accounts: ids.length, window_minutes: sec.window_minutes } });
+      await this.events.record('SIGNUP_IP_THRESHOLD', { ip, details: { accounts: ids.length, window_minutes: sec.window_minutes, span_minutes: spanMinutes, auto_blocked: true } });
     }
 
     await this.redis.set(`ticket:${sha256(ticket)}`, user.id, 'EX', TICKET_TTL_S);
@@ -202,7 +204,7 @@ export class AuthService {
       if (count >= sec.login_max_failures) {
         await this.redis.set(lockKey, '1', 'EX', sec.login_lock_minutes * 60);
         await this.redis.del(`rl:lf:${sha256(email)}:${bucket}`);
-        await this.events.record('LOGIN_LOCKED', { userId: user?.id, ip, details: { failures: count } });
+        await this.events.record('LOGIN_LOCKED', { userId: user?.id, ip, details: { failures: count, minutes: sec.login_lock_minutes, email } });
         throw this.lockedError(sec.login_lock_minutes * 60);
       }
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Email hoặc mật khẩu không chính xác');
@@ -248,12 +250,13 @@ export class AuthService {
     if (!row) throw revoked();
     const s = row.session;
     if (row.usedAt) {
-      await this.sessions.revoke([s.id], 'TOKEN_REUSE');
-      await this.events.record('REFRESH_REUSE', { userId: s.userId, ip, details: { session: s.id } });
+      // SCR39: "Dùng lại refresh token — đã thu hồi toàn bộ phiên".
+      await this.sessions.revokeAllForUser(s.userId, 'TOKEN_REUSE');
+      await this.events.record('REFRESH_REUSE', { userId: s.userId, ip, details: { session: s.id, device: s.deviceName } });
       throw revoked();
     }
     const now = Date.now();
-    if (s.revokedAt || row.expiresAt.getTime() < now || s.absoluteExpiresAt.getTime() < now || s.lastActiveAt.getTime() + REFRESH_TTL_MS < now || s.user.status === 'LOCKED') {
+    if (s.revokedAt || row.expiresAt.getTime() < now || s.absoluteExpiresAt.getTime() < now || s.lastActiveAt.getTime() + (await this.sessions.idleMs()) < now || s.user.status === 'LOCKED') {
       throw revoked();
     }
     // Đánh dấu đã dùng một cách nguyên tử để hai request song song không cùng xoay được.

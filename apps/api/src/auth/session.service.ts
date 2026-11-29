@@ -1,3 +1,4 @@
+import { GeoIpService } from '../infra/geoip.service';
 import { Injectable } from '@nestjs/common';
 import { Session } from '@prisma/client';
 import { newId, randomToken, sha256 } from '../common/crypto';
@@ -7,7 +8,8 @@ import { SecurityEventsService } from '../infra/security-events.service';
 import { SettingsService } from '../infra/settings.service';
 import { SessionCacheService } from './session-cache.service';
 
-export const REFRESH_TTL_MS = 30 * 24 * 3600 * 1000; // trượt 30 ngày
+/** Thời hạn trượt khi không hoạt động lấy từ cấu hình `session_idle_days` (SCR39, mặc định 30 ngày). */
+export const DAY_MS = 24 * 3600 * 1000;
 export const ABSOLUTE_TTL_MS = 90 * 24 * 3600 * 1000; // tuyệt đối 90 ngày
 
 export interface DeviceInfo {
@@ -18,6 +20,7 @@ export interface DeviceInfo {
 @Injectable()
 export class SessionService {
   constructor(
+    private readonly geo: GeoIpService,
     private readonly prisma: PrismaService,
     private readonly cache: SessionCacheService,
     private readonly settings: SettingsService,
@@ -25,13 +28,18 @@ export class SessionService {
     private readonly redis: RedisService,
   ) {}
 
-  activeWhere(userId: string) {
+  async idleMs(): Promise<number> {
+    return (await this.settings.security()).session_idle_days * DAY_MS;
+  }
+
+  async activeWhere(userId: string) {
     const now = new Date();
+    const idle = await this.idleMs();
     return {
       userId,
       revokedAt: null,
       absoluteExpiresAt: { gt: now },
-      lastActiveAt: { gt: new Date(now.getTime() - REFRESH_TTL_MS) },
+      lastActiveAt: { gt: new Date(now.getTime() - idle) },
     };
   }
 
@@ -41,7 +49,7 @@ export class SessionService {
    */
   async create(userId: string, device: DeviceInfo, ip: string): Promise<{ session: Session; refreshToken: string; replaced: Session | null }> {
     const { max_sessions_per_user: max } = await this.settings.security();
-    const active = await this.prisma.session.findMany({ where: this.activeWhere(userId), orderBy: { lastActiveAt: 'asc' } });
+    const active = await this.prisma.session.findMany({ where: await this.activeWhere(userId), orderBy: { lastActiveAt: 'asc' } });
 
     const sameDevice = active.filter((s) => s.deviceFingerprint === device.fingerprint);
     if (sameDevice.length) await this.revoke(sameDevice.map((s) => s.id), 'NEW_LOGIN_SAME_DEVICE');
@@ -53,7 +61,7 @@ export class SessionService {
       await this.revoke(toKick.map((s) => s.id), 'NEW_LOGIN');
       replaced = toKick[toKick.length - 1];
       for (const s of toKick) {
-        await this.events.record('SESSION_REPLACED', { userId, ip, details: { kicked_session: s.id, device: s.deviceName } });
+        await this.events.record('SESSION_REPLACED', { userId, ip, details: { kicked_session: s.id, device: s.deviceName, new_device: device.name } });
       }
     }
 
@@ -65,6 +73,7 @@ export class SessionService {
         deviceFingerprint: device.fingerprint,
         deviceName: device.name,
         ip,
+        location: this.geo.lookup(ip),
         absoluteExpiresAt: new Date(now + ABSOLUTE_TTL_MS),
       },
     });
@@ -75,7 +84,7 @@ export class SessionService {
   async issueRefresh(sessionId: string): Promise<string> {
     const token = randomToken();
     await this.prisma.refreshToken.create({
-      data: { id: newId(), sessionId, tokenHash: sha256(token), expiresAt: new Date(Date.now() + REFRESH_TTL_MS) },
+      data: { id: newId(), sessionId, tokenHash: sha256(token), expiresAt: new Date(Date.now() + (await this.idleMs())) },
     });
     return token;
   }

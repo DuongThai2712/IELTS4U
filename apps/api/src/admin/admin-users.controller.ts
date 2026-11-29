@@ -30,10 +30,11 @@ export class AdminUsersController {
     private readonly events: SecurityEventsService,
   ) {}
 
-  private where(q?: string, role?: Role): Prisma.UserWhereInput {
+  /** byIp: Admin tìm được theo IP lúc đăng ký (SCR39 "Xem tài khoản" điền IP vào ô tìm). */
+  private where(q?: string, role?: Role, byIp = false): Prisma.UserWhereInput {
     return {
       ...(role ? { role } : {}),
-      ...(q ? { OR: [{ fullName: { contains: q, mode: 'insensitive' } }, { email: { contains: q, mode: 'insensitive' } }, { userCode: { equals: q.toUpperCase() } }] } : {}),
+      ...(q ? { OR: [{ fullName: { contains: q, mode: 'insensitive' } }, { email: { contains: q, mode: 'insensitive' } }, { userCode: { equals: q.toUpperCase() } }, ...(byIp ? [{ signupIp: q }] : [])] } : {}),
     };
   }
 
@@ -52,10 +53,10 @@ export class AdminUsersController {
   }
 
   @Get()
-  async list(@Query() query: unknown) {
+  async list(@Query() query: unknown, @CurrentUser() actor: AuthUser) {
     const d = parse(listSchema, query);
     const [field, dir] = d.sort.split(':') as ['created_at' | 'full_name', 'asc' | 'desc'];
-    const where = this.where(d.q, d.role);
+    const where = this.where(d.q, d.role, actor.role === 'ADMIN');
     const [total, rows, groups] = await Promise.all([
       this.prisma.user.count({ where }),
       this.prisma.user.findMany({ where, orderBy: { [field === 'created_at' ? 'createdAt' : 'fullName']: dir }, skip: (d.page - 1) * d.page_size, take: d.page_size }),
@@ -76,7 +77,7 @@ export class AdminUsersController {
   @MinRole('ADMIN')
   async export(@Query() query: unknown, @CurrentUser() actor: AuthUser, @ClientIp() ip: string, @Res() res: Response) {
     const d = parse(listSchema.extend({ format: z.literal('xlsx') }), query);
-    const rows = await this.prisma.user.findMany({ where: this.where(d.q, d.role), orderBy: { createdAt: 'desc' }, take: 50_000 });
+    const rows = await this.prisma.user.findMany({ where: this.where(d.q, d.role, true), orderBy: { createdAt: 'desc' }, take: 50_000 });
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('Người dùng');
     ws.columns = [
@@ -101,7 +102,8 @@ export class AdminUsersController {
   async detail(@Param('id') id: string) {
     const u = await this.prisma.user.findUnique({ where: { id } });
     if (!u) throw Errors.notFound();
-    return this.row(u);
+    // Số nội dung đã đóng góp: Module 2 chưa xây, tạm trả 0.
+    return { ...this.row(u), contributions_count: 0 };
   }
 
   /** Moderator chỉ đổi USER ↔ CONTRIBUTOR. Admin đổi mọi role. Không tự đổi role mình, không hạ Admin cuối cùng. */

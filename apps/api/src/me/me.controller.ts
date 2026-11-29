@@ -105,7 +105,7 @@ export class MeController {
 
   @Get('sessions')
   async listSessions(@CurrentUser() u: AuthUser) {
-    const list = await this.prisma.session.findMany({ where: this.sessions.activeWhere(u.id), orderBy: { lastActiveAt: 'desc' } });
+    const list = await this.prisma.session.findMany({ where: await this.sessions.activeWhere(u.id), orderBy: { lastActiveAt: 'desc' } });
     return {
       data: list.map((s) => ({
         id: s.id,

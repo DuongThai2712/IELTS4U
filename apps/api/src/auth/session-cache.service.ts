@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { Role } from '@prisma/client';
 import { PrismaService } from '../infra/prisma.service';
 import { RedisService } from '../infra/redis.service';
+import { SettingsService } from '../infra/settings.service';
 
-const IDLE_MS = 30 * 24 * 3600 * 1000;
+const DAY_MS = 24 * 3600 * 1000;
 
 export interface ActiveSession {
   uid: string;
@@ -17,6 +18,7 @@ export class SessionCacheService {
   constructor(
     private readonly redis: RedisService,
     private readonly prisma: PrismaService,
+    private readonly settings: SettingsService,
   ) {}
 
   async get(sid: string): Promise<ActiveSession | null> {
@@ -28,6 +30,7 @@ export class SessionCacheService {
       include: { user: { select: { role: true, tokenVersion: true, status: true } } },
     });
     const now = Date.now();
+    const IDLE_MS = (await this.settings.security()).session_idle_days * DAY_MS;
     if (!s || s.revokedAt || s.absoluteExpiresAt.getTime() < now || s.lastActiveAt.getTime() + IDLE_MS < now || s.user.status === 'LOCKED') {
       await this.redis.set(`sess:${sid}`, 'revoked', 'EX', 900);
       return null;

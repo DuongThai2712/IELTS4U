@@ -15,6 +15,8 @@ const schema = z.object({
   TURNSTILE_SECRET: z.string().min(1),
   PWNED_CHECK: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(0),
+  // Tuỳ chọn: tệp .mmdb định dạng City (DB-IP Lite hoặc MaxMind GeoLite2). Bỏ trống = không hiển thị vị trí.
+  GEOIP_DB_PATH: z.string().optional(),
 });
 
 export type AppConfig = z.infer<typeof schema>;
