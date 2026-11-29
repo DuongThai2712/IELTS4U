@@ -88,6 +88,12 @@ export default function SecurityPage() {
           ))}
           {single && <div className={s.only}>Bạn chỉ đang đăng nhập ở thiết bị này</div>}
         </div>
+        {/* Ghi nguồn bắt buộc của DB-IP Lite (CC BY 4.0) — chủ dự án duyệt vòng 19. Chỉ hiện khi có vị trí. */}
+        {sorted.some((d) => d.location) && (
+          <p className={s.attribution}>
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a>
+          </p>
+        )}
         {error && (
           <p className={s.error} role="alert">
             {error}

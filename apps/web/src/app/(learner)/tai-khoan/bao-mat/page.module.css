@@ -22,3 +22,7 @@
 .out:focus-visible { outline: 2px solid red; outline-offset: 2px; }
 .only { width: 1178px; height: 137px; border: 1px dashed #000; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 300; font-size: 20px; letter-spacing: 1px; }
 .error { margin-top: 20px; color: red; font-weight: 300; }
+/* Ghi nguồn DB-IP: kiểu Caption, xám nhạt, dưới danh sách thiết bị. */
+.attribution { margin-top: 16px; font-weight: 300; font-size: 12px; color: #857b7b; }
+.attribution a { color: inherit; text-decoration: underline; }
+.attribution a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

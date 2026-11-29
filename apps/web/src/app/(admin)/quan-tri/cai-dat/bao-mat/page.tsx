@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { RequireAuth } from '@/components/RequireAuth';
 import { StateInner } from '@/components/state/StateScreen';
 import { api, ApiError } from '@/lib/api';
+import { BlockIpDialog } from './BlockIpDialog';
 import s from './page.module.css';
 
 interface Settings { max_sessions_per_user: number; session_idle_days: number; login_max_failures: number; login_lock_minutes: number; signup_per_ip: { window_minutes: number; captcha_after: number; block_after: number } }
@@ -59,6 +60,7 @@ function SecurityPage() {
   const [events, setEvents] = useState<Ev[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [busyIp, setBusyIp] = useState('');
+  const [manual, setManual] = useState(false);
 
   const toForm = (c: Settings) => ({ max_sessions_per_user: String(c.max_sessions_per_user), session_idle_days: String(c.session_idle_days), login_max_failures: String(c.login_max_failures), login_lock_minutes: String(c.login_lock_minutes), window_minutes: String(c.signup_per_ip.window_minutes), captcha_after: String(c.signup_per_ip.captcha_after), block_after: String(c.signup_per_ip.block_after) });
 
@@ -102,7 +104,7 @@ function SecurityPage() {
   async function block(row: IpRow) {
     setBusyIp(row.ip);
     try {
-      // Chặn thủ công từ bảng: 24 giờ, như chặn tự động (chờ chủ dự án chốt thời hạn).
+      // Chặn từ bảng: 24 giờ, như chặn tự động (chủ dự án duyệt vòng 19).
       await api('/admin/security/ip-blocks', { method: 'POST', body: { cidr: row.ip, reason: 'Chặn từ bảng IP tạo nhiều tài khoản (SCR39)', expires_at: new Date(Date.now() + 86400e3).toISOString() } });
       await loadLive();
     } finally {
@@ -179,8 +181,7 @@ function SecurityPage() {
           <section className={s.card}>
             <div className={s.tHead}>
               <h2 className={s.h}>IP tạo nhiều tài khoản bất thường ({ips.length})</h2>
-              {/* "+ Chặn IP thủ công": Figma chưa có hộp nhập IP — chờ chủ dự án. */}
-              <Button variant="Secondary" size="S" width={156}>+ Chặn IP thủ công</Button>
+              <Button variant="Secondary" size="S" width={156} onClick={() => setManual(true)}>+ Chặn IP thủ công</Button>
             </div>
             <div className={s.th}>
               <div className={s.cIp}>Địa chỉ IP</div>
@@ -228,6 +229,7 @@ function SecurityPage() {
           </section>
         </div>
       </div>
+      <BlockIpDialog open={manual} onClose={() => setManual(false)} onDone={() => void loadLive()} />
     </div>
   );
 }

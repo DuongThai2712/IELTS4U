@@ -8,8 +8,14 @@ export const ROLE_PERMS: Record<Role, string[]> = {
   USER: ['Học, thi thử, kết bạn, nhắn tin'],
   CONTRIBUTOR: ['Học, thi thử, kết bạn, nhắn tin', 'Đóng góp nội dung (câu hỏi, bài tập) vào hàng chờ duyệt'],
   MODERATOR: ['Học, thi thử, kết bạn, nhắn tin', 'Đóng góp nội dung (câu hỏi, bài tập) vào hàng chờ duyệt', 'Duyệt / từ chối nội dung'],
-  // TODO(chủ dự án): Figma chưa ghi quyền riêng của Admin.
-  ADMIN: ['Học, thi thử, kết bạn, nhắn tin', 'Đóng góp nội dung (câu hỏi, bài tập) vào hàng chờ duyệt', 'Duyệt / từ chối nội dung'],
+  // Admin cao hơn Moderator: gỡ được Moderator và có các quyền quản trị còn lại (chủ dự án, vòng 19).
+  ADMIN: [
+    'Học, thi thử, kết bạn, nhắn tin',
+    'Đóng góp nội dung (câu hỏi, bài tập) vào hàng chờ duyệt',
+    'Duyệt / từ chối nội dung',
+    'Đổi mọi vai trò, kể cả gỡ quyền Moderator',
+    'Khóa tài khoản, chặn IP, cấu hình bảo mật',
+  ],
 };
 
 /** Thời gian tương đối như Figma: "5 phút trước", "2 giờ trước", "Hôm qua", "3 ngày trước", "1 tuần trước". */

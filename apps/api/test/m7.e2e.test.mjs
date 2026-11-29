@@ -275,6 +275,8 @@ describe('Quản trị người dùng & phân quyền', () => {
     assert.equal((await call('GET', '/me', { token: v.json.access_token })).status, 401);
     assert.equal((await login('victim@test.vn')).json.error.code, 'ACCOUNT_LOCKED');
 
+    assert.equal((await call('POST', '/admin/security/ip-blocks', { token: admin, body: { cidr: '10.0.0.0/8', reason: 'quá rộng' } })).status, 400);
+    assert.equal((await call('POST', '/admin/security/ip-blocks', { token: admin, ip: '198.51.100.9', body: { cidr: '198.51.100.9', reason: 'tự chặn' } })).json.error.details.fields.cidr, 'Không thể chặn IP bạn đang dùng');
     const blockedIp = newIp();
     assert.equal((await call('POST', '/admin/security/ip-blocks', { token: admin, body: { cidr: blockedIp, reason: 'test' } })).status, 201);
     await new Promise((r) => setTimeout(r, 20));

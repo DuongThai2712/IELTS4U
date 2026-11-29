@@ -41,7 +41,7 @@ function UsersPage() {
   const [role, setRole] = useState<Role | ''>('');
   const [sort, setSort] = useState('created_at:desc');
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(8);
+  const [size, setSize] = useState(10);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState(false);

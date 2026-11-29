@@ -132,6 +132,12 @@ export class AdminSecurityController {
       }),
       body,
     );
+    // An toàn: không cho chặn dải quá rộng hoặc dải chứa chính IP của người thao tác (tránh tự khóa khu quản trị).
+    if (d.cidr.includes('/')) {
+      const [addr, bits] = ipaddr.parseCIDR(d.cidr);
+      if (bits < (addr.kind() === 'ipv4' ? 16 : 32)) throw Errors.validation({ cidr: 'Dải IP quá rộng (tối thiểu /16 với IPv4, /32 với IPv6)' });
+    }
+    if (ipInCidr(ip, d.cidr)) throw Errors.validation({ cidr: 'Không thể chặn IP bạn đang dùng' });
     const row = await this.prisma.ipBlock.create({ data: { id: newId(), cidr: d.cidr, reason: d.reason, expiresAt: d.expires_at ? new Date(d.expires_at) : null, createdBy: actor.id } });
     this.ipBlocks.invalidate();
     await this.events.record('IP_BLOCKED', { ip: d.cidr, details: { by: actor.id, reason: d.reason } });

@@ -17,7 +17,8 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "nest build && node --test --test-concurrency=1 test/*.test.mjs"
+    "test:e2e": "nest build && node --test --test-concurrency=1 test/*.test.mjs",
+    "geoip:update": "bash scripts/geoip-update.sh"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
