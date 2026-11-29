@@ -10,3 +10,4 @@
 | 5 | [`05-gap-audit.md`](05-gap-audit.md) | Rà soát tổng thể: mâu thuẫn còn tồn tại, màn còn thiếu, nút chưa nối |
 | 6 | [`06-round3-decisions.md`](06-round3-decisions.md) | Vòng 3: áp dụng X1–X9, header A cho mọi màn người học, màn thiếu G1–G8, mobile M01–M03, nối luồng, câu hỏi mở Q1–Q8 |
 | 7 | [`07-audit-round5.md`](07-audit-round5.md) | Rà soát mâu thuẫn lần 2 sau vòng 3–5: đã tự sửa và còn cần chủ dự án quyết |
+| 8 | [`08-build-prep.md`](08-build-prep.md) | Chuẩn bị xây dựng: quyết định C1–C4, bản nháp trạng thái ST01–ST08, so sánh mô hình A-IELTS, câu hỏi còn mở |
