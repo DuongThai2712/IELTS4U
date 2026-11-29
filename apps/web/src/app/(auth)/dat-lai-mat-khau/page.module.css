@@ -1,0 +1,16 @@
+/* SCR08 (130:761 mặc định, 130:826 hết hạn). */
+.page { min-height: 100vh; background: var(--sand); }
+.inner { max-width: 1440px; margin: 0 auto; position: relative; padding-bottom: 80px; }
+.title { padding-top: 209px; text-align: center; font-weight: 700; font-size: 40px; line-height: normal; }
+.body { width: 654px; margin: 0 auto; padding-top: 59px; }
+.body label { font-weight: 600 !important; font-size: 20px !important; }
+.strength { margin: 15px 0 0 30px; padding: 5px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
+.bars { display: flex; gap: 5px; }
+.bar { width: 10px; height: 5px; background: #cbcbcb; }
+.barOn { background: var(--brand); }
+.confirm { margin-top: 34px; }
+.submit { margin-top: 37px; display: flex; justify-content: center; }
+.submit button:disabled:not([aria-busy='true']) { color: rgba(0, 0, 0, 0.6); }
+.retry { margin-top: 41px; }
+.error { margin-top: 20px; }
+@media (max-width: 767px) { .title { padding-top: 120px; font-size: 28px; } .body { width: auto; padding: 40px 16px 0; } }

@@ -12,6 +12,8 @@ export class MailService {
 
   async send(to: string, subject: string, html: string, text: string) {
     if (config().NODE_ENV === 'test') MailService.outbox.push({ to, subject, text });
+    // Môi trường phát triển không có SMTP: in nội dung email ra log (không bao giờ dùng ở production).
+    if (config().SMTP_URL === 'json' && config().NODE_ENV === 'development') this.log.log(`[DEV MAIL] to=${to} | ${subject} | ${text}`);
     try {
       await this.transporter.sendMail({ from: config().MAIL_FROM, to, subject, html, text });
     } catch (e) {

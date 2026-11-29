@@ -4,7 +4,7 @@ import s from './Field.module.css';
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  icon: 'mail' | 'lock' | 'user' | null;
+  icon: 'mail' | 'lock' | 'idcard' | null;
   error?: string;
   labelGap?: number;
 }
@@ -12,7 +12,7 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
 const ICONS = {
   mail: { src: '/figma/icon-mail.svg', w: 20, h: 14 },
   lock: { src: '/figma/icon-lock.svg', w: 24, h: 24 },
-  user: { src: '/figma/icon-user.svg', w: 24, h: 24 },
+  idcard: { src: '/figma/icon-id-card.svg', w: 24, h: 24 },
 };
 
 /** Ô nhập Email / Mật khẩu theo Figma (77:452, 77:490). type="password" có nút ẩn/hiện. */
@@ -43,7 +43,9 @@ export function Field({ label, icon, error, labelGap = 24, type, ...rest }: Prop
       </div>
       {error && (
         <p id={`${id}-err`} className={s.error} role="alert">
-          {error}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/figma/icon-warning.svg" alt="" width={15} height={15} />
+          <span>{error}</span>
         </p>
       )}
     </div>

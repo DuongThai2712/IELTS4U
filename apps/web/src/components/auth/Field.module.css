@@ -5,7 +5,7 @@
   display: flex; align-items: center; padding: 0 36px 0 30px; gap: 20px;
 }
 .box:focus-within { border-color: var(--brand); }
-.box.invalid { border-color: red; }
+/* Figma SCR03 (lỗi) giữ nguyên viền ô, chỉ hiện dòng lỗi bên dưới. */
 .icon { flex: none; display: flex; align-items: center; justify-content: center; }
 .input {
   flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
@@ -13,4 +13,5 @@
 }
 .input::placeholder { color: var(--placeholder); }
 .eye { flex: none; width: 20px; height: 20px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.error { margin-top: 6px; color: red; font-size: 13px; font-weight: 300; }
+/* Dòng lỗi SCR03 (102:257): icon cảnh báo 15px, chữ đỏ 14px Light, cách ô 10px. */
+.error { margin-top: 10px; min-height: 33.5px; padding: 5px; display: flex; align-items: center; gap: 20px; color: red; font-size: 14px; font-weight: 300; }

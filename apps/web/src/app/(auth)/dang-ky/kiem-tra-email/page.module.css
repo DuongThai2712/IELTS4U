@@ -1,0 +1,9 @@
+.resend { margin-top: 41px; }
+.links { margin-top: 8px; display: flex; gap: 40px; padding: 0 10px; }
+.links a, .links button { padding: 12px 10px; font-weight: 500; font-size: 18px; background: none; border: 0; cursor: pointer; }
+.change { color: #993aff; }
+.back { color: #000dff; }
+.links a:hover, .links button:hover { text-decoration: underline; }
+.ok { margin-top: 31px; width: 543px; min-height: 67px; background: #fff; border: 2px solid #0dff00; border-radius: 12px; display: flex; align-items: center; gap: 20px; padding: 0 30px; font-weight: 300; font-size: 16px; }
+.resend button:disabled:not([aria-busy='true']) { color: rgba(0, 0, 0, 0.6); }
+@media (max-width: 767px) { .ok { width: calc(100% - 32px); } .resend button { width: calc(100vw - 32px) !important; } }
