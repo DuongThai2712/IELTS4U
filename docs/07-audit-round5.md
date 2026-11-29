@@ -195,3 +195,21 @@ Còn mở: **G9** (các trang ở footer SCR01).
 | Bài nộp (= lượt thi) | `attempts` | Số bài đã nộp trong kỳ |
 | Lượt truy cập | `visits` | Số phiên truy cập, ngắt khi rảnh quá 30 phút |
 | Bài chấm bởi AI | — | Số bài được chấm bằng AI |
+
+## O. Rà soát lần 7 (sau vòng 12)
+
+**Kiểm tra tự động:**
+- 165 frame, 1.269 liên kết, **0 liên kết hỏng**.
+- 49/49 header người học đạt.
+- Bộ KPI của SCR28 (2 frame) và SCR46 thống nhất.
+- Lần này rà thêm **header admin** (22 màn).
+
+**Đã tự sửa:** SCR46 (bản nháp của Claude): mục "Báo cáo" trên header chưa có liên kết, do nhân bản từ SCR28 nơi mục này đang được chọn. Đã nối → SCR28.
+
+**⚠️ Còn thiếu ở header admin (22 màn), cần chủ dự án quyết:**
+
+| ID | Mức | Thiếu | Đề xuất |
+|---|---|---|---|
+| O1 | 🔴 | **Avatar "Ava" chưa có menu**, nên Admin/Moderator **không có chỗ đăng xuất**. Đây là lỗ hổng giống G1 bên người học | Dựng **DD12 · Menu tài khoản quản trị**, cùng kiểu thẻ với DD09: Hồ sơ cá nhân · Bảo mật & thiết bị · Giao diện người học · **Đăng xuất** (→ MD10) |
+| O2 | 🟠 | Ô **"Tìm người dùng, nội dung..."** chưa nối tới đâu và chưa có màn kết quả | Dựng **DD13 · Tìm kiếm quản trị**, giống DD11 nhưng chia nhóm Người dùng (→ SCR13) / Nội dung (→ SCR-15 hoặc thư viện) / Báo cáo vi phạm. API: `GET /admin/search?q=` (M) |
+| O3 | 🟡 | Logo "IELTS4U · QUẢN TRỊ" bấm không đi đâu | Logo → SCR46 Tổng quan |
