@@ -94,3 +94,17 @@ export function deviceInfo(): { fingerprint: string; name: string } {
   const os = /Windows/.test(ua) ? 'Windows' : /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Khác';
   return { fingerprint: fp, name: `${browser} · ${os}` };
 }
+
+/** Tải tệp (vd. xuất Excel SCR12): GET có xác thực, trả Blob. */
+export async function apiDownload(path: string): Promise<{ blob: Blob; filename: string }> {
+  const go = () => fetch(`/api/v1${path}`, { credentials: 'same-origin', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} });
+  let res = await go();
+  if (res.status === 401 && (await refreshAccess())) res = await go();
+  if (!res.ok) {
+    const body = ((await res.json().catch(() => null)) ?? { code: 'HTTP_ERROR', message: 'Đã xảy ra lỗi' }) as ApiErrorBody;
+    throw new ApiError(res.status, body);
+  }
+  const cd = res.headers.get('content-disposition') ?? '';
+  const filename = /filename="?([^";]+)"?/.exec(cd)?.[1] ?? 'export.xlsx';
+  return { blob: await res.blob(), filename };
+}

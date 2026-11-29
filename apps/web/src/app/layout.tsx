@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Cinzel, Inter, Plus_Jakarta_Sans } from 'next/font/goog
 import localFont from 'next/font/local';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
+import { GlobalToasts } from '@/components/GlobalToasts';
 
 const cinzel = Cinzel({ subsets: ['latin'], weight: '700', variable: '--font-cinzel' });
 const inter = Inter({ subsets: ['latin', 'vietnamese'], weight: ['400', '700'], variable: '--font-inter' });
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="vi" className={`${beVietnam.variable} ${sansita.variable} ${cinzel.variable} ${inter.variable} ${jakarta.variable}`}>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>{children}<GlobalToasts /></AuthProvider>
       </body>
     </html>
   );
