@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { Be_Vietnam_Pro, Cinzel, Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
 
+const cinzel = Cinzel({ subsets: ['latin'], weight: '700', variable: '--font-cinzel' });
+const inter = Inter({ subsets: ['latin', 'vietnamese'], weight: ['400', '700'], variable: '--font-inter' });
 const beVietnam = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['300', '400', '500', '600', '700'], variable: '--font-be' });
 // Sansita One (logo) — next/font/google chưa có trong danh mục nên tự lưu bản TTF từ Google Fonts (OFL).
 const sansita = localFont({ src: '../fonts/SansitaOne-Regular.ttf', weight: '400', variable: '--font-sansita' });
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${sansita.variable}`}>
+    <html lang="vi" className={`${beVietnam.variable} ${sansita.variable} ${cinzel.variable} ${inter.variable}`}>
       <body>
         <AuthProvider>{children}</AuthProvider>
       </body>

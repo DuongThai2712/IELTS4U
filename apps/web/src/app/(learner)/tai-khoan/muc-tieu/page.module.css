@@ -1,0 +1,33 @@
+/* SCR10 Mục tiêu học tập (142:1436). Toạ độ tính từ đáy thanh tab (y=305). */
+.grid { position: relative; height: 780px; }
+.abs { position: absolute; }
+.label { font-weight: 600; font-size: 20px; line-height: normal; }
+.labelSub { font-weight: 300; font-size: 16px; margin-left: 5px; }
+.chips { display: flex; gap: 40px; padding: 12px 10px; }
+.chipsMin { gap: 30px; }
+.chip { background: #f5f2e9; border: 1px solid transparent; border-radius: 12px; padding: 12px 20px; font-weight: 500; font-size: 20px; color: #000; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-family: inherit; line-height: normal; white-space: nowrap; }
+.chip[aria-pressed='true'] { border-color: #14a418; color: #14a418; }
+.chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.box { width: 584px; height: 71px; border: 1px solid #000; background: #fff; display: flex; align-items: center; padding: 0 22px 0 32px; }
+.box input, .box select { flex: 1; height: 100%; border: 0; outline: 0; background: transparent; font-weight: 300; font-size: 20px; letter-spacing: 1px; font-family: inherit; color: #000; appearance: none; }
+.box select { cursor: pointer; }
+.box input::placeholder { color: var(--placeholder); font-style: italic; }
+.box select.empty { color: var(--placeholder); font-style: italic; }
+.box:focus-within { outline: 2px solid var(--brand); }
+.caret { pointer-events: none; transform: rotate(180deg); }
+.boxLevel { padding-left: 22px; }
+.remind { display: flex; align-items: center; gap: 40px; }
+.remindText { font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+/* Toggle iOS (Code Connect "Toggle - Switch" 142:1626). */
+.switch { width: 64px; height: 28px; border-radius: 14px; background: #e9e9ea; border: 0; position: relative; cursor: pointer; transition: background 0.15s; flex: none; }
+.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 39px; height: 24px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); transition: left 0.15s; }
+.switch[aria-checked='true'] { background: #34c759; }
+.switch[aria-checked='true']::after { left: 23px; }
+.switch:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.time { background: #f5f2e9; border: 1px solid #000; border-radius: 12px; padding: 12px 20px; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; font-size: 20px; line-height: normal; }
+.time select { appearance: none; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; padding: 0 2px; }
+.time select:disabled { cursor: default; }
+.time:focus-within { outline: 2px solid var(--brand); }
+.timeOff { opacity: 0.4; }
+.err { color: red; font-size: 14px; font-weight: 300; }
+.save button:disabled:not([aria-busy='true']) { color: rgba(0, 0, 0, 0.6); }

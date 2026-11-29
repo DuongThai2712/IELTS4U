@@ -1,0 +1,6 @@
+/* MD10 Xác nhận đăng xuất (2029:1722): 789×457, nền #f7f0df, viền đen, bo 10. */
+.box { width: 789px; height: 457px; background: var(--cream); border: 1px solid rgba(0, 0, 0, 0.97); border-radius: 10px; position: relative; }
+.title { position: absolute; left: 78px; top: 74px; font-weight: 600; font-size: 30px; line-height: normal; }
+.text { position: absolute; left: 89px; top: 155px; width: 606px; font-weight: 300; font-size: 26px; line-height: normal; }
+.actions { position: absolute; left: 413px; top: 309px; display: flex; gap: 32px; }
+.logout { background: var(--cream-pressed) !important; color: #492e0e !important; }

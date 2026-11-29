@@ -1,0 +1,24 @@
+/* SCR11 Bảo mật & thiết bị (142:1736, 142:1872 chỉ 1 thiết bị). Toạ độ tính từ đáy thanh tab. */
+.wrap { position: relative; padding: 59px 0 80px 43px; }
+.h2 { font-weight: 600; font-size: 32px; line-height: normal; }
+.sub { margin-top: 30px; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.subSingle { font-size: 16px; }
+.all { position: absolute; left: 788px; top: 68px; width: 381px; height: 62px; background: var(--sand); border: 1px solid var(--brand); border-radius: 11px; color: var(--brand); font-weight: 500; font-size: 14px; cursor: pointer; font-family: inherit; }
+.all:hover { background: var(--cream-pressed); }
+.all:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.list { margin-top: 57px; margin-left: -5px; display: flex; flex-direction: column; gap: 20px; }
+.card { width: 1178px; background: #fff; border: 1px solid #b97820; border-radius: 15px; padding: 20px 30px; display: flex; align-items: center; gap: 60px; }
+.kind { border: 1px solid #000; border-radius: 5px; padding: 15px; font-weight: 600; font-size: 20px; line-height: normal; background: #fff; }
+.info { flex: 1; display: flex; flex-direction: column; gap: 8px; line-height: normal; }
+.device { font-weight: 600; font-size: 20px; }
+.meta { font-weight: 300; font-size: 16px; }
+.last { display: flex; gap: 3px; font-size: 16px; }
+.last span:first-child { font-weight: 300; }
+.active { font-weight: 500; color: #2bc31b; }
+.ago { font-weight: 500; color: #878787; }
+.mine, .out { width: 202px; padding: 10px; border: 2px solid #b97820; border-radius: 12px; font-weight: 600; font-size: 20px; color: #b97820; background: none; text-align: center; line-height: normal; font-family: inherit; }
+.out { border-color: red; color: red; cursor: pointer; }
+.out:hover { background: #fff5f5; }
+.out:focus-visible { outline: 2px solid red; outline-offset: 2px; }
+.only { width: 1178px; height: 137px; border: 1px dashed #000; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+.error { margin-top: 20px; color: red; font-weight: 300; }

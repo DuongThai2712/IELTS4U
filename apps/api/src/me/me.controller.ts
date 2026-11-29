@@ -19,14 +19,16 @@ const goalSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .refine((d) => d >= new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10), 'Ngày thi phải từ hôm nay trở đi')
     .nullish(),
-  current_level: z.enum(LEVELS),
+  current_level: z.enum(LEVELS).nullish(),
   priority_skills: z.array(z.enum(SKILLS)).max(4),
-  daily_study_minutes: z.union([z.literal(15), z.literal(30), z.literal(60), z.literal(90)]),
-  reminder: z.object({
-    enabled: z.boolean(),
-    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullish(),
-    timezone: z.literal('Asia/Ho_Chi_Minh').default('Asia/Ho_Chi_Minh'),
-  }),
+  daily_study_minutes: z.union([z.literal(15), z.literal(30), z.literal(60), z.literal(90)]).nullish(),
+  reminder: z
+    .object({
+      enabled: z.boolean(),
+      time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullish(),
+      timezone: z.literal('Asia/Ho_Chi_Minh').default('Asia/Ho_Chi_Minh'),
+    })
+    .default({ enabled: false, time: null, timezone: 'Asia/Ho_Chi_Minh' }),
 });
 
 const profileSchema = z.object({
@@ -90,9 +92,9 @@ export class MeController {
     const data = {
       targetBand: d.target_band,
       examDate: d.exam_date ? new Date(d.exam_date) : null,
-      currentLevel: d.current_level,
+      currentLevel: d.current_level ?? null,
       prioritySkills: d.priority_skills,
-      dailyStudyMinutes: d.daily_study_minutes,
+      dailyStudyMinutes: d.daily_study_minutes ?? null,
       reminderEnabled: d.reminder.enabled,
       reminderTime: d.reminder.time ?? null,
       reminderTimezone: d.reminder.timezone,

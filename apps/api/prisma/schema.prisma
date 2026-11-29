@@ -108,9 +108,9 @@ model LearningGoal {
   user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   targetBand        String   @map("target_band")
   examDate          DateTime? @map("exam_date") @db.Date
-  currentLevel      String   @map("current_level")
+  currentLevel      String?  @map("current_level")
   prioritySkills    String[] @map("priority_skills")
-  dailyStudyMinutes Int      @map("daily_study_minutes")
+  dailyStudyMinutes Int?     @map("daily_study_minutes") // SCR06 không có ô này; SCR10 mới đặt
   reminderEnabled   Boolean  @default(false) @map("reminder_enabled")
   reminderTime      String?  @map("reminder_time")
   reminderTimezone  String   @default("Asia/Ho_Chi_Minh") @map("reminder_timezone")

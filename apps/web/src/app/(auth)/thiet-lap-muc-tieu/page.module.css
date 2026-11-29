@@ -1,0 +1,43 @@
+/* SCR06 Mục tiêu học tập (108:431): dải cát 316px, nội dung trắng; lề trái 137–141px. */
+.page { min-height: 100vh; background: linear-gradient(var(--sand) 0 316px, #fff 316px); }
+.inner { max-width: 1440px; margin: 0 auto; position: relative; padding-bottom: 80px; }
+.logo { position: absolute; left: 121px; top: 65px; }
+.head { height: 316px; text-align: center; padding-top: 165px; }
+.title { font-weight: 700; font-size: 40px; line-height: normal; }
+.sub { margin-top: 20px; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.form { padding: 66px 0 0 137px; width: calc(1032px + 137px); }
+.h2 { font-weight: 600; font-size: 32px; line-height: normal; }
+.h2.indent { padding-left: 4px; }
+.chips { display: flex; gap: 40px; padding: 12px 10px; margin-left: 25px; margin-top: 21px; flex-wrap: wrap; }
+.chip { background: #f5f2e9; border: 1px solid transparent; border-radius: 12px; padding: 12px 20px; font-weight: 500; font-size: 20px; color: #000; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-family: inherit; }
+.chip[aria-pressed='true'] { border-color: #14a418; color: #14a418; }
+.chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.section { margin-top: 50px; }
+.box { margin-top: 23px; width: 1032px; height: 71px; border: 1px solid #000; background: #fff; display: flex; align-items: center; padding: 0 29px 0 35px; position: relative; }
+.box input, .box select { flex: 1; height: 100%; border: 0; outline: 0; background: transparent; font-weight: 300; font-size: 20px; letter-spacing: 1px; font-family: inherit; color: #000; appearance: none; cursor: pointer; }
+.box input { cursor: text; }
+.box input::placeholder { color: var(--placeholder); font-style: italic; }
+.box select.empty { color: var(--placeholder); font-style: italic; }
+.caret { pointer-events: none; transform: rotate(180deg); }
+.box:focus-within { outline: 2px solid var(--brand); }
+.err { margin-top: 8px; color: red; font-size: 14px; font-weight: 300; }
+.skillHead { display: flex; align-items: flex-end; gap: 5px; }
+.skillHead span { font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.actions { margin: 63px 0 0; width: calc(100% - 137px); display: flex; flex-direction: column; align-items: center; margin-left: calc((1440px - 137px - 1032px) / -2 + 137px); }
+.actionsWrap { width: 1440px; margin-left: -137px; display: flex; flex-direction: column; align-items: center; margin-top: 63px; }
+.skip { margin-top: 22px; background: none; border: 0; font-weight: 300; font-size: 16px; cursor: pointer; font-family: inherit; }
+.skip:hover { text-decoration: underline; }
+@media (max-width: 1279px) {
+  .form { width: auto; padding: 40px 24px 0; }
+  .box { width: 100%; }
+  .actionsWrap { width: 100%; margin-left: 0; }
+  .logo { left: 24px; }
+}
+@media (max-width: 767px) {
+  .head { padding: 130px 16px 0; }
+  .title { font-size: 26px; }
+  .sub { font-size: 16px; }
+  .h2 { font-size: 22px; }
+  .chips { gap: 12px; margin-left: 0; }
+  .chip { font-size: 16px; }
+}

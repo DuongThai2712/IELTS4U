@@ -1,0 +1,9 @@
+/* Khung "CÀI ĐẶT TÀI KHOẢN" (SCR09–SCR11, SCR24): tiêu đề y=161, tab y=258. */
+.wrap { position: relative; padding: 61px 0 80px 112px; min-height: 1057px; }
+.title { font-weight: 600; font-size: 32px; line-height: normal; }
+.tabs { margin-top: 57px; display: flex; }
+.tab { flex: none; border: 1px solid #7d7d7d; padding: 10px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px; line-height: normal; color: #000; white-space: nowrap; }
+.tab:hover { background: rgba(185, 120, 32, 0.06); }
+.tab.active { border: 2px solid #b97820; }
+.notice { position: absolute; top: 47px; right: 73px; min-height: 67px; background: #fff; border: 2px solid #d1d12b; border-radius: 12px; display: flex; align-items: center; gap: 20px; padding: 0 30px 0 74px; font-weight: 300; font-size: 16px; }
+.notice.ok { border-color: #0dff00; padding-left: 68px; }

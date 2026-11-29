@@ -1,0 +1,2 @@
+/* Toast (2014:543, 2062:441): nền #292a26, bo 10, đệm 12/18, chữ trắng Medium 16. */
+.toast { position: absolute; z-index: 60; background: #292a26; color: #fff; border-radius: 10px; padding: 12px 18px; font-weight: 500; font-size: 16px; line-height: normal; white-space: nowrap; }
