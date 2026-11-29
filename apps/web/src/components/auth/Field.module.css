@@ -1,0 +1,16 @@
+/* Ô nhập của Figma: cao 60, viền #e5e5e5, bo 12, icon trái cách 25px, khoảng cách icon–chữ 20px. */
+.label { display: block; font-weight: 500; font-size: 18px; line-height: normal; }
+.box {
+  position: relative; height: 60px; background: #fff; border: 1px solid var(--border-input); border-radius: 12px;
+  display: flex; align-items: center; padding: 0 36px 0 30px; gap: 20px;
+}
+.box:focus-within { border-color: var(--brand); }
+.box.invalid { border-color: red; }
+.icon { flex: none; display: flex; align-items: center; justify-content: center; }
+.input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+  font-weight: 300; font-size: 16px; color: #070707;
+}
+.input::placeholder { color: var(--placeholder); }
+.eye { flex: none; width: 20px; height: 20px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.error { margin-top: 6px; color: red; font-size: 13px; font-weight: 300; }

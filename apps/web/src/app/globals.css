@@ -1,42 +1,33 @@
+/* Bảng màu và kiểu chữ lấy đúng từ Figma (07CDt4E9v9Rog9ki0p1mU6). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #c47f2c;
+  --brand-hover: #a5661c;
+  --brand-pressed: #8a5a1f;
+  --brand-dark: #b97820;
+  --cream: #f7f0df;
+  --cream-pressed: #f1e6d0;
+  --sand: #efe2cf;
+  --border-sand: #d6c4a8;
+  --border-input: #e5e5e5;
+  --placeholder: #939393;
+  --danger-bg: #fde2e2;
+  --danger: #b91c1c;
+  --link: #003bff;
+  --text: #000;
+  --font: var(--font-be), 'Be Vietnam Pro', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font); color: var(--text); background: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+input, select, textarea { font-family: inherit; }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+/* Text styles của file Figma */
+.t-heading1 { font-weight: 700; font-size: 40px; line-height: 1; }
+.t-body1 { font-weight: 300; font-size: 20px; line-height: 1; letter-spacing: 1px; }
+.t-body2 { font-weight: 300; font-size: 16px; line-height: 1; }
+.t-label { font-weight: 500; font-size: 18px; line-height: 1; }
+.t-caption { font-weight: 300; font-size: 14px; line-height: 1; }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

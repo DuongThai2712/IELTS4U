@@ -1,0 +1,12 @@
+/* Hộp thông báo trên form (77:372 vàng, 89:248 đỏ): cao 67, viền 2px, bo 12. */
+.banner {
+  min-height: 67px; background: #fff; border: 2px solid #d1d12b; border-radius: 12px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 21px; gap: 20px;
+}
+.error { border-color: red; }
+.msg { display: flex; align-items: center; gap: 20px; padding: 5px; font-weight: 300; font-size: 16px; }
+.action {
+  background: #ffd086; padding: 5px 10px; border: 0; cursor: pointer;
+  font-weight: 500; font-size: 16px; text-decoration: underline; color: #000;
+}
+.action:disabled { opacity: 0.6; cursor: default; }
