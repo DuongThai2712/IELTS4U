@@ -50,3 +50,16 @@ Chi phí ước tính cho 1 bài Speaking khoảng 12 phút ghi âm và 1 bài W
 Đề xuất: A làm mặc định, chấm Writing và Speaking bằng **Haiku 5.5**. Sau đó đo trên 30–50 bài có band chuẩn: nếu lệch quá ±0,5 band thì chuyển sang Sonnet 5.5 (phương án B). Tiêu chí Pronunciation thì bật thêm C nếu ngân sách cho phép.
 
 Nguồn: futureagi.com (so sánh STT 2026), convertaudiototext.com (bảng giá STT 2026), azure.cn (giá Pronunciation Assessment), cloud.google.com/vertex-ai/generative-ai/pricing, arxiv.org/abs/2603.06424 (chấm IELTS bằng LLM).
+
+## E. Trả lời vòng 17 (29/11/2026)
+
+| Mục | Quyết định | Áp dụng |
+|---|---|---|
+| C4 | Điều khoản là **nội dung bên ngoài** | Liên kết "Điều khoản dịch vụ" là `href` tới URL ngoài, cấu hình bằng biến môi trường `NEXT_PUBLIC_TERMS_URL` (chủ dự án cung cấp URL). SCR48 không hiển thị nội dung tự soạn |
+| D1 | **Bỏ** chức năng xóa toàn bộ dữ liệu học | Xóa `DELETE /me/learning-data` khỏi đặc tả. Người học vẫn xóa được **từng bài** (SCR33 + MD09) |
+| D2 | Đồng ý | 50 liên kết "Lịch sử" đã chuyển từ `254:980` sang `2014:390`. Bỏ liên kết tự trỏ trong `2014:390` (tab đang chọn) |
+| D3 | Đồng ý | ≥1280 px: bản máy tính; 768–1279 px: bản máy tính co giãn ngang; <768 px: bản mobile M01–M05 |
+| Kiến trúc | Đồng ý | pnpm monorepo · Next.js · NestJS · PostgreSQL + Prisma · Redis + BullMQ · MinIO (S3) · Socket.IO · Docker Compose. Nhánh `feature/system-build` |
+| A-IELTS | STT giá rẻ + Claude Haiku 5.5 | Nhà cung cấp STT viết dạng cắm được (interface). Mặc định **AssemblyAI** vì rẻ nhất trong 2 lựa chọn; đổi sang Deepgram bằng biến môi trường `STT_PROVIDER` |
+
+ST01–ST08 (mục B) **vẫn chờ duyệt**. Code các trạng thái này sẽ làm sau khi duyệt.

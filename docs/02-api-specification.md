@@ -327,7 +327,6 @@ Bài chỉ có 1 kỹ năng thì `skills` chỉ chứa kỹ năng đó (ghi chú
 |---|---|---|---|
 | GET | `/me/attempts?time_range=&skill=&q=&page=` | U | Danh sách bài đã nộp: đề, các kỹ năng (L/R/W/S), thời điểm, band Overall. `meta.summary = {total, avg_band, best_band}`. `time_range` = `all` hoặc `from`/`to` (Frame 246: chọn lịch) |
 | DELETE | `/me/attempts/{id}` | Chủ | **Xóa bài thi & dữ liệu học** (hướng dẫn, mục Xóa). ⚠️ GIẢ ĐỊNH A06: xóa mềm. Bài biến khỏi lịch sử và dashboard ngay. Bản ghi âm, ảnh, văn bản bị xóa cứng sau 30 ngày. Thống kê tổng hợp ẩn danh vẫn giữ. Figma: nút Xóa ở SCR33 `2014:390` + MD09 `2014:535` + toast `2014:543` (đã duyệt 29/11/2026) |
-| DELETE | `/me/learning-data` | U | ⚠️ GIẢ ĐỊNH: xóa toàn bộ dữ liệu học (bài làm, tiến độ khóa học, flashcard). Yêu cầu nhập lại mật khẩu: `{password}` |
 
 "Làm lại" = `POST /attempts` với cùng `exam_id`, `skill`, `mode`.
 
@@ -697,7 +696,7 @@ Các dòng dưới đây đã thành quyết định chính thức.
 
 | # | Mục | Vấn đề | Cách đang áp dụng | Ảnh hưởng API |
 |---|---|---|---|---|
-| 1 | A06 | Ai xóa bài thi & dữ liệu học, xóa cứng hay mềm | Người học tự xóa bài của mình (xóa mềm, xóa cứng tệp sau 30 ngày). Admin xóa được mọi bài. Nút "Xóa" ở SCR33 `2014:390` (đã có, đã duyệt). `DELETE /me/learning-data` **chưa có giao diện** (xem docs/08, D1) | `DELETE /me/attempts/{id}`, `DELETE /me/learning-data`, `DELETE /admin/attempts/{id}` |
+| 1 | A06 | Ai xóa bài thi & dữ liệu học, xóa cứng hay mềm | Người học tự xóa bài của mình (xóa mềm, xóa cứng tệp sau 30 ngày). Admin xóa được mọi bài. Nút "Xóa" ở SCR33 `2014:390` (đã có, đã duyệt). Không có chức năng xóa toàn bộ dữ liệu học (D1, vòng 17) | `DELETE /me/attempts/{id}`, `DELETE /admin/attempts/{id}` (~~`DELETE /me/learning-data`~~ bỏ ở vòng 17, D1) |
 | 2 | A07 | "Đã ẩn", "Đã lên lịch", "Rút" | "Đã ẩn" = `REMOVED`. "Đã lên lịch" = `APPROVED` có `publish_at` tương lai. "Rút" = `PENDING → DRAFT` | Mục 6.1, 6.2 |
 | 3 | A08 | Nhắn tin với người chưa là bạn | **Chỉ bạn bè**, đúng Figma. Hủy kết bạn → hội thoại chỉ đọc | `403 NOT_FRIENDS` |
 | 4 | A09 | Định nghĩa KPI | Lượt thi = bài đã nộp. Lượt truy cập = phiên truy cập (ngắt khi rảnh 30 phút). Người dùng hoạt động = có hành động đã đăng nhập trong kỳ. Người dùng mới = đã xác thực email | Mục 8 |
