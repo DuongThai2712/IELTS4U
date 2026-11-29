@@ -253,3 +253,12 @@ Còn mở: **G9** (các trang ở footer SCR01).
 - **Q12 → (a):** dựng **Toast · Đã lưu mục tiêu** (`2062:441`), nhân bản "Toast · Đã xóa bài làm". Đây là overlay Manual, hiện ngay dưới nút "Lưu thay đổi" của SCR10 và tự đóng sau 2 giây (`AFTER_TIMEOUT` → đóng). API: `PUT /me/goals` trả 200 thì hiện toast, lỗi thì hiện lỗi tại form.
 - **Q13 → giữ nguyên:** Admin/Mod dùng chung SCR09 Hồ sơ và SCR11 Bảo mật với người học.
 - **⚠️ Q14 (mới, cần chủ dự án quyết):** khi Admin/Mod đang ở các màn có header người học (Hồ sơ, Bảo mật, hoặc sau khi bấm "Giao diện người học"), **không có lối quay lại khu quản trị**. Đề xuất: menu avatar DD09 hiện thêm mục **"Khu quản trị" → SCR46**, chỉ với role ≥ MODERATOR.
+- **Q14 → đồng ý (29/11/2026):** menu avatar người học DD09 (`2038:610`) có thêm mục **"Khu quản trị"** → SCR46 Tổng quan, nằm ngay trên "Đăng xuất". Quy tắc hiển thị khi code:
+
+| Mục | Hiện với |
+|---|---|
+| Hồ sơ cá nhân, Mục tiêu học tập, Bảo mật & thiết bị, Dashboard tiến độ, Đăng xuất | Mọi người dùng |
+| Đóng góp của tôi | role ≥ CONTRIBUTOR |
+| Khu quản trị | role ≥ MODERATOR |
+
+  Frame trên Figma hiện **đủ 7 mục** để duyệt giao diện. Server vẫn kiểm tra quyền ở mọi API `/mod/*` và `/admin/*`; việc ẩn mục trên menu không thay cho kiểm tra quyền.
