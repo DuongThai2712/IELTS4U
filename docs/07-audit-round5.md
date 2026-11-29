@@ -278,3 +278,16 @@ Còn mở: **G9** (các trang ở footer SCR01).
 |---|---|
 | K3 | 14 mục ⚠️ GIẢ ĐỊNH ở `02` mục 12.2 chưa được xác nhận riêng |
 | T1 | Các màn **"BẢN NHÁP"** (SCR38–49, DD08–DD13, MD06b, MD10–MD14, M01–M05, toast…) theo `03` là "chưa phải thiết kế chuẩn cho tới khi được duyệt". Cần chủ dự án **duyệt chung một lần**, ví dụ bằng cách bỏ chữ "BẢN NHÁP" khỏi tên frame, trước khi bắt đầu code |
+
+## T. Vòng 15 (29/11/2026): duyệt toàn bộ bản nháp
+- Chủ dự án **duyệt tất cả**. Đã đổi tên **41 frame/section** trên Figma:
+  - Bỏ "· BẢN NHÁP" khỏi tên frame.
+  - Ba section đổi thành "[Đã duyệt 29/11/2026] Màn bổ sung", "… Khóa học · Diễn đàn · Flashcard", "… Đợt 3 · Màn thiếu G1–G8, X6, X7".
+- Node ID không đổi, nên mọi tham chiếu trong `03`–`07` vẫn đúng. Các tên frame cũ trong tài liệu được hiểu là tên trước khi bỏ hậu tố.
+- Chữ "Bản nháp" còn lại trong màn hình là **nhãn trạng thái nội dung** (`DRAFT`), không phải dấu bản nháp thiết kế.
+
+**Rà soát sau khi duyệt:** 1.363 liên kết, 0 liên kết hỏng. Không có mâu thuẫn mới.
+
+**Còn treo:**
+- **K3:** 14 giả định ở `02` mục 12.2.
+- **T2:** SCR48 vẫn ghi "Bản nháp – cần rà soát pháp lý trước khi phát hành". Thiết kế đã duyệt, nhưng **nội dung điều khoản** cần người có chuyên môn pháp lý xem trước khi phát hành thật.

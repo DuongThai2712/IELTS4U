@@ -1,9 +1,9 @@
 # Màn hình bổ sung (BẢN NHÁP) trên Figma
 
 - Ngày: 28/11/2026
-- Vị trí: file Figma `07CDt4E9v9Rog9ki0p1mU6`, Page 1, section **"[BẢN NHÁP – Claude] Màn bổ sung chờ chủ dự án duyệt"** (node `2004:371`), nằm bên phải mọi frame hiện có.
+- Vị trí: file Figma `07CDt4E9v9Rog9ki0p1mU6`, Page 1, section **"[Đã duyệt 29/11/2026] Màn bổ sung"** (trước đây là "[BẢN NHÁP – Claude] Màn bổ sung chờ chủ dự án duyệt") (node `2004:371`), nằm bên phải mọi frame hiện có.
 - Cách dựng: **nhân bản khung SCR27** (header "Quản trị", nền `#F7F0DD`, font Be Vietnam Pro), rồi thay phần nội dung. Nút dùng instance của component `Button` (`46:269`). Màu lấy đúng bảng màu trong file: chính `#C47F2C`, viền `#F2C282`, chữ phụ `#8A8980`.
-- Trạng thái: **chờ chủ dự án duyệt**. Chưa được coi là thiết kế chuẩn để code cho tới khi được duyệt.
+- Trạng thái: ✅ **Đã duyệt toàn bộ ngày 29/11/2026.** Là thiết kế chuẩn để code. Các section đã đổi tên thành "[Đã duyệt 29/11/2026] …", và chữ "BẢN NHÁP" đã bị bỏ khỏi tên frame.
 
 ## ⚠️ Quy tắc đồng bộ thiết kế (bắt buộc, theo phản hồi của chủ dự án ngày 28/11/2026)
 Bản nháp **không được tự thiết kế**, mà phải đồng bộ đúng như các màn gốc:
