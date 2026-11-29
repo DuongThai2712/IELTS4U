@@ -526,6 +526,7 @@ Xóa khóa học đã có học viên → `ARCHIVED` (ẩn khỏi danh mục, h�
 
 | Method | Path | Quyền | Màn hình | Mô tả |
 |---|---|---|---|---|
+| GET | `/admin/search?q=&types=USER,CONTENT,REPORT&limit_per_type=3` | M | DD13 Tìm kiếm quản trị (nháp) | `q` ≥ 2 ký tự. Trả `{USER: [...], CONTENT: [...], REPORT: [...]}`. Nội dung gồm **mọi trạng thái** (Mod chỉ thấy nội dung trong phạm vi quyền duyệt, xem 6.4). Người dùng tìm theo tên hoặc email trùng khớp hoàn toàn. Ghi nhật ký truy vấn. 60/phút |
 | GET | `/admin/overview` | M | SCR46 Tổng quan (nháp) | KPI hôm nay so với hôm qua (người dùng mới, người dùng hoạt động, bài nộp, lượt truy cập, bài chấm AI), biểu đồ bài nộp 8 tuần, tình trạng chấm AI, top 5 người học, **việc cần xử lý** `{pending_reviews, open_reports, role_requests}` theo phạm vi quyền |
 | GET | `/admin/reports/system?from=&to=&granularity=week\|month` | M | SCR28 | KPI kèm `delta_percent` so với kỳ trước, chuỗi thời gian, cơ cấu bài làm theo kỹ năng ("821 bài trong kỳ"), band trung bình theo kỹ năng |
 | GET | `/admin/reports/contributions?from=&to=&granularity=&type=&contributor_id=` | M | SCR26 | Tổng gửi/duyệt/từ chối/chờ theo tuần hoặc tháng, tỷ trọng theo loại, bảng xếp hạng người đóng góp (thứ hạng, đã gửi, tỷ lệ duyệt, hoạt động gần nhất), nội dung mới gửi |

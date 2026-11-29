@@ -213,3 +213,14 @@ Còn mở: **G9** (các trang ở footer SCR01).
 | O1 | 🔴 | **Avatar "Ava" chưa có menu**, nên Admin/Moderator **không có chỗ đăng xuất**. Đây là lỗ hổng giống G1 bên người học | Dựng **DD12 · Menu tài khoản quản trị**, cùng kiểu thẻ với DD09: Hồ sơ cá nhân · Bảo mật & thiết bị · Giao diện người học · **Đăng xuất** (→ MD10) |
 | O2 | 🟠 | Ô **"Tìm người dùng, nội dung..."** chưa nối tới đâu và chưa có màn kết quả | Dựng **DD13 · Tìm kiếm quản trị**, giống DD11 nhưng chia nhóm Người dùng (→ SCR13) / Nội dung (→ SCR-15 hoặc thư viện) / Báo cáo vi phạm. API: `GET /admin/search?q=` (M) |
 | O3 | 🟡 | Logo "IELTS4U · QUẢN TRỊ" bấm không đi đâu | Logo → SCR46 Tổng quan |
+
+## P. Vòng 13 (29/11/2026): dựng nháp O1–O3
+
+| ID | Đã làm |
+|---|---|
+| O1 | **DD12 · Menu tài khoản quản trị** (`2060:441`). Nhân bản DD09 nên vẫn là overlay Manual, xổ dưới avatar, canh phải. Gồm 4 mục: Hồ sơ cá nhân → SCR09 · Bảo mật & thiết bị → SCR11 · **Giao diện người học** → SCR44 · **Đăng xuất** → MD10 → SCR01 |
+| O2 | **DD13 · Tìm kiếm quản trị** (`2060:450`). Cùng kiểu thẻ với DD11, xổ dưới ô tìm kiếm. Kết quả chia 3 nhóm: **Người dùng** (→ SCR13, "Xem tất cả" → SCR12), **Nội dung** (→ SCR-15 nếu đang chờ duyệt, → Thư viện nếu đã duyệt), **Báo cáo vi phạm** (→ màn Báo cáo vi phạm). API mới: `GET /admin/search` (`02` mục 8) |
+| O3 | Logo "IELTS4U · QUẢN TRỊ" → SCR46 Tổng quan |
+
+- Đã nối trên **22 màn quản trị**, tổng 65 liên kết.
+- Ghi chú: Admin/Mod mở Hồ sơ và Bảo mật thì dùng chung màn SCR09/SCR11 (header người học), vì Figma chưa có màn hồ sơ riêng cho quản trị.
