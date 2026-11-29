@@ -108,3 +108,36 @@ Kiểm thử: **21/21** e2e đạt (thêm 3 bài: thu hồi toàn bộ phiên, S
 4. **MD2 khi hạ vai trò**: dùng "Quyền bị gỡ:" như I2 được không?
 5. **Vị trí theo IP**: (a) DB-IP Lite, thêm một dòng ghi nguồn nhỏ (ví dụ cuối SCR11) và mở host `download.db-ip.com`; (b) MaxMind GeoLite2, cần tài khoản và license key, cũng phải ghi nguồn; (c) bỏ, chỉ hiện IP đã che.
 6. Xác nhận các diễn giải I1–I11 ở §3.
+
+## 6. Vòng 19 (29/11/2026) — trả lời của chủ dự án và việc đã làm
+
+Commit code: `3b0d070` trên `feature/system-build`. Kiểm thử 21/21 đạt.
+
+| # | Quyết định | Đã làm |
+|---|---|---|
+| 1 | "Dữ liệu mẫu": "bấm vào để xem, hiện chỉnh sửa,…" | **Chưa làm**, còn hỏi lại (§7) |
+| 2 | "+ Chặn IP thủ công": dựng hộp nhập thẳng trong code, đồng bộ thiết kế sẵn có | Hộp theo khung MD2: ô "Địa chỉ IP hoặc dải IP" (IPv4, IPv6, CIDR), ô "Lý do", chọn "Thời hạn" (1 giờ, 24 giờ mặc định, 7 ngày, 30 ngày, vĩnh viễn), khối cảnh báo, nút "Hủy" / "Chặn IP". Lỗi hiện dưới từng ô |
+| 3 | Admin cao hơn Moderator: gỡ được Moderator, cộng các quyền còn lại | SCR13/MD2: Admin có thêm "Đổi mọi vai trò, kể cả gỡ quyền Moderator" và "Khóa tài khoản, chặn IP, cấu hình bảo mật". API đã đúng như vậy từ trước |
+| 4 | MD2 khi hạ vai trò dùng "Quyền bị gỡ:" | Giữ |
+| 5 | Vị trí theo IP: chọn (a) DB-IP Lite | Xem dưới |
+| 6 | Màu nhãn ổn; mặc định 10 dòng/trang; "Chặn IP" 24 giờ được; không hiện chatbot ở khu quản trị | Đổi mặc định SCR12 thành 10 dòng. Phần còn lại giữ |
+
+**DB-IP Lite:**
+
+- Môi trường IELTS4U đã mở thêm host `download.db-ip.com`.
+- `pnpm --filter @ielts4u/api geoip:update` (`apps/api/scripts/geoip-update.sh`) tải bản tháng hiện tại, nếu chưa có thì lấy tháng trước, vào `apps/api/data/dbip-city-lite.mmdb`. Tệp khoảng 127 MB, không commit (`data/` nằm trong `.gitignore`). Cần chạy lại hằng tháng.
+- Bật bằng `GEOIP_DB_PATH=./data/dbip-city-lite.mmdb`. Toàn bộ tệp được nạp vào RAM của tiến trình API (khoảng 130 MB).
+- Tên tiếng Anh của các thành phố lớn được đổi sang tiếng Việt: Hanoi → Hà Nội, Ho Chi Minh City → TP. Hồ Chí Minh, Da Nang → Đà Nẵng, v.v. Nhiều phường/quận trong dữ liệu vốn đã là tiếng Việt.
+- SCR11 hiện dòng ghi nguồn "IP Geolocation by DB-IP" (link `db-ip.com`) dưới danh sách thiết bị, cỡ chữ 12 màu `#857b7b`, **chỉ khi** có ít nhất một thiết bị có vị trí.
+- Đã thử: `113.161.0.1` → "Hà Nội, VN", `8.8.8.8` → "Mountain View, US", IP nội bộ → không hiện.
+
+**Bảo vệ thêm khi chặn IP thủ công (API):** từ chối dải rộng hơn `/16` (IPv4) hoặc `/32` (IPv6), và từ chối dải chứa chính IP của Admin đang thao tác. Mục đích là tránh tự khóa khu quản trị hoặc chặn cả một nhà mạng.
+
+## 7. Câu hỏi còn lại (vòng 19)
+
+1. **"Dữ liệu mẫu" (SCR12)**: câu trả lời "bấm vào để xem, hiện chỉnh sửa" có thể hiểu theo nhiều cách. Cần chọn:
+   - (a) Bật/tắt **hiện dữ liệu mẫu (giả)** trong bảng để xem trước giao diện, không đụng dữ liệu thật;
+   - (b) Mở bảng **tùy chọn hiển thị**: chọn cột muốn xem, sửa cách hiện;
+   - (c) Mở chế độ **xem và sửa nhanh** thông tin người dùng ngay trên bảng (vai trò, khóa/mở khóa…);
+   - (d) Khác (mô tả giúp).
+2. **IP chặn thủ công không nằm trong bảng.** Bảng SCR39 chỉ liệt kê IP tạo nhiều tài khoản. Một IP chặn bằng tay mà không tạo tài khoản nào sẽ không hiện ở đâu, nên không "Bỏ chặn" được từ giao diện (chỉ được tính vào chỉ số "IP bị chặn"). Đề xuất: bấm thẻ chỉ số **"IP bị chặn"** mở danh sách IP đang bị chặn, mỗi dòng có "Bỏ chặn". Đồng ý không?
