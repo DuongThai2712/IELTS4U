@@ -1,0 +1,10 @@
+/* Footer khách (60:276, 2056:465): nền #ddc3a0, cao 220. */
+.footer { width: 1440px; height: 220px; background: #ddc3a0; display: flex; gap: 130px; align-items: flex-start; padding: 28px 212px 25px 58px; }
+.brand { width: 289px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.brandMark { width: 149px; padding: 12px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.brandMark span { font-family: var(--font-sansita), 'Sansita One', serif; color: var(--brand-dark); font-size: 30px; line-height: normal; }
+.brand p { text-align: center; font-weight: 300; font-size: 14px; }
+.col { padding: 10px; display: flex; flex-direction: column; gap: 12px; }
+.col h3, .col h3 a { font-weight: 500; font-size: 18px; color: #4b4b4b; line-height: normal; }
+.col a, .col p { font-weight: 300; font-size: 12px; color: #666; line-height: normal; }
+.col a:hover { text-decoration: underline; }
