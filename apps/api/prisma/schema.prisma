@@ -1,0 +1,180 @@
+// IELTS4U — lược đồ CSDL. Module 7 (tài khoản, phiên, bảo mật). Xem docs/02 mục 3, 11.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  CONTRIBUTOR
+  MODERATOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  LOCKED
+}
+
+model User {
+  id               String     @id // ULID
+  userCode         String     @unique @map("user_code")
+  email            String     @unique // lưu dạng chữ thường
+  passwordHash     String     @map("password_hash")
+  fullName         String     @map("full_name")
+  displayName      String?    @map("display_name")
+  birthDate        DateTime?  @map("birth_date") @db.Date
+  bio              String?
+  avatarKey        String?    @map("avatar_key")
+  role             Role       @default(USER)
+  status           UserStatus @default(PENDING_VERIFICATION)
+  tokenVersion     Int        @default(0) @map("token_version")
+  emailVerifiedAt  DateTime?  @map("email_verified_at")
+  lockedUntil      DateTime?  @map("locked_until")
+  lockReason       String?    @map("lock_reason")
+  signupIp         String?    @map("signup_ip")
+  flaggedSignupIp  Boolean    @default(false) @map("flagged_signup_ip")
+  lastActiveAt     DateTime?  @map("last_active_at")
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  sessions       Session[]
+  emailTokens    EmailToken[]
+  goal           LearningGoal?
+  loginHistory   LoginHistory[]
+
+  @@index([role])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model Session {
+  id               String    @id // ULID, = sid trong JWT
+  userId           String    @map("user_id")
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceFingerprint String   @map("device_fingerprint")
+  deviceName       String    @map("device_name")
+  ip               String
+  location         String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  lastActiveAt     DateTime  @default(now()) @map("last_active_at")
+  absoluteExpiresAt DateTime @map("absolute_expires_at")
+  revokedAt        DateTime? @map("revoked_at")
+  revokeReason     String?   @map("revoke_reason") // NEW_LOGIN | LOGOUT | USER_REVOKED | PASSWORD_CHANGED | ADMIN | TOKEN_REUSE | LOCKED | ROLE_CHANGED
+  refreshTokens    RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@map("sessions")
+}
+
+model RefreshToken {
+  id         String    @id
+  sessionId  String    @map("session_id")
+  session    Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique @map("token_hash") // SHA-256
+  createdAt  DateTime  @default(now()) @map("created_at")
+  expiresAt  DateTime  @map("expires_at")
+  usedAt     DateTime? @map("used_at")
+
+  @@map("refresh_tokens")
+}
+
+enum EmailTokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model EmailToken {
+  id        String         @id
+  userId    String         @map("user_id")
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      EmailTokenType
+  tokenHash String         @unique @map("token_hash")
+  expiresAt DateTime       @map("expires_at")
+  usedAt    DateTime?      @map("used_at")
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  @@index([userId, type])
+  @@map("email_tokens")
+}
+
+model LearningGoal {
+  userId            String   @id @map("user_id")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetBand        String   @map("target_band")
+  examDate          DateTime? @map("exam_date") @db.Date
+  currentLevel      String   @map("current_level")
+  prioritySkills    String[] @map("priority_skills")
+  dailyStudyMinutes Int      @map("daily_study_minutes")
+  reminderEnabled   Boolean  @default(false) @map("reminder_enabled")
+  reminderTime      String?  @map("reminder_time")
+  reminderTimezone  String   @default("Asia/Ho_Chi_Minh") @map("reminder_timezone")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("learning_goals")
+}
+
+model LoginHistory {
+  id         String   @id
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId  String?  @map("session_id")
+  deviceName String   @map("device_name")
+  ip         String
+  success    Boolean
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("login_history")
+}
+
+model SecurityEvent {
+  id        String   @id
+  type      String   // REFRESH_REUSE | LOGIN_LOCKED | IP_BLOCKED | SIGNUP_IP_THRESHOLD | CAPTCHA_REQUIRED | SESSION_REPLACED | ROLE_CHANGED | ACCOUNT_LOCKED
+  userId    String?  @map("user_id")
+  ip        String?
+  details   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([type, createdAt])
+  @@map("security_events")
+}
+
+model IpBlock {
+  id        String    @id
+  cidr      String
+  reason    String
+  expiresAt DateTime? @map("expires_at")
+  createdBy String?   @map("created_by")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("ip_blocks")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?  @map("updated_by")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+model AuditLog {
+  id        String   @id
+  actorId   String?  @map("actor_id")
+  action    String
+  targetType String? @map("target_type")
+  targetId  String?  @map("target_id")
+  details   Json?
+  ip        String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
