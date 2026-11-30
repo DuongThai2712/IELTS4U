@@ -1,4 +1,5 @@
 'use client';
+import { ChatPanel } from '@/components/learner/ChatPanel';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@/components/Button';
@@ -43,6 +44,7 @@ export function StatePanel({ kind, onRetry }: { kind: StateKind; onRetry?: () =>
 export function StateScreen({ kind, onRetry }: { kind: StateKind; onRetry?: () => void }) {
   const { me, ready } = useAuth();
   const [logout, setLogout] = useState(false);
+  const [chat, setChat] = useState(false);
   return (
     <div className={s.page}>
       <div className={s.scroll}>
@@ -51,10 +53,11 @@ export function StateScreen({ kind, onRetry }: { kind: StateKind; onRetry?: () =
       </div>
       {ready && me && (
         <>
-          <a href="/a-ielts" className={lay.bot} aria-label="Trợ lý A-IELTS">
+          <button type="button" className={lay.bot} aria-label="Trợ lý A-IELTS" aria-expanded={chat} onClick={() => setChat((v) => !v)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/figma/chatbot.svg" alt="" width={80} height={93} />
-          </a>
+          </button>
+          {chat && <ChatPanel onClose={() => setChat(false)} />}
           <LogoutModal open={logout} onClose={() => setLogout(false)} />
         </>
       )}

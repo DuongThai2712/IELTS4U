@@ -123,3 +123,36 @@ export async function apiUpload(purpose: string, file: Blob, name: string): Prom
   if (!res.ok) throw new ApiError(res.status, (json?.error ?? { code: 'HTTP_ERROR', message: 'Không tải được tệp' }) as ApiErrorBody);
   return json;
 }
+
+/** POST trả về luồng SSE (trợ lý A-IELTS). Gọi onEvent cho từng sự kiện `event: x / data: {...}`. */
+export async function apiStream(path: string, body: unknown, onEvent: (event: string, data: Record<string, unknown>) => void, signal?: AbortSignal): Promise<void> {
+  const go = () =>
+    fetch(`/api/v1${path}`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) },
+      body: JSON.stringify(body),
+      signal,
+    });
+  let res = await go();
+  if (res.status === 401 && (await refreshAccess())) res = await go();
+  if (!res.ok || !res.body) {
+    const json = await res.json().catch(() => null);
+    throw new ApiError(res.status, (json?.error ?? { code: 'HTTP_ERROR', message: 'Không gửi được tin nhắn' }) as ApiErrorBody);
+  }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buf = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += value;
+    let i: number;
+    while ((i = buf.indexOf('\n\n')) >= 0) {
+      const chunk = buf.slice(0, i);
+      buf = buf.slice(i + 2);
+      const ev = chunk.match(/^event: (.*)$/m)?.[1] ?? 'message';
+      const data = chunk.match(/^data: (.*)$/m)?.[1];
+      if (data) onEvent(ev, JSON.parse(data));
+    }
+  }
+}
