@@ -1,0 +1,14 @@
+/* Header phòng thi (SCR22 Lis/Read/Wri/Speak): logo trái (x=30), đồng hồ giữa, Submit phải (x=1234, 127×44). */
+.bar { position: relative; width: 1440px; height: 100px; background: #f7f0df; }
+.logo { position: absolute; left: 30px; top: 5px; width: 300px; height: 90px; display: block; }
+.mark { position: absolute; left: 10px; top: 26px; width: 93.4px; height: 39.4px; }
+.text { position: absolute; left: 112px; top: 27px; font-family: var(--font-cinzel), 'Cinzel', serif; font-weight: 700; font-size: 18px; letter-spacing: 2.16px; color: #d99535; }
+.line { position: absolute; left: 112px; top: 50px; width: 163px; height: 2px; }
+.tag { position: absolute; left: 112px; top: 60px; font-family: var(--font-inter), Inter, sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.8px; color: #000; }
+.timer { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); display: flex; gap: 5px; align-items: center; font-weight: 500; font-size: 18px; white-space: nowrap; color: #020202; }
+.clock { width: 50px; height: 50px; display: block; -webkit-mask: url('/figma/m1/room-clock.svg') center / 36.95px 36.95px no-repeat; mask: url('/figma/m1/room-clock.svg') center / 36.95px 36.95px no-repeat; }
+.submit { position: absolute; left: 1234px; top: 31px; width: 127px; height: 44px; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; color: #fff; font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+.send { position: absolute; left: 1332px; top: 47.8px; width: 12.8px; height: 12.1px; pointer-events: none; }
+.submit:disabled { opacity: 0.6; cursor: default; }
+.submit:focus-visible, .logo:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.saved { position: absolute; right: 80px; top: 80px; font-weight: 300; font-size: 12px; color: #6b6b6b; }

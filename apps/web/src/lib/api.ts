@@ -51,8 +51,8 @@ export function refreshAccess(): Promise<boolean> {
   return refreshing;
 }
 
-export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; csrf?: boolean; retry?: boolean } = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; csrf?: boolean; retry?: boolean; headers?: Record<string, string> } = {}): Promise<T> {
+  const headers: Record<string, string> = { ...(init.headers ?? {}) };
   if (init.body !== undefined) headers['Content-Type'] = 'application/json';
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (init.csrf) headers['X-CSRF-Token'] = csrf();
@@ -101,10 +101,25 @@ export async function apiDownload(path: string): Promise<{ blob: Blob; filename:
   let res = await go();
   if (res.status === 401 && (await refreshAccess())) res = await go();
   if (!res.ok) {
-    const body = ((await res.json().catch(() => null)) ?? { code: 'HTTP_ERROR', message: 'Đã xảy ra lỗi' }) as ApiErrorBody;
+    const body = ((await res.json().catch(() => null))?.error ?? { code: 'HTTP_ERROR', message: 'Đã xảy ra lỗi' }) as ApiErrorBody;
     throw new ApiError(res.status, body);
   }
   const cd = res.headers.get('content-disposition') ?? '';
   const filename = /filename="?([^";]+)"?/.exec(cd)?.[1] ?? 'export.xlsx';
   return { blob: await res.blob(), filename };
+}
+
+/** POST /uploads (multipart). purpose: avatar | handwriting | speaking_answer | chat_attachment. */
+export async function apiUpload(purpose: string, file: Blob, name: string): Promise<{ upload_id: string; mime: string; size: number }> {
+  const go = () => {
+    const fd = new FormData();
+    fd.set('purpose', purpose);
+    fd.set('file', file, name);
+    return fetch('/api/v1/uploads', { method: 'POST', credentials: 'same-origin', headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {}, body: fd });
+  };
+  let res = await go();
+  if (res.status === 401 && (await refreshAccess())) res = await go();
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(res.status, (json?.error ?? { code: 'HTTP_ERROR', message: 'Không tải được tệp' }) as ApiErrorBody);
+  return json;
 }

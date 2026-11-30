@@ -21,10 +21,11 @@ export class ResultsService {
       status: a.status,
       mode: a.mode,
       skill: a.skill,
-      exam: { id: exam.id, title: exam.title, source: exam.source, rating_avg: exam.ratingCount ? Math.round((exam.ratingSum / exam.ratingCount) * 10) / 10 : null, rating_count: exam.ratingCount, attempt_count: exam.attemptCount, published_at: exam.publishedAt?.toISOString() ?? null },
+      exam: { id: exam.id, title: exam.title, source: exam.source, cover_url: exam.coverKey ? (await this.storage.signedUrl(exam.coverKey, exam.coverKey.endsWith('.png') ? 'image/png' : 'image/jpeg', 3600)).url : null, rating_avg: exam.ratingCount ? Math.round((exam.ratingSum / exam.ratingCount) * 10) / 10 : null, rating_count: exam.ratingCount, attempt_count: exam.attemptCount, published_at: exam.publishedAt?.toISOString() ?? null },
       started_at: a.startedAt.toISOString(),
       submitted_at: a.submittedAt?.toISOString() ?? null,
       duration_seconds: a.submittedAt ? Math.round((a.submittedAt.getTime() - a.startedAt.getTime()) / 1000) : null,
+      time_limit_seconds: a.timeLimitMinutes ? a.timeLimitMinutes * 60 : null,
       band_overall: num(a.bandOverall),
     };
     if (a.status === 'IN_PROGRESS' || a.status === 'CANCELLED') return { ...base, skills: [] };

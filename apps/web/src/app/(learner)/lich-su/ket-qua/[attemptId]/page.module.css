@@ -1,0 +1,44 @@
+/* SCR34 Kết quả bài thi (262:353). Tọa độ khung 1440 dưới header 100. */
+.page { position: relative; width: 1440px; min-height: 920px; padding-bottom: 80px; }
+.title { position: absolute; left: 112px; top: 61px; margin: 0; font-weight: 600; font-size: 32px; line-height: normal; }
+.sub { position: absolute; left: 112px; top: 131px; margin: 0; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.pdf { position: absolute; left: 692px; top: 53px; display: flex; gap: 10px; align-items: center; padding: 15px 14px; background: #f6f1e5; border: 1px solid #e1b16e; border-radius: 8px; font-family: inherit; font-weight: 500; font-size: 18px; color: #000; cursor: pointer; }
+.rate { position: absolute; left: 1232px; top: 55px; width: 156px; height: 52px; background: #fff; border: 1px solid #d6c4a8; border-radius: 11px; font-family: inherit; font-weight: 500; font-size: 16px; color: var(--brand); cursor: pointer; white-space: nowrap; padding: 0 8px; }
+.pdf:focus-visible, .rate:focus-visible, .more:focus-visible, .hist a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.hero { position: absolute; left: 112px; top: 206px; width: 849px; display: flex; gap: 100px; align-items: center; padding: 20px 24px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
+.cover { width: 150px; height: 200px; border-radius: 16px; object-fit: cover; flex: none; }
+.coverBlank { width: 150px; height: 200px; border-radius: 16px; background: #efe2cf; flex: none; }
+.heroInfo { width: 458px; display: flex; flex-direction: column; gap: 30px; }
+.heroInfo h2 { margin: 0; font-weight: 600; font-size: 32px; line-height: normal; }
+.overall { display: flex; gap: 20px; align-items: center; }
+.circle { position: relative; width: 130px; height: 130px; flex: none; }
+.circle img { position: absolute; inset: 0; width: 130px; height: 130px; }
+.circle span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 32px; color: #fff; }
+.overall p { margin: 0; font-weight: 600; font-size: 32px; color: #d99535; white-space: nowrap; }
+.side { position: absolute; left: 1117px; top: 206px; width: 350px; display: flex; flex-direction: column; gap: 15px; }
+.panel { background: #fff; border: 1px solid #e1b16e; border-radius: 12px; filter: drop-shadow(0 8px 2px rgba(0, 0, 0, 0.15)); padding: 15px 20px; display: flex; flex-direction: column; gap: 13px; }
+.panelHead { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 5px 0; border-bottom: 1px solid #929292; font-weight: 500; font-size: 18px; }
+.panelHead > span { display: flex; gap: 5px; align-items: center; }
+.kv { display: grid; grid-template-columns: 145px 1fr; align-items: center; font-weight: 300; font-size: 14px; }
+.kv span { display: flex; gap: 10px; align-items: center; }
+.all { font-weight: 600; font-size: 14px; color: var(--brand); }
+.all u { text-decoration: underline; }
+.hist { display: flex; gap: 21px; align-items: center; padding: 8px 10px; border-radius: 5px; border: 1px solid transparent; }
+.histOn { background: #f8ecdc; border-color: #ffd293; }
+.hist div { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: normal; }
+.hist b { font-weight: 600; color: var(--brand); }
+.hist span { font-weight: 300; white-space: pre; }
+.skillsTitle { position: absolute; left: 112px; top: 510px; display: flex; gap: 15px; align-items: center; margin: 0; font-weight: 600; font-size: 32px; line-height: normal; }
+.cards { position: absolute; left: 112px; top: 608px; display: flex; gap: 20px; align-items: center; }
+.card { width: 220px; min-height: 268px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25)); padding: 20px 12px; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; }
+.cardHead { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 20px; }
+.ring { position: relative; width: 36px; height: 36px; }
+.ring img:first-child { position: absolute; inset: 0; width: 36px; height: 36px; }
+.ring img:last-child { position: absolute; left: 10px; top: 10px; width: 16px; height: 16px; }
+.score { display: flex; gap: 8px; align-items: center; }
+.score b { font-weight: 600; font-size: 32px; }
+.score span { font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+.note { margin: 0; font-weight: 300; font-size: 16px; text-align: center; white-space: pre-wrap; }
+.more { width: 100%; padding: 20px; background: #f6f1e5; border: 2px solid #e1b16e; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--brand); text-align: center; }
+.pending { margin: 0; font-weight: 300; font-size: 16px; color: #6b6b6b; text-align: center; }
+@media print { .pdf, .rate, .more, .all { display: none !important; } }

@@ -108,7 +108,7 @@ export default function ExamDetailPage() {
                   Làm bài
                 </button>
                 {/* Xem kết quả lượt đã nộp gần nhất của kỹ năng này (chủ dự án duyệt vòng 22). */}
-                <button type="button" className={s.key} disabled={!exam.last_attempt_by_skill?.[k.skill]} onClick={() => router.push(`/thi-thu/ket-qua/${exam.last_attempt_by_skill[k.skill]}?skill=${k.skill}`)} aria-label={`Xem kết quả ${SKILL_LABEL[k.skill]} gần nhất`} title={exam.last_attempt_by_skill?.[k.skill] ? 'Xem kết quả gần nhất' : 'Chưa có bài đã nộp'}>
+                <button type="button" className={s.key} disabled={!exam.last_attempt_by_skill?.[k.skill]} onClick={() => router.push(`/lich-su/ket-qua/${exam.last_attempt_by_skill[k.skill]}/${k.skill.toLowerCase()}`)} aria-label={`Xem kết quả ${SKILL_LABEL[k.skill]} gần nhất`} title={exam.last_attempt_by_skill?.[k.skill] ? 'Xem kết quả gần nhất' : 'Chưa có bài đã nộp'}>
                   <img src={k.skill === 'WRITING' ? '/figma/m1/skill-extra-w.svg' : '/figma/m1/skill-extra.svg'} alt="" width={28} height={28} />
                 </button>
               </div>

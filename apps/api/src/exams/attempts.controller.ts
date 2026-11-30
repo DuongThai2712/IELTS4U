@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, HttpCode, Param, Patch, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, HttpCode, Param, Patch, Post, Put, Query } from '@nestjs/common';
 import { z } from 'zod';
 import { CurrentUser } from '../common/auth-context';
 import type { AuthUser } from '../common/auth-context';
@@ -41,6 +41,14 @@ export class AttemptsController {
     );
     await this.rl.consume(`attempt:start:${u.id}`, 60, 3600);
     return this.attempts.start(u.id, d);
+  }
+
+  /** Lượt đã nộp gần đây của tôi (khối "Lịch sử bài thi" ở SCR34; SCR33 đầy đủ làm ở Module 5). */
+  @Get()
+  async mine(@Query() q: unknown, @CurrentUser() u: AuthUser) {
+    const d = parse(z.object({ limit: z.coerce.number().int().min(1).max(20).default(5) }), q);
+    const rows = await this.prisma.attempt.findMany({ where: { userId: u.id, submittedAt: { not: null } }, orderBy: { submittedAt: 'desc' }, take: d.limit, include: { exam: { select: { title: true } } } });
+    return { data: rows.map((a) => ({ attempt_id: a.id, exam_title: a.exam.title, mode: a.mode, skill: a.skill, status: a.status, submitted_at: a.submittedAt!.toISOString(), band_overall: a.bandOverall === null ? null : Number(a.bandOverall) })) };
   }
 
   @Get(':id')
