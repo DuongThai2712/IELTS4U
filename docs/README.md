@@ -12,4 +12,5 @@
 | 7 | [`07-audit-round5.md`](07-audit-round5.md) | Rà soát mâu thuẫn lần 2 sau vòng 3–5: đã tự sửa và còn cần chủ dự án quyết |
 | 9 | [`09-build-phase1.md`](09-build-phase1.md) | Giai đoạn 1: kiến trúc, bảo mật đã cài, API và màn hình Module 7 phía người học, việc còn lại |
 | 10 | [`10-build-phase1b.md`](10-build-phase1b.md) | Giai đoạn 1b: quyết định vòng 18, trạng thái ST01–ST08, đổi email tại SCR04, Geo-IP, khu quản trị M7 (SCR12, SCR13, MD2, SCR39), câu hỏi mới |
+| 11 | [`11-build-phase2.md`](11-build-phase2.md) | Giai đoạn 2: Module 1 thi thử + A-IELTS (kiến trúc, API, tham số AI, phòng thi, SCR34/SCR25/SCR37b, khung chat), diễn giải cần xác nhận |
 | 8 | [`08-build-prep.md`](08-build-prep.md) | Chuẩn bị xây dựng: quyết định C1–C4, bản nháp trạng thái ST01–ST08, so sánh mô hình A-IELTS, câu hỏi còn mở |
