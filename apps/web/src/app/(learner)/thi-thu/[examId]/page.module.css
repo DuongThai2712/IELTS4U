@@ -1,0 +1,30 @@
+/* SCR22 Giao diện chi tiết từng đề thi (189:327). */
+.page { position: relative; width: 1440px; min-height: 900px; padding-bottom: 80px; }
+.head { position: absolute; left: 112px; top: 35px; width: 1193px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 15px; padding: 15px 20px; display: flex; gap: 24px; align-items: center; }
+.cover { width: 200px; height: 200px; border-radius: 16px; object-fit: cover; flex: none; }
+.coverBlank { width: 200px; height: 200px; border-radius: 16px; background: #efe2cf; flex: none; }
+.meta { width: 458px; display: flex; flex-direction: column; gap: 10px; }
+.title { margin: 0; font-weight: 600; font-size: 32px; line-height: normal; }
+.line { display: flex; gap: 5px; align-items: center; padding: 5px; font-weight: 300; font-size: 16px; line-height: normal; white-space: nowrap; }
+.line b { font-weight: 700; }
+.rating { color: #f59e0b; }
+.skills { position: absolute; left: 185px; top: 335px; width: 1070px; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+.row { width: 100%; display: flex; gap: 100px; justify-content: center; padding: 10px 5px; }
+.skill { width: 190px; height: 220px; background: #fff; border: 2px solid; border-radius: 12px; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25)); padding: 20px 15px; display: flex; flex-direction: column; gap: 70px; align-items: center; justify-content: center; }
+.skillName { width: 100%; display: flex; gap: 20px; align-items: center; justify-content: center; padding: 5px 10px; font-weight: 600; font-size: 20px; line-height: normal; }
+.skillName img { width: 16px; height: 16px; flex: none; }
+.actions { width: 100%; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.do { width: 100%; display: flex; gap: 11px; align-items: center; justify-content: center; padding: 8px 20px; border: 0; border-radius: 20px; color: #fff; font-family: inherit; font-weight: 500; font-size: 18px; cursor: pointer; }
+.do img, .start img { width: 8px; height: 15px; }
+.do:focus-visible, .start:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.full { position: relative; width: 100%; border-radius: 15px; padding: 12px 20px; display: flex; gap: 50px; align-items: center; justify-content: center; overflow: hidden; }
+.fullBg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+.fullName { position: relative; width: 170px; display: flex; gap: 5px; align-items: center; font-weight: 500; font-size: 18px; }
+.bar { position: relative; width: 380.75px; height: 14px; border: 1px solid #1e3a8a; border-radius: 10px; background: rgba(217, 217, 217, 0.5); overflow: hidden; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(30, 58, 138, 0.35); }
+.bar span { position: absolute; left: 50%; top: 1.5px; transform: translateX(-50%); font-weight: 200; font-size: 8px; line-height: normal; }
+.start { position: relative; width: 214px; display: flex; gap: 11px; align-items: center; justify-content: center; padding: 8px 20px; border: 0; border-radius: 20px; background: #274576; color: #fff; font-family: inherit; font-weight: 500; font-size: 18px; cursor: pointer; }
+.key { width: 28px; height: 28px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+.key:disabled { cursor: default; }
+.key img { display: block; }
+.key:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

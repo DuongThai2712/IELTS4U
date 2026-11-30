@@ -54,6 +54,19 @@ export class ExamsController {
     return m;
   }
 
+  /** Thanh tiến độ thẻ đề (SCR21): số kỹ năng đã nộp ít nhất 1 lần / số kỹ năng của đề. */
+  private async progress(userId: string, examIds: string[]) {
+    const rows = await this.prisma.attempt.findMany({ where: { userId, examId: { in: examIds }, submittedAt: { not: null } }, select: { examId: true, skill: true, finishedSkills: true, mode: true } });
+    const m = new Map<string, Set<Skill>>();
+    for (const r of rows) {
+      const set = m.get(r.examId) ?? new Set<Skill>();
+      if (r.mode === 'FULL_TEST') r.finishedSkills.forEach((x) => set.add(x));
+      else if (r.skill) set.add(r.skill);
+      m.set(r.examId, set);
+    }
+    return m;
+  }
+
   /** SCR21 + DD01–DD03. */
   @Get()
   async list(@Query() query: unknown, @CurrentUser() u: AuthUser) {
@@ -72,8 +85,9 @@ export class ExamsController {
       this.prisma.exam.findMany({ where, orderBy, skip: (d.page - 1) * d.page_size, take: d.page_size, include: sectionsInclude }),
     ]);
     const st = await this.statuses(u.id, rows.map((r) => r.id));
+    const prog = await this.progress(u.id, rows.map((r) => r.id));
     return {
-      data: await Promise.all(rows.map(async (e) => ({ ...(await this.summary(e)), status: st.get(e.id) ?? 'NOT_STARTED' }))),
+      data: await Promise.all(rows.map(async (e) => ({ ...(await this.summary(e)), status: st.get(e.id) ?? 'NOT_STARTED', my_progress_percent: Math.round(((prog.get(e.id)?.size ?? 0) / Math.max(1, e.sections.length)) * 100) }))),
       meta: { page: d.page, page_size: d.page_size, total, total_pages: Math.ceil(total / d.page_size) },
     };
   }
@@ -99,9 +113,14 @@ export class ExamsController {
     if (!e) throw Errors.notFound();
     const full = await this.prisma.attempt.findFirst({ where: { userId: u.id, examId: id, mode: 'FULL_TEST', status: 'IN_PROGRESS' }, select: { id: true, finishedSkills: true } });
     const inProgress = await this.prisma.attempt.findMany({ where: { userId: u.id, examId: id, status: 'IN_PROGRESS' }, select: { id: true, mode: true, skill: true } });
+    // Biểu tượng dưới "Làm bài" (SCR22): mở kết quả lượt đã nộp gần nhất của từng kỹ năng.
+    const done = await this.prisma.attempt.findMany({ where: { userId: u.id, examId: id, submittedAt: { not: null } }, orderBy: { submittedAt: 'desc' }, select: { id: true, skill: true, mode: true } });
+    const last: Partial<Record<Skill, string>> = {};
+    for (const a of done) for (const s of a.mode === 'FULL_TEST' ? SKILLS : [a.skill!]) last[s] ??= a.id;
     return {
       ...(await this.summary(e)),
       my_progress_percent: full ? Math.round((full.finishedSkills.length / 4) * 100) : 0,
+      last_attempt_by_skill: last,
       in_progress: inProgress.map((a) => ({ attempt_id: a.id, mode: a.mode, skill: a.skill })),
     };
   }
