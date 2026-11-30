@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="mariadb"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_DATABASE" value="ielts4u_test"/>
+        <env name="DB_USERNAME" value="ielts4u"/>
+        <env name="DB_PASSWORD" value="devpass"/>
+        <env name="DB_URL" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- Khóa CHỈ dùng cho kiểm thử, không dùng ở môi trường nào khác. -->
+        <env name="JWT_PRIVATE_KEY_B64" value="u9rtXO9/ZsK5CH2mktVHcHWMq/NTSZHDfRCuqcPN/yvo2zFqFHROq0cUcs/0dQfqhTZJD8ENlTnQbkS4+iRzzg=="/>
+        <env name="JWT_PUBLIC_KEY_B64" value="6NsxahR0TqtHFHLP9HUH6oU2SQ/BDZU50G5EuPokc84="/>
+        <env name="PASSWORD_PEPPER" value="test-pepper-test-pepper-test-pepper-0001"/>
+        <env name="FILE_URL_SECRET" value="test-file-url-secret-test-file-url-secret"/>
+        <env name="PWNED_CHECK" value="false"/>
+        <env name="TRUST_PROXY_HOPS" value="0"/>
+        <env name="AI_FAKE" value="true"/>
+        <env name="STORAGE_DRIVER" value="local"/>
+        <env name="STORAGE_DIR" value="/tmp/ielts4u-test-storage"/>
+        <env name="WEB_ORIGIN" value="http://localhost:8000"/>
+    </php>
+</phpunit>
