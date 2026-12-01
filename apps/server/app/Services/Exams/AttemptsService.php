@@ -13,6 +13,7 @@ use App\Models\Question;
 use App\Models\QuestionGroup;
 use App\Models\SkillResult;
 use App\Models\SpeakingRecording;
+use App\Models\Upload;
 use App\Models\WritingAnswer;
 use App\Services\StorageService;
 use App\Support\ApiError;
@@ -367,5 +368,39 @@ class AttemptsService
         }
 
         return $due->count();
+    }
+
+    /**
+     * Việc định kỳ: bài người học đã xóa quá 30 ngày → xóa cứng dữ liệu bài làm (câu trả lời, bài viết,
+     * bản ghi âm, ảnh viết tay, đầu ra AI). Giữ dòng lượt làm và điểm kỹ năng cho thống kê tổng hợp ẩn danh.
+     */
+    public function purgeDeleted(): int
+    {
+        $list = Attempt::withTrashedAttempts()->where('deleted_at', '<', Time::db(Time::now()->subDays(30)))->whereNotNull('deleted_at')->where('part_ids', '!=', '[]')->limit(200)->get();
+        foreach ($list as $a) {
+            $uploadIds = array_merge(
+                SpeakingRecording::query()->where('attempt_id', $a->id)->pluck('upload_id')->all(),
+                WritingAnswer::query()->where('attempt_id', $a->id)->pluck('handwriting_upload_ids')->flatten()->all(),
+            );
+            DB::transaction(function () use ($a) {
+                AttemptAnswer::query()->where('attempt_id', $a->id)->delete();
+                WritingAnswer::query()->where('attempt_id', $a->id)->delete();
+                SpeakingRecording::query()->where('attempt_id', $a->id)->delete();
+                AiJob::query()->where('attempt_id', $a->id)->update(['output' => null]);
+                SkillResult::query()->where('attempt_id', $a->id)->update(['feedback' => null, 'criteria' => null]);
+            });
+            foreach (Upload::query()->whereIn('id', $uploadIds)->get() as $u) {
+                try {
+                    $this->storage->remove($u->storage_key);
+                } catch (Throwable $e) {
+                    Log::warning($e->getMessage());
+                }
+                $u->delete();
+            }
+            // Đánh dấu đã dọn (part_ids rỗng) để không xử lý lại.
+            Attempt::withTrashedAttempts()->where('id', $a->id)->update(['part_ids' => '[]']);
+        }
+
+        return $list->count();
     }
 }

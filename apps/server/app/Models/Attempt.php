@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+
 /** Lượt làm bài. */
 class Attempt extends BaseModel
 {
@@ -16,5 +18,17 @@ class Attempt extends BaseModel
         'deadline_at' => 'immutable_datetime',
         'submitted_at' => 'immutable_datetime',
         'band_overall' => 'float',
+        'deleted_at' => 'immutable_datetime',
     ];
+
+    /** Bài đã bị người học xóa (xóa mềm) không còn xuất hiện ở bất kỳ truy vấn nào; việc dọn dữ liệu dùng withTrashedAttempts(). */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('not_deleted', fn (Builder $q) => $q->whereNull('attempts.deleted_at'));
+    }
+
+    public static function withTrashedAttempts(): Builder
+    {
+        return static::query()->withoutGlobalScope('not_deleted');
+    }
 }

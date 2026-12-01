@@ -10,6 +10,8 @@ import { SpeakingPlayer } from './SpeakingPlayer';
 import s from './page.module.css';
 
 /* eslint-disable @next/next/no-img-element */
+/** Tiêu chí Writing: [khóa, nhãn Task 1, nhãn Task 2]. */
+const CRIT = [['task', 'Task Achievement', 'Task Response'], ['coherence', 'Coherence & Cohesion', 'Coherence & Cohesion'], ['lexical', 'Lexical Resource', 'Lexical Resource'], ['grammar', 'Grammar', 'Grammar']] as const;
 const SKILLS: Skill[] = ['LISTENING', 'READING', 'WRITING', 'SPEAKING'];
 const vn = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }) : '—');
 const mmss = (sec: number | null) => (sec === null ? '—' : `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`);
@@ -137,7 +139,8 @@ export default function SkillResultPageView() {
           <div className={s.rings}>
             <Ring ratio={k.total ? (k.correct ?? 0) / k.total : 0} icon="/figma/m1/d-check.svg" label="Đáp án đúng" value={`${k.correct ?? 0}/${k.total ?? 0}`} />
             <Band value={fmtBand(k.band)} />
-            <Ring ratio={r.time_limit_seconds && r.duration_seconds !== null ? r.duration_seconds / r.time_limit_seconds : 1} icon="/figma/m1/d-clock.svg" label="Thời gian làm bài" value={mmss(r.duration_seconds)} />
+            {/* Bài không giới hạn thời gian: không vẽ vòng và không hiện thời gian (chủ dự án, vòng 21). */}
+            {r.time_limit_seconds ? <Ring ratio={r.duration_seconds !== null ? r.duration_seconds / r.time_limit_seconds : 0} icon="/figma/m1/d-clock.svg" label="Thời gian làm bài" value={mmss(r.duration_seconds)} /> : null}
           </div>
         ) : (
           <Band value={pending ? '…' : fmtBand(k.band)} />
@@ -173,6 +176,16 @@ export default function SkillResultPageView() {
             <section key={t.task_id} className={s.task}>
               {(k.tasks?.length ?? 0) > 1 && <h3 className={s.partTitle}>Task {t.order}</h3>}
               <div className={s.box}><p className={s.essay}>{t.text || '(Không có bài viết)'}</p></div>
+              {t.criteria && (
+                <>
+                  {/* Bảng tiêu chí theo khung 302:777 (chủ dự án đồng ý đưa vào SCR25 của đề thi, vòng 21). */}
+                  <H icon="/figma/m1/d-criteria.svg" size={40}>Criteria-based assessment</H>
+                  <div className={s.crit}>
+                    <div><b>Criteria</b>{CRIT.map(([key, l1, l2]) => <span key={key}>{t.order === 1 ? l1 : l2}</span>)}</div>
+                    <div><b>Band</b>{CRIT.map(([key]) => <span key={key}>{fmtBand(t.criteria?.[key]?.band)}</span>)}</div>
+                  </div>
+                </>
+              )}
               <H icon="/figma/m1/d-comment.svg" size={40}>Comment</H>
               <div className={s.box}>
                 {pending ? <p className={s.wait}>{pending}</p> : (
@@ -192,7 +205,7 @@ export default function SkillResultPageView() {
             {(k.parts ?? []).map((p) => (
               <section key={p.order} className={s.spPart}>
                 <h3 className={s.spTitle}>{p.title || `Part ${p.order}`}</h3>
-                <SpeakingPlayer questions={p.questions.map((q, i) => ({ label: `Câu hỏi ${i + 1}`, url: q.audio_url ?? null, ms: q.duration_ms ?? 0 }))} />
+                {p.questions.map((q, i) => <SpeakingPlayer key={q.number} label={`Câu hỏi ${i + 1}`} url={q.audio_url ?? null} ms={q.duration_ms ?? 0} />)}
               </section>
             ))}
             <H icon="/figma/m1/d-comment.svg" size={40}>Comment</H>

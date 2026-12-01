@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attempt;
+use App\Models\AttemptAnswer;
 use App\Models\Exam;
 use App\Models\ExamPart;
 use App\Models\ExamSection;
@@ -247,5 +248,44 @@ class Module1Test extends TestCase
         $this->assertSame('essay.png', $msgs->json('data.0.attachments.0.name'));
         $this->api('GET', '/ai/chat/sessions/'.$s->json('id').'/messages', ['token' => $other])->assertStatus(404);
         $this->upload($t, 'chat_attachment', $png.str_repeat("\0", 6 * 1024 * 1024), 'big.png')->assertStatus(413);
+    }
+
+    public function test_lich_su_scr33_loc_tom_tat_xoa_bai_va_don_sau_30_ngay(): void
+    {
+        $t = $this->user('hist@test.vn');
+        $o = $this->user('hist2@test.vn');
+        $ids = [];
+        foreach (['LISTENING', 'READING'] as $skill) {
+            $id = $this->api('POST', '/attempts', ['token' => $t, 'body' => ['exam_id' => self::EXAM, 'mode' => 'PRACTICE', 'skill' => $skill]])->json('attempt_id');
+            if ($skill === 'LISTENING') {
+                $this->api('PATCH', "/attempts/$id/answers", ['token' => $t, 'body' => ['client_seq' => 1, 'answers' => [['question_id' => 'G_L1_Q1', 'value' => 'library'], ['question_id' => 'G_L2_Q3', 'value' => 'B']]]]);
+            }
+            $this->api('POST', "/attempts/$id/submit", ['token' => $t, 'headers' => ['Idempotency-Key' => $skill]]);
+            $ids[$skill] = $id;
+        }
+        // Bài đang làm dở không nằm trong lịch sử.
+        $this->api('POST', '/attempts', ['token' => $t, 'body' => ['exam_id' => self::EXAM, 'mode' => 'PRACTICE', 'skill' => 'WRITING']]);
+
+        $h = $this->api('GET', '/me/attempts', ['token' => $t])->assertStatus(200);
+        $this->assertSame(2, $h->json('meta.total'));
+        $this->assertSame(2, $h->json('meta.summary.total'));
+        $this->assertEquals(6.5, $h->json('meta.summary.best_band'), 'Listening 2/3 → 27/40 → 6.5');
+        $this->assertEquals(3.3, $h->json('meta.summary.avg_band'), '(6.5 + 0) / 2');
+        $this->assertSame(['READING'], $h->json('data.0.skills'));
+        $this->assertSame(1, $this->api('GET', '/me/attempts?skill=LISTENING', ['token' => $t])->json('meta.total'));
+        $this->assertSame(2, $this->api('GET', '/me/attempts?q=kiểm thử', ['token' => $t])->json('meta.total'));
+        $this->assertSame(0, $this->api('GET', '/me/attempts?q=không có', ['token' => $t])->json('meta.total'));
+        $this->assertSame(0, $this->api('GET', '/me/attempts?from=2000-01-01&to=2000-01-02', ['token' => $t])->json('meta.total'));
+        $this->api('GET', '/me/attempts?from=2026-02-02&to=2026-01-01', ['token' => $t])->assertStatus(400);
+
+        $this->api('DELETE', '/me/attempts/'.$ids['LISTENING'], ['token' => $o])->assertStatus(404);
+        $this->api('DELETE', '/me/attempts/'.$ids['LISTENING'], ['token' => $t])->assertStatus(204);
+        $this->assertSame(1, $this->api('GET', '/me/attempts', ['token' => $t])->json('meta.total'));
+        $this->api('GET', '/attempts/'.$ids['LISTENING'].'/result', ['token' => $t])->assertStatus(404);
+
+        Attempt::withTrashedAttempts()->where('id', $ids['LISTENING'])->update(['deleted_at' => Time::db(Time::now()->subDays(31))]);
+        $this->assertSame(1, app(AttemptsService::class)->purgeDeleted());
+        $this->assertSame(0, AttemptAnswer::query()->where('attempt_id', $ids['LISTENING'])->count());
+        $this->assertSame(0, app(AttemptsService::class)->purgeDeleted(), 'không xử lý lại');
     }
 }

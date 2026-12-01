@@ -56,11 +56,17 @@
 .list:last-child { margin-bottom: 0; }
 .wait { margin: 0; font-size: 20px; color: #857b7b; text-align: center; }
 
+/* Bảng tiêu chí (304:891) */
+.crit { width: 1226px; margin: 46px 0 63px; padding: 20px 30px; display: flex; justify-content: space-between; background: #f6f1e5; border: 3px solid #e1b16e; border-radius: 12px; }
+.crit > div { width: 277px; display: flex; flex-direction: column; gap: 30px; }
+.crit b { font-weight: 600; font-size: 30px; line-height: normal; }
+.crit span { font-weight: 300; font-size: 25px; line-height: normal; }
+
 /* Speaking */
 .spPart { margin: 82px 0 0; }
 .spPart + .spPart { margin-top: 60px; }
 .spPart ~ .h { margin-top: 120px; }
-.spTitle { margin: 0 0 87px; font-weight: 600; font-size: 28px; line-height: normal; }
+.spTitle { margin: 0 0 40px; font-weight: 600; font-size: 28px; line-height: normal; }
 .player { margin-left: 65px; display: inline-flex; gap: 12px; align-items: center; padding-right: 12px; background: #fce8e6; border-radius: 4px; }
 .play { width: 40px; height: 36px; padding: 0; border: 0; background: #c85a6e; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .play:disabled { cursor: default; opacity: 0.6; }
@@ -81,3 +87,7 @@
 .qList button span:first-child { display: flex; gap: 10px; align-items: center; }
 .qList .qOn { font-weight: 600; }
 .play:focus-visible, .qList button:focus-visible, .track:focus-visible, .vol:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.qItem { margin: 0 0 28px 65px; width: 954px; }
+.qLabel { margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-weight: 300; font-size: 18px; }
+.qLabel span:first-child { display: flex; gap: 10px; align-items: center; }
+.qItem .player { margin-left: 0; }

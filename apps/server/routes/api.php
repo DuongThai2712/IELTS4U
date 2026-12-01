@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AttemptsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\ExamsController;
+use App\Http\Controllers\Api\MeAttemptsController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\UploadsController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,8 @@ Route::middleware('auth.api')->group(function () {
         Route::delete('sessions', 'revokeOthers');
         Route::get('login-history', 'loginHistory');
     });
+    Route::get('me/attempts', [MeAttemptsController::class, 'index']);
+    Route::delete('me/attempts/{id}', [MeAttemptsController::class, 'destroy']);
 
     Route::post('uploads', [UploadsController::class, 'store']);
     Route::get('files/{id}/url', [UploadsController::class, 'url']);
