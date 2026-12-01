@@ -12,8 +12,6 @@ final class Srs
 {
     public const RATINGS = ['AGAIN', 'HARD', 'GOOD', 'EASY'];
 
-    /** Thẻ đạt khoảng ôn từ 21 ngày được tính "Đã thuộc". */
-    public const MATURE_DAYS = 21;
 
     /** @return array{ease: float, interval_days: int, repetitions: int, due_minutes: int} */
     public static function next(float $ease, int $interval, int $reps, string $rating): array

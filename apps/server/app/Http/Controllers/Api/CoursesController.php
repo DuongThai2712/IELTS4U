@@ -216,7 +216,7 @@ class CoursesController extends Controller
 
                     return ['id' => $f->id, 'front' => $f->front, 'phonetic' => $f->phonetic, 'back' => $f->back, 'example' => $f->example, 'synonyms' => $f->synonyms ?? [],
                         'audio_url' => isset($audio[$f->audio_upload_id]) ? $this->storage->signedUrl($audio[$f->audio_upload_id]->storage_key, $audio[$f->audio_upload_id]->mime, 3600)['url'] : null,
-                        'due_at' => Time::iso($x?->due_at), 'repetitions' => $x?->repetitions ?? 0, 'state' => self::cardState($x?->repetitions ?? 0, $x?->interval_days ?? 0, (bool) $x),
+                        'due_at' => Time::iso($x?->due_at), 'repetitions' => $x?->repetitions ?? 0, 'state' => self::cardState((bool) $x),
                         'next' => Srs::preview($x?->ease ?? 2.5, $x?->interval_days ?? 0, $x?->repetitions ?? 0)];
                 })->values();
                 break;
@@ -353,13 +353,13 @@ class CoursesController extends Controller
         }
 
         return response()->json(['card_id' => $card->id, 'interval_days' => $n['interval_days'], 'repetitions' => $n['repetitions'], 'due_at' => Time::iso($due),
-            'state' => self::cardState($n['repetitions'], $n['interval_days'], true), 'next' => Srs::preview($n['ease'], $n['interval_days'], $n['repetitions'])]);
+            'state' => self::cardState(true), 'next' => Srs::preview($n['ease'], $n['interval_days'], $n['repetitions'])]);
     }
 
-    /** NEW (chưa ôn) · LEARNING (đang học) · MASTERED (khoảng ôn ≥ 21 ngày — "Đã thuộc"). */
-    private static function cardState(int $reps, int $interval, bool $seen): string
+    /** NEW (chưa ôn) · LEARNING (đã ôn ít nhất một lần). Chủ dự án bỏ mức "Đã thuộc" (vòng 23). */
+    private static function cardState(bool $seen): string
     {
-        return ! $seen ? 'NEW' : ($interval >= Srs::MATURE_DAYS ? 'MASTERED' : 'LEARNING');
+        return $seen ? 'LEARNING' : 'NEW';
     }
 
     /** Thẻ đến hạn ôn của tôi (mọi khóa đang học). */

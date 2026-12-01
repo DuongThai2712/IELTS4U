@@ -28,7 +28,6 @@ export function LessonPanel({ lessonId, pos, editable, canLibrary, onChanged, re
   const [questions, setQuestions] = useState<Question[]>([]);
   const [library, setLibrary] = useState<{ id: string; title: string }[]>([]);
   const [cards, setCards] = useState<Card[]>([]);
-  const [expanded, setExpanded] = useState<number | null>(null);
   const [dirty, setDirty] = useState(false);
   const [upload, setUpload] = useState<{ name: string; size: number; sent: number } | null>(null);
   const [libOpen, setLibOpen] = useState(false);
@@ -285,27 +284,25 @@ export function LessonPanel({ lessonId, pos, editable, canLibrary, onChanged, re
               <button type="button" className={s.link} onClick={() => csvInput.current?.click()} title="Cột: mặt trước, mặt sau, ví dụ, phiên âm, từ đồng nghĩa (ngăn bởi ;)">⇪ Nhập CSV</button>
             </div>
             <table className={s.grid}>
-              <thead><tr><th>Mặt trước</th><th>Mặt sau · Ví dụ</th><th aria-label="Xóa" /></tr></thead>
+              <thead><tr><th>Từ · Phiên âm</th><th>Nghĩa · Ví dụ · Từ đồng nghĩa</th><th aria-label="Xóa" /></tr></thead>
               <tbody>
                 {cards.map((c, i) => (
                   <tr key={c.id ?? `n${i}`}>
                     <td>
                       <input className={s.front} value={c.front} onChange={(e) => { const x = e.target.value.slice(0, 500); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, front: x } : y))); setDirty(true); }} placeholder="Từ / cụm từ" aria-label={`Mặt trước thẻ ${i + 1}`} />
-                      {expanded === i
-                        ? <input value={c.phonetic ?? ''} onChange={(e) => { const x = e.target.value.slice(0, 120); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, phonetic: x } : y))); setDirty(true); }} placeholder="/phiên âm/ · (từ loại)" aria-label="Phiên âm" />
-                        : <button type="button" className={s.more} onClick={() => setExpanded(i)}>{c.phonetic || c.synonyms?.length ? 'Phiên âm · đồng nghĩa' : '+ Phiên âm, đồng nghĩa'}</button>}
+                      <input value={c.phonetic ?? ''} onChange={(e) => { const x = e.target.value.slice(0, 120); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, phonetic: x } : y))); setDirty(true); }} placeholder="/phiên âm/ (từ loại)" aria-label={`Phiên âm thẻ ${i + 1}`} />
                     </td>
                     <td>
-                      <input value={c.back} onChange={(e) => { const x = e.target.value.slice(0, 2000); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, back: x } : y))); setDirty(true); }} placeholder="Nghĩa" aria-label={`Mặt sau thẻ ${i + 1}`} />
+                      <input value={c.back} onChange={(e) => { const x = e.target.value.slice(0, 2000); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, back: x } : y))); setDirty(true); }} placeholder="Nghĩa" aria-label={`Nghĩa thẻ ${i + 1}`} />
                       <input value={c.example ?? ''} onChange={(e) => { const x = e.target.value.slice(0, 2000); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, example: x } : y))); setDirty(true); }} placeholder="Ví dụ" aria-label={`Ví dụ thẻ ${i + 1}`} />
-                      {expanded === i && <input value={(c.synonyms ?? []).join('; ')} onChange={(e) => { const x = e.target.value.split(';').map((z) => z.trim()).filter(Boolean).slice(0, 8); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, synonyms: x } : y))); setDirty(true); }} placeholder="Từ đồng nghĩa, ngăn bởi ;" aria-label="Từ đồng nghĩa" />}
+                      <input defaultValue={(c.synonyms ?? []).join('; ')} onChange={(e) => { const x = e.target.value.split(';').map((z) => z.trim()).filter(Boolean).slice(0, 8); setCards((cur) => cur.map((y, j) => (j === i ? { ...y, synonyms: x } : y))); setDirty(true); }} placeholder="Từ đồng nghĩa, ngăn bởi ;" aria-label={`Từ đồng nghĩa thẻ ${i + 1}`} />
                     </td>
                     <td><button type="button" className={s.x} onClick={() => { setCards((cur) => cur.filter((_, j) => j !== i)); setDirty(true); }} aria-label={`Xóa thẻ ${i + 1}`}>×</button></td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <button type="button" className={s.link} onClick={() => { setCards((cur) => [...cur, { front: '', back: '' }]); setDirty(true); setExpanded(null); }}>+ Thêm thẻ</button>
+            <button type="button" className={s.link} onClick={() => { setCards((cur) => [...cur, { front: '', back: '' }]); setDirty(true); }}>+ Thêm thẻ</button>
           </div>
         )}
         {error && <p className={s.err}>{error}</p>}

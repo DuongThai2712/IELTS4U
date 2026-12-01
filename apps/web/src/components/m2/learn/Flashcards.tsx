@@ -5,7 +5,7 @@ import { api } from '@/lib/api';
 import s from './Flashcards.module.css';
 
 type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY';
-type State = 'NEW' | 'LEARNING' | 'MASTERED';
+type State = 'NEW' | 'LEARNING';
 export interface FlashCard {
   id: string; front: string; phonetic: string | null; back: string; example: string | null; synonyms: string[]; audio_url: string | null;
   due_at: string | null; repetitions: number; state: State; next: Record<Rating, string>;
@@ -28,7 +28,7 @@ export function Flashcards({ cards: initial, onReviewed }: { cards: FlashCard[];
   const [busy, setBusy] = useState(false);
   const card = cards.find((c) => c.id === queue[0]) ?? null;
   const index = card ? cards.findIndex((c) => c.id === card.id) + 1 : cards.length;
-  const counts = { NEW: cards.filter((c) => c.state === 'NEW').length, LEARNING: cards.filter((c) => c.state === 'LEARNING').length, MASTERED: cards.filter((c) => c.state === 'MASTERED').length };
+  const counts = { NEW: cards.filter((c) => c.state === 'NEW').length, LEARNING: cards.filter((c) => c.state === 'LEARNING').length };
   const studied = cards.length - queue.length;
 
   const speak = useCallback(() => {
@@ -85,7 +85,6 @@ export function Flashcards({ cards: initial, onReviewed }: { cards: FlashCard[];
       <div className={s.top}>
         <span className={s.cNew}>Mới {counts.NEW}</span>
         <span className={s.cLearn}>Đang học {counts.LEARNING}</span>
-        <span className={s.cDone}>Đã thuộc {counts.MASTERED}</span>
         <b>{card ? `Thẻ ${index} / ${cards.length}` : `Đã ôn ${cards.length} / ${cards.length}`}</b>
       </div>
       <div className={s.bar}><i style={{ width: `${(studied / Math.max(1, queue0.length)) * 100}%` }} /></div>

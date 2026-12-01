@@ -4,7 +4,6 @@
 .top span { padding: 4px 12px; border-radius: 6px; font-weight: 300; font-size: 14px; line-height: normal; }
 .cNew { background: #fff; border: 1px solid #eedfc1; color: #555; }
 .cLearn { background: #efe2cf; color: #8a5a1f; }
-.cDone { background: #bdf0b4; color: #1e6b2a; }
 .top b { margin-left: auto; font-weight: 600; font-size: 20px; color: #8a5a1f; }
 .bar { height: 8px; background: #e0d6c0; border-radius: 4px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: #8a5a1f; transition: width 0.3s; }
