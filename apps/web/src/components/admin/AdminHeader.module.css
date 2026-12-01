@@ -41,3 +41,12 @@
 .contentMenu { left: 0; top: 64px; }
 .accountMenu { right: 0; top: 52px; }
 .item:focus-visible, .search:focus-visible, .learner:focus-visible, .bell:focus-visible, .account:focus-visible, .logo:focus-visible, .menu a:focus-visible, .menu button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Menu "Báo cáo" (362:4604): 280×65 mỗi mục, viền #fde9cc; tiêu đề SemiBold 13, mô tả Light 10. */
+.reportsMenu { position: absolute; z-index: 50; left: -2px; top: 72px; width: 282px; background: #fff; border: 1px solid #c47f2c; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); }
+.reportsMenu a { position: relative; display: block; height: 65px; border-bottom: 1px solid #fde9cc; line-height: normal; color: #000; }
+.reportsMenu a:last-child { border-bottom: 0; }
+.reportsMenu b { position: absolute; left: 26px; top: 12px; font-weight: 600; font-size: 13px; }
+.reportsMenu span { position: absolute; left: 37px; top: 33px; font-weight: 300; font-size: 10px; }
+.reportsMenu a:hover { background: #fbf6ec; }
+.reportsMenu a:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }

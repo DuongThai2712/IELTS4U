@@ -31,7 +31,8 @@ export function Notice({ kind, children }: { kind: 'ok' | 'warning'; children: R
 
 /** Tiêu đề + 4 tab. Chuyển tab khi còn thay đổi chưa lưu → MD05. */
 export function AccountShell({ children, notice }: { children: React.ReactNode; notice?: React.ReactNode }) {
-  const path = usePathname();
+  // Bản xuất tĩnh có dấu "/" cuối (trailingSlash) — chuẩn hóa để tab đang mở được tô viền.
+  const path = (usePathname() ?? '').replace(/\/+$/, '');
   const router = useRouter();
   const save = useRef<(() => Promise<boolean>) | null>(null);
   const [pending, setPending] = useState<string | null>(null);

@@ -160,6 +160,9 @@ class Module5Test extends TestCase
         $this->assertSame('MODERATOR', $log->actor_role);
         $this->assertEquals(6.5, $log->details['before']['band']);
 
+        // Nút "Xem": Moderator mở trang kết quả của người học; người học khác vẫn không xem được.
+        $this->api('GET', "/attempts/$wid/result", ['token' => $mod['token']])->assertOk()->assertJsonPath('attempt_id', $wid);
+        $this->assertSame(404, $this->api('GET', "/attempts/$wid/result", ['token' => $this->as('USER')['token']])->status());
         $show = $this->api('GET', "/admin/attempts/$wid", ['token' => $mod['token']])->assertOk();
         $this->assertSame("B-$seq", $show->json('code'));
         $this->assertNotEmpty($show->json('ai_jobs'));

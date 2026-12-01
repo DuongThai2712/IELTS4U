@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
 import { GlobalToasts } from '@/components/GlobalToasts';
+import { PageViewBeacon } from '@/components/PageViewBeacon';
 
 const cinzel = Cinzel({ subsets: ['latin'], weight: '700', variable: '--font-cinzel' });
 const inter = Inter({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-inter' });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="vi" className={`${beVietnam.variable} ${sansita.variable} ${cinzel.variable} ${inter.variable} ${jakarta.variable} ${coiny.variable} ${hegarty.variable}`}>
       <body>
         <AuthProvider>{children}<GlobalToasts /></AuthProvider>
+        <PageViewBeacon />
       </body>
     </html>
   );

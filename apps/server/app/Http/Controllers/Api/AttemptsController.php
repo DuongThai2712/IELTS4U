@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\Authenticate;
 use App\Models\AiJob;
 use App\Models\Attempt;
 use App\Models\Exam;
@@ -195,8 +196,16 @@ class AttemptsController extends Controller
         return response()->noContent();
     }
 
+    /** Kết quả: chủ bài, hoặc Moderator trở lên (docs/02 mục 5.1 — nút "Xem" ở SCR27). */
     public function result(Request $r, string $id): JsonResponse
     {
+        $u = $this->user($r);
+        if (Authenticate::ROLE_RANK[$u['role']] >= Authenticate::ROLE_RANK['MODERATOR']) {
+            $a = Attempt::query()->where('id', $id)->whereNotNull('submitted_at')->first() ?? throw ApiError::notFound();
+
+            return response()->json($this->results->result($a));
+        }
+
         return response()->json($this->results->result($this->owned($r, $id)));
     }
 }

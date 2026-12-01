@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
+import { AdminSearch } from '@/components/m5/AdminSearch';
 import { useAuth } from '@/lib/auth';
 import s from './AdminHeader.module.css';
 
@@ -33,10 +34,12 @@ const short = (name: string) => (name.trim().split(/\s+/).pop() ?? '').slice(0, 
 export function AdminHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
   const { me } = useAuth();
   const path = usePathname();
-  const [menu, setMenu] = useState<'content' | 'account' | null>(null);
+  const [menu, setMenu] = useState<'content' | 'account' | 'reports' | null>(null);
+  const [searching, setSearching] = useState(false);
   const close = () => setMenu(null);
   const contentRef = useDismiss(menu === 'content', close);
   const accountRef = useDismiss(menu === 'account', close);
+  const reportsRef = useDismiss(menu === 'reports', close);
   const on = (p: string) => (path.startsWith(p) ? s.active : '');
   // Số tài liệu chờ người này duyệt (Module 2). Số thông báo: chưa có module thông báo — ẩn khi bằng 0.
   const [pending, setPending] = useState(0);
@@ -80,21 +83,33 @@ export function AdminHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
             </div>
           )}
         </div>
-        <Link href="/quan-tri/bao-cao" className={`${s.item} ${s.reports} ${on('/quan-tri/bao-cao')}`}>
-          <img src={I('nav-reports')} alt="" width={18} height={18} />
-          <span>Báo cáo</span>
-          <img src={I('nav-reports-caret')} alt="" width={14} height={14} />
-        </Link>
+        <div className={s.wrap} ref={reportsRef}>
+          <button type="button" className={`${s.item} ${s.reports} ${on('/quan-tri/bao-cao')}`} aria-haspopup="menu" aria-expanded={menu === 'reports'} onClick={() => setMenu(menu === 'reports' ? null : 'reports')}>
+            <img src={I('nav-reports')} alt="" width={18} height={18} />
+            <span>Báo cáo</span>
+            <img src={I('nav-reports-caret')} alt="" width={14} height={14} />
+          </button>
+          {menu === 'reports' && (
+            <div className={s.reportsMenu} role="menu" onClick={close}>
+              <Link role="menuitem" href="/quan-tri/bao-cao/he-thong"><b>Hệ thống</b><span>Người dùng, bài nộp, hoạt động chung</span></Link>
+              <Link role="menuitem" href="/quan-tri/bao-cao/dong-gop"><b>Nội dung đóng góp</b><span>Thống kê Contributor và tiến độ duyệt</span></Link>
+              {me?.role === 'ADMIN' && <Link role="menuitem" href="/quan-tri/bao-cao/nhat-ky"><b>Nhật ký</b><span>Ai làm gì, vào lúc nào</span></Link>}
+            </div>
+          )}
+        </div>
         <Link href="/quan-tri/cai-dat/bao-mat" className={`${s.item} ${s.settings} ${on('/quan-tri/cai-dat')}`}>
           <img src={I('nav-settings')} alt="" width={18} height={18} />Cài đặt
         </Link>
       </nav>
-      {/* DD13 Tìm kiếm quản trị cần API /admin/search (làm cùng Module 2). */}
-      <button type="button" className={s.search} aria-label="Tìm người dùng, nội dung">
-        <span className={s.searchBox} />
-        <img src={I('search-small')} alt="" className={s.searchIcon} />
-        <span className={s.searchText}>Tìm người dùng, nội dung...</span>
-      </button>
+      {/* DD13 · Tìm kiếm quản trị: bấm ô tìm kiếm để mở. */}
+      <div className={s.wrap}>
+        <button type="button" className={s.search} aria-label="Tìm người dùng, nội dung" aria-haspopup="dialog" aria-expanded={searching} onClick={() => setSearching(true)}>
+          <span className={s.searchBox} />
+          <img src={I('search-small')} alt="" className={s.searchIcon} />
+          <span className={s.searchText}>Tìm người dùng, nội dung...</span>
+        </button>
+        {searching && <AdminSearch onClose={() => setSearching(false)} />}
+      </div>
       <Link href="/trang-chu" className={s.learner}>
         <span className={s.learnerBox} />
         <span className={s.learnerText}>Giao diện người học</span>
