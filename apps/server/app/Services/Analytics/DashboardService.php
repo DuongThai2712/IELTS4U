@@ -103,6 +103,17 @@ class DashboardService
         ];
     }
 
+    /**
+     * SCR44 · Trang chủ: dùng lại đúng hai khối đã duyệt của SCR24 ("Mục tiêu của bạn", "Gợi ý luyện tập"),
+     * kỹ năng yếu nhất tính trên 30 ngày gần nhất như mặc định của SCR24.
+     */
+    public function home(string $userId): array
+    {
+        $everDone = Attempt::query()->where('user_id', $userId)->whereIn('status', ['GRADING', 'GRADED', 'AI_FAILED'])->exists();
+
+        return ['goal' => $this->goal($userId), 'recommendation' => $everDone ? $this->recommendation($userId, $this->bySkill($userId, Period::lastDays(30))) : null];
+    }
+
     /** Band trung bình từng kỹ năng trong kỳ (luôn đủ 4 kỹ năng) và Overall. */
     private function bySkill(string $userId, Period $p): array
     {

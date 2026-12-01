@@ -1,11 +1,11 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/Button';
 import { GuideModal } from '@/components/exam/GuideModal';
 import { StateInner } from '@/components/state/StateScreen';
 import { api } from '@/lib/api';
-import { SKILL_ICON, SKILL_LABEL, skillCount, SORTS, SOURCES, splitTitle, STATUSES, type ExamSummary } from '@/lib/exams';
+import { ExamCard } from '@/components/exam/ExamCard';
+import { SORTS, SOURCES, STATUSES, type ExamSummary } from '@/lib/exams';
 import s from './page.module.css';
 import { useSearchQueryParam } from '@/lib/searchParam';
 
@@ -147,27 +147,7 @@ export default function ExamsPage() {
         <>
           {filtered && rows && <p className={s.found}>Tìm thấy {total} đề thi</p>}
           <div className={`${s.grid} ${filtered ? s.gridFiltered : ''}`}>
-            {(rows ?? []).map((e) => {
-              const [l1, l2] = splitTitle(e.title);
-              return (
-                <article key={e.id} className={s.card}>
-                  {e.cover_url ? <img src={e.cover_url} alt="" className={s.cover} /> : <div className={s.coverBlank} />}
-                  <div className={s.info}>
-                    <Link href={`/thi-thu/${e.id}`} className={s.name}>{l2 ? `${l1}\n${l2}` : l1}</Link>
-                    {e.skills.map((k) => (
-                      <div key={k.skill} className={s.skill}>
-                        <img src={SKILL_ICON[k.skill]} alt="" />
-                        <span><b>{SKILL_LABEL[k.skill]}</b>: {skillCount(k)}</span>
-                      </div>
-                    ))}
-                    <div className={s.bar} role="progressbar" aria-label="Tiến độ" aria-valuenow={e.my_progress_percent ?? 0} aria-valuemin={0} aria-valuemax={100}>
-                      <span style={{ width: `${e.my_progress_percent ?? 0}%` }} />
-                    </div>
-                  </div>
-                  <Link href={`/thi-thu/${e.id}`} className={s.detail}>Xem chi tiết</Link>
-                </article>
-              );
-            })}
+            {(rows ?? []).map((e) => <ExamCard key={e.id} e={e} />)}
           </div>
           <div ref={sentinel} className={s.sentinel} />
         </>

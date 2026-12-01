@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\MessagesController;
 use App\Http\Controllers\Api\ModerationController;
 use App\Http\Controllers\Api\NotificationsController;
 use App\Http\Controllers\Api\PostsController;
+use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\RealtimeController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\ReportsController;
@@ -68,6 +69,7 @@ Route::middleware('auth.api')->group(function () {
         Route::get('login-history', 'loginHistory');
     });
     Route::get('me/dashboard', [DashboardController::class, 'show']);
+    Route::get('me/home', [HomeController::class, 'show']);
     Route::get('me/attempts', [MeAttemptsController::class, 'index']);
     Route::delete('me/attempts/{id}', [MeAttemptsController::class, 'destroy']);
 

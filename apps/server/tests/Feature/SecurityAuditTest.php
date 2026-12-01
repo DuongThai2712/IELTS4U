@@ -118,4 +118,17 @@ class SecurityAuditTest extends TestCase
         $this->assertCount(0, $this->api('GET', '/search?q='.urlencode(substr($a['email'], 0, 6)), ['token' => $b['token']])->json('USER'));
         $this->assertCount(1, $this->api('GET', '/search?q='.urlencode($a['email']), ['token' => $b['token']])->json('USER'));
     }
+
+    public function test_trang_chu_scr44(): void
+    {
+        $u = $this->as('Trang Chủ');
+        $h = $this->api('GET', '/me/home', ['token' => $u['token']])->assertOk();
+        $this->assertSame('Trang Chủ', $h->json('name'));
+        $this->assertSame(['total' => 0, 'avg_band' => null, 'best_band' => null], $h->json('summary'));
+        $this->assertNull($h->json('goal'));
+        $this->assertNull($h->json('recommendation'));
+        $this->assertIsArray($h->json('exams'));
+        $this->assertSame([], $h->json('courses'));
+        $this->assertSame(401, $this->api('GET', '/me/home')->status());
+    }
 }
