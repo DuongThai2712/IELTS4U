@@ -66,7 +66,12 @@ export function ContributionForm({ initial }: { initial?: ContentDetail }) {
   const pickType = (t: ContentType | 'COURSE') => {
     if (edit || locked) return;
     // Khóa học được soạn ở trình soạn khóa học (SCR40).
-    if (t === 'COURSE') return router.push('/dong-gop/khoa-hoc/moi/');
+    if (t === 'COURSE') {
+      void api<{ id: string }>('/mod/courses', { method: 'POST', body: { title: title.trim() || 'Khóa học mới', learn_points: [], skills } })
+        .then((c) => router.push(`/dong-gop/khoa-hoc/${c.id}/`))
+        .catch(() => showActionError());
+      return;
+    }
     setType(t);
   };
 

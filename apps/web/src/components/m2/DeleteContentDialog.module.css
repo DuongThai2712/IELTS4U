@@ -18,3 +18,6 @@
 .dDeleteOn { background: #b91c1c; color: #fff; cursor: pointer; }
 
 .dCancel:focus-visible, .dDelete:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* MD14: dòng phụ canh trái sát lề thẻ; nút "Xóa khóa học" rộng hơn. */
+.dInfo .dInfoLeft { margin-left: -34px; padding-left: 0; }
+.dDeleteWide { left: 712px; width: 148px; font-size: 18px; }

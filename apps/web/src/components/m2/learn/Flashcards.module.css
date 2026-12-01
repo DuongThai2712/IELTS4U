@@ -1,0 +1,40 @@
+/* SCR43 · Flashcard (2008:913) — vùng nội dung 528 rộng (tỉ lệ khung Figma 1024 → thực 1440: ×1,41). */
+.wrap { display: flex; flex-direction: column; gap: 16px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.top span { padding: 4px 12px; border-radius: 6px; font-weight: 300; font-size: 14px; line-height: normal; }
+.cNew { background: #fff; border: 1px solid #eedfc1; color: #555; }
+.cLearn { background: #efe2cf; color: #8a5a1f; }
+.cDone { background: #bdf0b4; color: #1e6b2a; }
+.top b { margin-left: auto; font-weight: 600; font-size: 20px; color: #8a5a1f; }
+.bar { height: 8px; background: #e0d6c0; border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #8a5a1f; transition: width 0.3s; }
+.front { position: relative; height: 296px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #f6f1e5; border: 2px solid #d99535; border-radius: 14px; cursor: pointer; }
+.front small { font-weight: 300; font-size: 13px; letter-spacing: 1px; color: #857b7b; }
+.front strong { font-weight: 700; font-size: 42px; line-height: normal; color: #000; }
+.front em { font-style: normal; font-weight: 300; font-size: 22px; color: #555; }
+.listen { font-weight: 600; font-size: 18px; color: var(--brand); cursor: pointer; }
+.front i { font-style: normal; font-weight: 300; font-size: 14px; color: #857b7b; }
+.back { min-height: 172px; display: flex; flex-direction: column; gap: 10px; padding: 18px 28px; background: #fff; border: 1px dashed #d99535; border-radius: 14px; }
+.back small { font-weight: 300; font-size: 13px; color: #857b7b; }
+.back b { font-weight: 600; font-size: 22px; color: #000; }
+.back p { margin: 0; font-weight: 300; font-size: 20px; color: #000; }
+.backOn { border-style: solid; }
+.syn { display: flex; gap: 24px; }
+.syn span { font-weight: 300; font-size: 14px; color: var(--brand); }
+.ask { margin: 8px 0 0; font-weight: 600; font-size: 20px; color: #000; }
+.rates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.rates button { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 8px; cursor: pointer; }
+.rates button b { font-weight: 500; font-size: 20px; }
+.rates button span { font-weight: 300; font-size: 13px; }
+.rates button:disabled { cursor: not-allowed; opacity: 0.55; }
+.rAGAIN { background: #fde2e2; color: #d32f2f; }
+.rAGAIN span { color: #b91c1c; }
+.rHARD { background: #efe2cf; color: #8a5a1f; }
+.rGOOD { background: var(--brand); color: #fff; }
+.rEASY { background: #8a5a1f; color: #fff; }
+.empty { margin: 0; font-size: 18px; color: #857b7b; }
+.finish { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 0; background: #f6f1e5; border: 1px solid #d99535; border-radius: 14px; }
+.finish b { font-weight: 600; font-size: 22px; }
+.finish p { margin: 0; font-weight: 300; font-size: 16px; color: #555; }
+.finish button { padding: 10px 20px; background: #fff; border: 1px solid #d6c4a8; border-radius: 11px; font-weight: 500; font-size: 14px; color: var(--brand); cursor: pointer; }
+.front:focus-visible, .listen:focus-visible, .rates button:focus-visible, .finish button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

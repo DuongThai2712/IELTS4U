@@ -303,7 +303,7 @@ class CoursesAdminController extends Controller
 
     public function updateLesson(Request $r, string $lessonId): JsonResponse
     {
-        $d = Input::validate($r->all(), self::LESSON_RULES);
+        $d = Input::validate($r->all(), ['type' => 'sometimes|in:VIDEO,READING,EXERCISE,FLASHCARD_SET'] + self::LESSON_RULES);
         $actor = $this->user($r);
         [$c, , $l] = $this->svc->lessonOf($lessonId, $actor);
         $this->fillLesson($l, $d, $actor, $c);
@@ -334,6 +334,18 @@ class CoursesAdminController extends Controller
 
     private function fillLesson(Lesson $l, array $d, array $actor, Course $c): void
     {
+        // SCR40 "Loại bài học": đổi loại thì bỏ dữ liệu riêng của loại cũ.
+        if (isset($d['type']) && $l->exists && $d['type'] !== $l->type) {
+            $l->type = $d['type'];
+            $l->video_id = null;
+            $l->duration_seconds = null;
+            $l->subtitle_upload_id = null;
+            $l->body_markdown = null;
+            $l->body_html = null;
+            $l->reading_minutes = null;
+            $l->exercise = null;
+            Flashcard::query()->where('lesson_id', $l->id)->delete();
+        }
         foreach (['title', 'description', 'reading_minutes'] as $k) {
             if (array_key_exists($k, $d)) {
                 $l->$k = is_string($d[$k]) ? trim($d[$k]) : $d[$k];

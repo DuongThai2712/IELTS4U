@@ -156,3 +156,13 @@ export async function apiStream(path: string, body: unknown, onEvent: (event: st
     }
   }
 }
+
+/** PUT thân nhị phân (tải video theo phần, Module 2). */
+export async function apiPutBinary<T = unknown>(path: string, data: Blob): Promise<T> {
+  const go = () => fetch(`/api/v1${path}`, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream', ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) }, body: data });
+  let res = await go();
+  if (res.status === 401 && (await refreshAccess())) res = await go();
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(res.status, (json?.error ?? { code: 'HTTP_ERROR', message: 'Tải lên thất bại' }) as ApiErrorBody);
+  return json as T;
+}

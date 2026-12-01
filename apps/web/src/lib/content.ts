@@ -113,3 +113,20 @@ export const initials = (name: string | null | undefined) => {
   const w = (name ?? '').trim().split(/\s+/).filter(Boolean);
   return ((w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? '?').slice(0, 2)) || '?').toUpperCase();
 };
+
+// ───── Khóa học ─────
+export type CourseStatus = 'DRAFT' | 'PENDING' | 'PUBLISHED' | 'REJECTED' | 'ARCHIVED';
+export type Level = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+export type LessonType = 'VIDEO' | 'READING' | 'EXERCISE' | 'FLASHCARD_SET';
+export const COURSE_STATUS_LABEL: Record<CourseStatus, string> = { DRAFT: 'Nháp', PENDING: 'Chờ duyệt', PUBLISHED: 'Đã xuất bản', REJECTED: 'Bị từ chối', ARCHIVED: 'Đã gỡ' };
+export const LEVEL_LABEL: Record<Level, string> = { BEGINNER: 'Cơ bản', INTERMEDIATE: 'Trung cấp', ADVANCED: 'Nâng cao' };
+export const LESSON_LABEL: Record<LessonType, string> = { VIDEO: 'Video', READING: 'Bài đọc', EXERCISE: 'Bài tập', FLASHCARD_SET: 'Flashcard' };
+export interface CourseCard {
+  id: string; title: string; short_description: string | null; cover_url: string | null; level: Level | null; skills: SkillCode[];
+  status: CourseStatus; revision_of: string | null; lesson_count: number; duration_minutes: number; rating_avg: number | null; rating_count: number; enroll_count: number;
+  author: { id: string; name: string; role: string } | null; published_at: string | null; updated_at: string;
+}
+/** "24 giờ học" / "48 phút". */
+export const durationText = (min: number) => (min >= 60 ? `${Math.round(min / 60)} giờ` : `${min} phút`);
+/** 12.5k */
+export const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '')}k` : String(n));
