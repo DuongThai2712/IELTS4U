@@ -1,0 +1,17 @@
+/* Khoảng cách đo từ SCR03 (94:467 mặc định, 102:205 lỗi). */
+.form { display: flex; flex-direction: column; padding-top: 39px; }
+.next { margin-top: 26px; }
+.nextAfterError { margin-top: 20px; }
+.terms { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: normal; }
+.check { appearance: none; width: 20px; height: 20px; margin: 0; flex: none; cursor: pointer; border: 2px solid #000; border-radius: 3px; background: #fff; }
+.check:checked { border: 0; background: url('/figma/tick-checked.svg') center / 20px 20px no-repeat; }
+.check:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.termsLink { color: #5100ff; }
+.termsLink:hover { text-decoration: underline; }
+.termsError { margin-top: 10px; min-height: 33.5px; padding: 5px; display: flex; align-items: center; gap: 20px; color: red; font-size: 14px; font-weight: 300; }
+.submit { margin-top: 33px; display: flex; justify-content: center; }
+.submit button:disabled:not([aria-busy='true']) { color: rgba(0, 0, 0, 0.6); }
+.signin { margin-top: 19px; display: flex; justify-content: center; gap: 5px; font-size: 14px; line-height: normal; }
+.signin span { font-weight: 300; }
+.signin a { font-weight: 600; color: #ff0101; }
+.captcha { margin-top: 16px; display: flex; justify-content: center; }

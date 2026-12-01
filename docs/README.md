@@ -1,0 +1,13 @@
+# IELTS4U — Tài liệu dự án
+
+| # | Tài liệu | Nội dung |
+|---|---|---|
+| 0 | [`../CLAUDE.md`](../CLAUDE.md) | Hướng dẫn chung (IS207), bắt buộc cho mọi công việc |
+| 1 | [`01-figma-vs-instruction-conflicts.md`](01-figma-vs-instruction-conflicts.md) | Đối chiếu Figma với hướng dẫn: mâu thuẫn, điểm mơ hồ và quyết định |
+| 2 | [`02-api-specification.md`](02-api-specification.md) | Đặc tả danh sách API v1 (REST + WebSocket + hợp đồng AI Service) |
+| 3 | [`03-figma-draft-screens.md`](03-figma-draft-screens.md) | Màn hình bổ sung (bản nháp) đã tạo trên Figma: SCR38–SCR43, SCR33 + MD09, header người học mới và bảng màu dùng chung |
+| 4 | [`04-prototype-flows.md`](04-prototype-flows.md) | Kiểm tra & kéo luồng prototype: 10 luồng, liên kết đã sửa, lỗ hổng thiết kế |
+| 5 | [`05-gap-audit.md`](05-gap-audit.md) | Rà soát tổng thể: mâu thuẫn còn tồn tại, màn còn thiếu, nút chưa nối |
+| 6 | [`06-round3-decisions.md`](06-round3-decisions.md) | Vòng 3: áp dụng X1–X9, header A cho mọi màn người học, màn thiếu G1–G8, mobile M01–M03, nối luồng, câu hỏi mở Q1–Q8 |
+| 7 | [`07-audit-round5.md`](07-audit-round5.md) | Rà soát mâu thuẫn lần 2 sau vòng 3–5: đã tự sửa và còn cần chủ dự án quyết |
+| 8 | [`08-build-prep.md`](08-build-prep.md) | Chuẩn bị xây dựng: quyết định C1–C4, bản nháp trạng thái ST01–ST08, so sánh mô hình A-IELTS, câu hỏi còn mở |

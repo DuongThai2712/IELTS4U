@@ -1,0 +1,37 @@
+/* Button set 46:269 — 4 kiểu × 3 cỡ × 5 trạng thái. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 11px; border: 1px solid rgba(0, 0, 0, 0.06);
+  font-weight: 500; white-space: nowrap; cursor: pointer; width: 156px;
+  transition: background-color 0.12s;
+}
+.btn:disabled { cursor: not-allowed; opacity: 0.4; }
+.btn[aria-busy='true'] { cursor: progress; opacity: 1; }
+.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.S { height: 44px; padding: 0 12px; font-size: 14px; }
+.M { height: 52px; padding: 0 16px; font-size: 16px; }
+.L { height: 60px; padding: 0 20px; font-size: 16px; }
+
+.Primary { background: var(--brand); color: #fff; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+.Primary:hover:not(:disabled) { background: var(--brand-hover); }
+.Primary:active:not(:disabled) { background: var(--brand-pressed); filter: none; }
+.Primary:disabled:not([aria-busy='true']) { background: rgba(196, 127, 44, 0.2); color: rgba(255, 255, 255, 0.6); filter: none; }
+
+.Secondary { background: #fff; border-color: var(--border-sand); color: var(--brand); }
+.Secondary:hover:not(:disabled) { background: var(--cream); }
+.Secondary:active:not(:disabled) { background: var(--cream-pressed); }
+.Secondary:disabled:not([aria-busy='true']) { color: rgba(196, 127, 44, 0.4); }
+
+.Ghost { background: transparent; border-color: transparent; color: var(--brand); }
+.Ghost:hover:not(:disabled) { background: var(--cream); }
+.Ghost:active:not(:disabled) { background: var(--cream-pressed); }
+.Ghost:disabled:not([aria-busy='true']) { color: rgba(196, 127, 44, 0.4); }
+
+.Danger { background: var(--danger-bg); color: var(--danger); }
+.Danger:hover:not(:disabled) { background: #f3c7c7; }
+.Danger:active:not(:disabled) { background: #e6b3b3; }
+.Danger:disabled:not([aria-busy='true']) { background: rgba(253, 226, 226, 0.2); color: rgba(185, 28, 28, 0.6); }
+
+.spinner { width: 16px; height: 16px; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

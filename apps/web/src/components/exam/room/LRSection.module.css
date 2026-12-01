@@ -1,0 +1,31 @@
+/* SCR22 Lis (210:1160) / Read (218:694). Tọa độ theo khung 1440, dưới header 100px. */
+.wrap { position: relative; width: 1440px; padding-bottom: 60px; }
+.player { margin-top: 27px; }
+.part { margin: 53px 0 0 86px; font-weight: 600; font-size: 20px; line-height: normal; }
+.partRead { margin-top: 46px; }
+.qrange { margin: 28px 0 0 86px; font-weight: 600; font-size: 20px; line-height: normal; }
+.instr { margin: 28px 0 0 86px; width: 1282px; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.panels { margin: 32px 0 0 86px; display: flex; gap: 80px; }
+.panel { width: 601px; height: 723px; overflow-y: auto; background: #f7f0df; border: 1px dashed #000; padding: 24px 28px; }
+.panelRight { border-style: dotted; }
+.passage { white-space: pre-wrap; font-weight: 300; font-size: 16px; line-height: 1.6; }
+.group { margin-bottom: 28px; }
+.groupHead { margin: 0 0 14px; font-weight: 500; font-size: 16px; line-height: normal; }
+.prompt { margin: 0 0 12px; display: flex; gap: 10px; font-weight: 300; font-size: 16px; line-height: 1.5; }
+.num { flex: none; min-width: 26px; font-weight: 700; }
+.q { margin-bottom: 18px; scroll-margin-top: 20px; }
+.qHead { display: flex; gap: 10px; font-weight: 300; font-size: 16px; line-height: 1.5; margin-bottom: 8px; }
+.input { width: 100%; max-width: 360px; height: 40px; padding: 0 12px; background: #fff; border: 1px solid #a9a9a9; border-radius: 8px; font-family: inherit; font-size: 16px; }
+.input:focus-visible { outline: 2px solid var(--c); outline-offset: 1px; }
+.opts { display: flex; flex-direction: column; gap: 8px; padding-left: 36px; }
+.opt { display: flex; gap: 10px; align-items: center; font-weight: 300; font-size: 16px; cursor: pointer; }
+.opt input { width: 18px; height: 18px; accent-color: var(--c); cursor: pointer; }
+.nav { position: relative; margin: 81px 0 0 79px; width: 1282px; border: 1px solid var(--c); border-radius: 12px; padding: 20px 100px; display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.navPart { font-weight: 600; font-size: 32px; line-height: normal; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; color: #000; }
+.navPartOther { font-weight: 300; font-size: 20px; color: #555; }
+.pills { display: flex; gap: 10px; align-items: center; }
+.pill { width: 34px; min-height: 31px; padding: 4px 0; border: 1px solid #a9a9a9; border-radius: 24px; background: #fff; font-family: inherit; font-weight: 300; font-size: 20px; letter-spacing: 1px; color: #000; cursor: pointer; text-align: center; }
+.pillWide { width: 35px; height: 35px; font-size: 16px; letter-spacing: 0; padding: 0; }
+.pillOn { background: var(--t); color: var(--c); font-weight: 700; }
+.pillDone { border-color: var(--c); }
+.pill:focus-visible, .navPart:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }

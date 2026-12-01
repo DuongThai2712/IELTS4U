@@ -1,0 +1,7 @@
+/* Khung màn người học: nền #f7f0df, header A, nút chatbot A-IELTS góc dưới phải (X2). */
+.page { min-height: 100vh; background: var(--cream); }
+.main { max-width: 1440px; margin: 0 auto; position: relative; }
+.bot { position: fixed; right: max(66px, calc((100vw - 1440px) / 2 + 66px)); bottom: 43px; width: 80px; height: 93px; border: 0; background: none; padding: 0; cursor: pointer; z-index: 40; }
+.bot:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.scroll { overflow-x: auto; }
+.botLeft { right: auto; left: max(15px, calc((100vw - 1440px) / 2 + 15px)); }

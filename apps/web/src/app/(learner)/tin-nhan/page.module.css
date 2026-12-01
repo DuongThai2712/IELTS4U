@@ -1,0 +1,23 @@
+/* SCR-19 · Hộp thư (132:446): body-content y=123, px48; dòng 100 (chưa đọc 110, nền #fff8ec viền 2 #c47f2c). */
+.body { padding-top: 63px; padding-bottom: 80px; min-height: 900px; }
+.titleRow { display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+.titleRow h1 { margin: 0; font-weight: 600; font-size: 30px; line-height: normal; color: #000; }
+.search { width: 300px; height: 44px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border: 1px solid #b8aa90; border-radius: 8px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font-size: 16px; line-height: normal; color: #1e1d1b; }
+.search input::placeholder { color: #625b50; }
+.search:focus-within { border-color: var(--brand); }
+.list { margin: 0; padding: 16px 48px 24px; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; align-items: center; gap: 16px; height: 100px; padding: 0 28px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.13); border-radius: 20px; }
+.row:hover { border-color: #c47f2c; }
+.row:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.unread { height: 110px; background: #fff8ec; border: 2px solid #c47f2c; }
+.text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; line-height: normal; }
+.text b { font-weight: 500; font-size: 22px; color: #1a1a1a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text span { font-weight: 300; font-size: 16px; color: #8b7e6e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unread .text b, .unread .text span { font-weight: 600; }
+.side { position: relative; width: 60px; height: 70px; flex: none; }
+.side time { position: absolute; left: 0; top: 5px; font-weight: 500; font-size: 13px; line-height: normal; color: #000; white-space: nowrap; }
+.side i { position: absolute; left: 0; top: 29px; min-width: 35px; height: 35px; padding: 0 8px; border-radius: 18px; background: #f1d9bb; font-style: normal; font-weight: 500; font-size: 13px; line-height: 35px; color: #000; text-align: center; }
+.divider { width: 1440px; height: 1px; background: #e0d6c0; }
+.empty { margin: 220px 0 0; text-align: center; font-weight: 300; font-size: 24px; line-height: 1.5; color: #000; }
+.empty a { display: block; margin-top: 16px; font-size: 18px; color: var(--brand); }

@@ -1,0 +1,32 @@
+/* AI Assistant (479:636) — khung nổi 380×710 phía trên nút chatbot. */
+.panel { position: fixed; z-index: 45; right: max(66px, calc((100vw - 1440px) / 2 + 66px)); bottom: 146px; width: 380px; height: min(710px, calc(100vh - 170px)); display: flex; flex-direction: column; background: #fffdf9; border-radius: 20px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12); overflow: hidden; }
+.head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #e1b16e; border-radius: 16px 16px 0 0; }
+.head span { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 18px; color: #fff; }
+.head button { width: 16px; height: 16px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
+.body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; padding: 20px 0; }
+.hello { align-self: flex-start; margin-left: 25px; width: 355px; display: flex; gap: 12px; align-items: center; }
+.hello img { flex: none; }
+.botMsg { width: 257px; display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; background: #fff9f5; border: 1px solid #fce8dc; border-radius: 16px; font-weight: 300; font-size: 14px; line-height: normal; color: #000; }
+.botMsg p { margin: 0; }
+.reply { align-self: flex-start; margin-left: 85px; width: auto; max-width: 275px; display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.err { color: #b91c1c; border-color: #f8d0c8; }
+.typing { color: #94a3b8; }
+.quick { width: 249px; display: flex; flex-direction: column; gap: 10px; }
+.quick button { width: 100%; padding: 10px 18px; background: rgba(252, 232, 220, 0.55); border: 1px solid #f8d0c8; border-radius: 20px; font-family: inherit; font-weight: 300; font-size: 14px; color: #000; white-space: pre; cursor: pointer; }
+.quick button:hover { background: rgba(252, 232, 220, 0.9); }
+.userMsg { margin-right: 20px; max-width: 260px; padding: 12px 16px; background: rgba(252, 232, 220, 0.55); border: 1px solid #f8d0c8; border-radius: 16px; font-weight: 300; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.files { display: block; margin-top: 6px; font-size: 12px; color: #6d6d6d; }
+.foot { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; background: #fff9f5; border: 1px solid #fce8dc; }
+.attRow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; gap: 4px; align-items: center; max-width: 160px; padding: 2px 8px; border: 1px solid #fce8dc; border-radius: 10px; background: #fff; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 0; }
+.note { font-size: 12px; color: #b91c1c; }
+.inputRow { display: flex; gap: 10px; align-items: center; }
+.input { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #fff; border: 1px solid #fce8dc; border-radius: 14px; }
+.input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-family: inherit; font-weight: 300; font-size: 14px; color: #000; padding: 0; }
+.input input::placeholder { color: #94a3b8; }
+.clip { flex: none; width: 15px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
+.send { flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: #e1b16e; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 0 3px; }
+.send:disabled { cursor: default; opacity: 0.7; }
+.head button:focus-visible, .quick button:focus-visible, .clip:focus-visible, .send:focus-visible, .chip button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.input:focus-within { border-color: #e1b16e; }

@@ -1,0 +1,23 @@
+/* SCR31 · Xóa tài liệu (396:1174), 928×478. Tài liệu đã duyệt: xác nhận mạnh bằng ô "Tôi hiểu…". */
+.scr31 { position: relative; width: 928px; height: 478px; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.dIcon { position: absolute; left: 61px; top: 45px; width: 44px; height: 44px; }
+.dIcon img { position: absolute; left: 0; top: 0; }
+.dIcon .dAlert { left: 11.1px; top: 12.05px; }
+.dInfo { position: absolute; left: 71px; top: 130px; width: 775px; height: 83px; display: flex; flex-direction: column; justify-content: center; padding-left: 34px; background: #f1e7d5; border-radius: 10px; }
+.dInfo b { font-weight: 500; font-size: 24px; line-height: 1.3; color: #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dInfo span { padding-left: 22px; font-weight: 300; font-size: 20px; line-height: 1.3; color: #000; }
+.dWarn { position: absolute; left: 71px; top: 229px; width: 775px; height: 83px; margin: 0; padding: 16px 24px; background: #e8cd9d; border-radius: 10px; font-weight: 300; font-size: 20px; line-height: 1.3; color: #5f3f19; }
+.dAgree { position: absolute; left: 76px; top: 329px; display: flex; gap: 20px; align-items: center; font-weight: 300; font-size: 20px; line-height: 1.3; color: #000; cursor: pointer; }
+.dAgree input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dBox { position: relative; width: 24px; height: 24px; flex: none; }
+.dBox img { display: block; }
+.dBox i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-size: 18px; color: #000; }
+.dAgree input:focus-visible + .dBox { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dCancel { position: absolute; left: 613px; top: 386px; width: 71px; height: 47px; background: #fff; border: 1px solid #88581f; border-radius: 10px; font-weight: 500; font-size: 20px; line-height: 1.3; color: #734611; cursor: pointer; }
+.dDelete { position: absolute; left: 717px; top: 386px; width: 143px; height: 47px; background: rgba(174, 151, 114, 0.64); border: 0; border-radius: 10px; font-weight: 500; font-size: 20px; line-height: normal; color: #553e23; cursor: not-allowed; }
+.dDeleteOn { background: #b91c1c; color: #fff; cursor: pointer; }
+
+.dCancel:focus-visible, .dDelete:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* MD14: dòng phụ canh trái sát lề thẻ; nút "Xóa khóa học" rộng hơn. */
+.dInfo .dInfoLeft { margin-left: -34px; padding-left: 0; }
+.dDeleteWide { left: 712px; width: 148px; font-size: 18px; }

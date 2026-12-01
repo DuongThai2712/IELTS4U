@@ -1,0 +1,19 @@
+/* Hướng dẫn làm bài thi (182:596). */
+.box { width: 480px; background: #fffdf9; border-radius: 20px; padding: 24px 30px; display: flex; flex-direction: column; gap: 16px; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15)); }
+.head { display: flex; gap: 12px; align-items: center; }
+.badge { position: relative; width: 40px; height: 40px; border-radius: 10px; background: #d99535; flex: none; }
+.badge img { position: absolute; left: 10.8px; top: 9px; width: 18.48px; height: 22.06px; }
+.title { margin: 0; font-weight: 600; font-size: 20px; line-height: normal; }
+.sub { margin: 5px 0 0; font-weight: 300; font-size: 14px; line-height: normal; }
+.line { width: 275px; height: 1px; background: #e5e7eb; }
+.steps { list-style: none; margin: 0; padding: 0; width: 360px; display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; gap: 12px; align-items: center; }
+.num { position: relative; width: 28px; height: 28px; flex: none; }
+.num img { position: absolute; inset: 0; width: 28px; height: 28px; }
+.num span { position: absolute; left: 10px; top: 4px; font-weight: 500; font-size: 16px; line-height: normal; }
+.step h3 { margin: 0; font-weight: 500; font-size: 18px; line-height: normal; }
+.step p { margin: 4px 0 0; font-weight: 300; font-size: 14px; line-height: normal; }
+.foot { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.note { width: 100%; background: #efe2cf; border-radius: 12px; padding: 15px 20px; display: flex; flex-direction: column; gap: 14px; }
+.noteHead { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 14px; color: #d99535; }
+.note p { margin: 0; font-weight: 300; font-size: 14px; line-height: normal; }

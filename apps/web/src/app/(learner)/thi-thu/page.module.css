@@ -1,0 +1,38 @@
+/* SCR21 Danh sách bài thi (182:599; tìm thấy 182:954; không tìm thấy 182:769). Tọa độ theo khung 1440. */
+.page { position: relative; width: 1440px; padding-bottom: 80px; }
+.hero { position: relative; margin: 23px 0 0 56px; width: 1318px; height: 310px; overflow: hidden; }
+.heroImg { position: absolute; left: -0.02%; top: -60.51%; width: 100%; height: 210.39%; object-fit: cover; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 24, 39, 0.19) 0%, rgba(102, 102, 102, 0.2) 100%), linear-gradient(90deg, rgba(41, 27, 18, 0.2) 0%, rgba(41, 27, 18, 0.2) 100%), linear-gradient(90deg, rgba(253, 248, 243, 0.2) 0%, rgba(253, 248, 243, 0) 100%); }
+.heroText { position: absolute; left: 65px; top: 43px; width: 539px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); color: #fff; }
+.heroH1 { margin: 0; font-family: var(--font-coiny), 'Coiny', cursive; font-weight: 400; font-size: 32px; line-height: normal; }
+.heroH2 { margin: 0; font-family: var(--font-coiny), 'Coiny', cursive; font-weight: 400; font-size: 25px; line-height: normal; }
+.heroP { margin: 0; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.row { position: relative; height: 49px; margin-top: 58px; }
+.search { position: absolute; left: 56px; top: 0; width: 550px; height: 49px; background: #fff; border-radius: 12px; display: flex; align-items: center; gap: 15px; padding: 10px 20px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-family: inherit; font-weight: 300; font-size: 20px; letter-spacing: 1px; color: #000; }
+.search input::placeholder { font-style: italic; color: rgba(0, 0, 0, 0.5); }
+.search:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dd { position: absolute; top: 0; }
+.ddBtn { width: 200px; height: 49px; background: #fff; border: 1px solid #e2d9c8; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; cursor: pointer; font-family: inherit; color: #000; }
+.ddBtn span:first-child { font-weight: 500; font-size: 18px; }
+.ddBtn span:last-child { font-weight: 500; font-size: 10px; }
+.ddBtn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* DD01–DD03 */
+.menu { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; min-width: 200px; background: #fff; border: 1px solid #e2d9c8; border-radius: 12px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1)); display: flex; flex-direction: column; align-items: flex-start; padding: 0; }
+.menu button { padding: 10px 16px; background: none; border: 0; font-family: inherit; font-weight: 500; font-size: 18px; color: #000; cursor: pointer; white-space: nowrap; text-align: left; width: 100%; }
+.menu button:hover, .menu button[aria-checked='true'] { background: #f7f0df; }
+.menu button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.chips { display: flex; gap: 38px; margin: 30px 0 0 56px; }
+.chip { height: 45px; display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff; border: 1px solid #ca9d5f; border-radius: 15px; font-weight: 500; font-size: 18px; color: #000; }
+.chip button { background: none; border: 0; padding: 0; font-family: inherit; font-weight: 500; font-size: 18px; color: #9b9b9b; cursor: pointer; }
+.clear { height: 45px; padding: 10px 20px; background: #f7f0df; border: 1px solid #ca9d5f; border-radius: 15px; font-family: inherit; font-weight: 500; font-size: 18px; color: #4190f9; cursor: pointer; }
+.title { margin: 39px 0 0 56px; font-weight: 600; font-size: 32px; line-height: normal; color: #000; }
+.titleFiltered { margin-top: 30px; }
+.found { margin: 18px 0 0 56px; font-weight: 800; font-size: 14px; color: #8a9b83; line-height: normal; }
+.grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 324px); column-gap: 112.5px; row-gap: 40px; padding-left: 121px; }
+.gridFiltered { margin-top: 30px; padding-left: 56px; }
+.chip button:focus-visible, .clear:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.empty { margin: 67px auto 0; width: 592px; display: flex; flex-direction: column; gap: 10px; align-items: center; transform: translateX(-9px); }
+.empty h2 { margin: 0; font-weight: 600; font-size: 32px; line-height: normal; text-align: center; width: 100%; }
+.empty p { margin: 0; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; text-align: center; }
+.sentinel { height: 1px; }

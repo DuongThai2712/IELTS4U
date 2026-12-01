@@ -1,0 +1,30 @@
+/* MD11 · Báo cáo vi phạm (2029:1736), 608×639 — cùng khung với SCR32 Từ chối. */
+.dlg { position: relative; width: 608px; height: 639px; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.title { position: absolute; left: 42px; top: 29px; display: flex; align-items: center; gap: 16px; }
+.title h2 { margin: 0; font-weight: 700; font-size: 32px; line-height: normal; color: #111; }
+.icon { position: relative; width: 44px; height: 44px; }
+.icon img { position: absolute; left: 0; top: 0; }
+.icon .x { left: 15.1px; top: 15.1px; }
+.head { position: absolute; left: 42px; top: 95px; width: 524px; height: 61.6px; }
+.box { position: absolute; left: 0; top: -0.4px; }
+.pill { position: absolute; left: 16.8px; top: 19.8px; width: 76px; height: 22px; display: flex; align-items: center; justify-content: center; background: #e6c494; border-radius: 11px; font-weight: 700; font-size: 13px; color: #111; }
+.head b { position: absolute; left: 104.8px; top: 17.8px; max-width: 410px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; line-height: normal; color: #111; }
+.meta { position: absolute; left: 104.8px; top: 35.8px; max-width: 410px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: normal; color: #666363; }
+.label { position: absolute; left: 42px; margin: 0; font-weight: 600; font-size: 15px; line-height: normal; color: #000; }
+.reasons { position: absolute; left: 42px; top: 227px; display: flex; flex-direction: column; gap: 6px; }
+.radio { position: relative; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: normal; color: #111; cursor: pointer; }
+.radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ring { position: relative; width: 23.64px; height: 24.31px; flex: none; }
+.ring img { position: absolute; left: 0; top: 0; }
+.ring .dot { left: 6px; top: 6px; }
+.on { font-weight: 700; }
+.radio input:focus-visible + .ring { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 50%; }
+.area { position: absolute; left: 44px; top: 411px; width: 512px; height: 110px; padding: 11px 26px; border: 1px solid #857b7b; border-radius: 10px; resize: none; font-weight: 300; font-size: 15px; line-height: normal; color: #111; outline: 0; }
+.area:focus { border-color: var(--brand); }
+.area::placeholder { color: #857b7b; }
+.hint { position: absolute; left: 57px; top: 528px; margin: 0; font-weight: 300; font-size: 15px; line-height: normal; color: #000; }
+.err { position: absolute; left: 44px; top: 548px; margin: 0; font-size: 13px; color: #b91c1c; }
+.cancel { position: absolute; left: 311px; top: 565px; width: 101px; height: 54px; background: transparent; border: 1px solid var(--brand); border-radius: 10px; font-weight: 600; font-size: 24px; color: var(--brand); cursor: pointer; }
+.send { position: absolute; left: 451px; top: 565px; width: 135px; height: 54px; padding: 0; background: #dfd4c5; border: 0; border-radius: 10px; font-weight: 600; font-size: 24px; color: #5b4121; cursor: pointer; white-space: nowrap; }
+.sendOn:hover { background: #d3c3ad; }
+.cancel:focus-visible, .send:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

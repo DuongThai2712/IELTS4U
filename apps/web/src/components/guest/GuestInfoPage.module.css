@@ -1,0 +1,15 @@
+/* SCR47 / SCR49: nền cát, logo (150,40), nút Đăng kí/Đăng nhập (962/1134, 48), nội dung x=270 y=150, footer y=800. */
+.page { background: var(--sand); min-height: 100vh; }
+.canvas { position: relative; width: 1440px; margin: 0 auto; min-height: 1020px; padding: 150px 0 0 270px; }
+.logo { left: 150px; top: 40px; }
+.signup { position: absolute; left: 962px; top: 48px; }
+.signin { position: absolute; left: 1134px; top: 48px; }
+.content { display: flex; flex-direction: column; gap: 24px; width: 900px; padding-bottom: 80px; min-height: 650px; }
+.back { color: var(--brand); font-weight: 300; font-size: 16px; }
+.back:hover { text-decoration: underline; }
+.title { font-weight: 700; font-size: 40px; color: #d99535; line-height: normal; }
+.intro { font-weight: 300; font-size: 16px; line-height: normal; }
+.section { display: flex; flex-direction: column; gap: 8px; line-height: normal; }
+.section h2 { font-weight: 600; font-size: 20px; }
+.section p { font-weight: 300; font-size: 16px; }
+.footer { margin-left: -270px; }

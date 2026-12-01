@@ -1,0 +1,14 @@
+/* SCR01 Onboarding (58:158) — trang duy nhất khách được xem (E1). Khung 1440×2000. */
+.page { background: var(--sand); min-height: 100vh; }
+.canvas { position: relative; width: 1440px; height: 2000px; margin: 0 auto; }
+.abs { position: absolute; }
+.logo { left: 150px; top: 40px; }
+.mascot { left: 215px; top: 210px; width: 300px; height: 337px; object-fit: cover; }
+.hero { left: 672px; top: 239px; width: 610px; height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.heroTitle { width: 416px; text-align: center; font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 36px; line-height: normal; }
+.row { left: 93px; width: 1170px; display: flex; align-items: center; justify-content: center; gap: 222px; }
+.text { width: 551px; padding: 12px 10px; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; line-height: normal; }
+.text h2 { font-weight: 700; font-size: 40px; color: #d99535; }
+.text p { font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+.text p.narrow { width: 505px; }
+.flip { transform: scaleY(-1) rotate(180deg); }

@@ -1,0 +1,8 @@
+/* SCR46 · Tổng quan (2029:3211): "Hôm nay" cùng độ cao với "Tổng quan trong kì" của SCR28 (không có tab, bộ lọc). */
+.head { min-height: 233px; }
+.list { display: flex; flex-direction: column; }
+.item { display: flex; align-items: center; justify-content: space-between; height: 58px; padding-right: 20px; border-top: 1px solid #f1e7d5; font-size: 13px; line-height: 1.3; color: #292a26; }
+.item b { font-weight: 600; }
+.item span { font-weight: 600; color: #000; }
+.item:hover b { text-decoration: underline; }
+.item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

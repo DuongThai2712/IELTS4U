@@ -1,0 +1,97 @@
+/* SCR-15 (145:453): thẻ xem trước 950 bên trái, cột thông tin bên phải (x 978), thanh thao tác trắng cao 111 cố định dưới. */
+.body { padding-bottom: 140px; }
+.crumb { display: flex; gap: 6px; padding: 16px 48px 0; font-size: 13px; line-height: normal; color: #857b7b; }
+.crumb a:hover { text-decoration: underline; }
+.divider { width: 1440px; height: 1px; margin-top: 23px; background: #e0d6c0; }
+.main { display: flex; gap: 28px; align-items: flex-start; }
+.card { width: 950px; min-height: 717px; flex: none; background: #fff5df; border: 1px solid var(--brand); border-radius: 20px; overflow: hidden; }
+.cardHead { display: flex; align-items: center; gap: 16px; height: 97px; padding: 0 28px 0 41px; }
+.cardHead h1 { margin: 0; font-weight: 600; font-size: 22px; line-height: normal; color: #1a1a1a; }
+.cardHead p { margin: 4px 0 0; font-weight: 300; font-size: 16px; line-height: normal; color: #8b7e6e; }
+.badge { width: 97px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid; border-radius: 10px; font-size: 13px; color: #000; }
+.bEXAM { background: #f6d282; border-color: #f1ba80; }
+.bQUESTION { background: #82f6f2; border-color: #80f1e0; }
+.bSAMPLE_ANSWER { background: #f9d1f9; border-color: #e9b3f8; }
+.bPOST { background: #fcfbd5; border-color: #f8f2b3; }
+.bCOURSE { background: #dbe8f8; border-color: #b9d0ee; }
+.preview { min-height: 619px; margin: 0 -1px -1px; padding: 24px 32px 32px; background: #fcfaf5; border: 1px solid #000; display: flex; flex-direction: column; gap: 22px; }
+.preview h2 { margin: 0 0 8px; font-weight: 600; font-size: 18px; color: #1a1a1a; }
+.text { margin: 0; white-space: pre-wrap; font-weight: 300; font-size: 16px; line-height: 1.5; color: #292a26; }
+.skills { margin: 0; font-size: 15px; color: #555; }
+.lock { margin: 0; padding: 10px 14px; background: #fff3cd; border: 1px solid #e8dfc8; border-radius: 8px; font-size: 14px; color: #8a5a1f; }
+.files { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.files li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--brand); border-radius: 10px; }
+.files b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 16px; }
+.files span { font-weight: 300; font-size: 14px; color: #555; }
+.files button { padding: 6px 14px; border: 1px solid #5e4a31; border-radius: 10px; background: transparent; font-weight: 600; font-size: 14px; color: #845822; cursor: pointer; }
+.checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.ok { color: #15803d; }
+.bad { color: #b91c1c; }
+.compose { display: inline-flex; margin-top: 12px; padding: 10px 18px; background: var(--brand); border-radius: 10px; font-weight: 500; font-size: 15px; color: #fff; }
+
+.side { width: 427px; padding-top: 51px; }
+.side h2 { margin: 0; font-weight: 600; font-size: 26px; line-height: normal; color: #000; }
+.h2b { margin-top: 33px !important; padding-left: 8px; }
+.who { display: flex; align-items: center; gap: 28px; margin-top: 13px; font-weight: 300; font-size: 26px; line-height: normal; }
+.avatar { width: 55px; height: 55px; border-radius: 50%; background: var(--brand); flex: none; }
+.when { margin: 18px 0 0 28px; font-weight: 300; font-size: 26px; line-height: normal; }
+.history { width: 419px; min-height: 218px; margin: 18px 0 0 8px; padding: 16px 20px; background: #fbfafa; border-radius: 10px; font-weight: 300; font-size: 26px; line-height: normal; }
+.history ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.history li span { display: block; margin-top: 2px; color: #555; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: 111px; display: flex; align-items: center; gap: 52px; padding: 0 calc(max(0px, (100vw - 1530px) / 2) + 125px) 0 calc(max(0px, (100vw - 1530px) / 2) + 49px); background: #fff; border-top: 1px solid #000; }
+.back { width: 287px; height: 44px; margin-top: 18px; margin-right: auto; display: flex; align-items: center; justify-content: center; border: 1px solid #eeb749; border-radius: 11px; font-weight: 500; font-size: 14px; color: var(--brand); }
+.reject, .approve { width: 156px; height: 44px; border-radius: 11px; font-weight: 500; font-size: 14px; cursor: pointer; }
+.reject { background: transparent; border: 1px solid #9f1239; color: #5c0000; }
+.approve { background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+
+/* SCR32 (608×639 / 608×514) */
+.dlg { position: relative; width: 608px; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.dTitle { position: absolute; left: 42px; top: 29px; display: flex; align-items: center; gap: 16px; }
+.dTitle h2 { margin: 0; font-weight: 700; font-size: 32px; line-height: normal; color: #111; }
+.dIcon { position: relative; width: 44px; height: 44px; }
+.dIcon img { position: absolute; left: 0; top: 0; }
+.dIcon .dX { left: 15.1px; top: 15.1px; }
+.dHead { position: absolute; left: 42px; top: 95px; width: 524px; height: 61.6px; }
+.dBox { position: absolute; left: 0; top: -0.4px; }
+.dPill { position: absolute; left: 16.8px; top: 19.8px; width: 76px; height: 22px; display: flex; align-items: center; justify-content: center; background: #e6c494; border-radius: 11px; font-weight: 700; font-size: 13px; color: #111; }
+.dHead b { position: absolute; left: 104.8px; top: 17.8px; max-width: 410px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; line-height: normal; color: #111; }
+.dMeta { position: absolute; left: 104.8px; top: 35.8px; font-size: 13px; line-height: normal; color: #666363; white-space: nowrap; }
+.dLabel { position: absolute; left: 42px; margin: 0; font-weight: 600; font-size: 15px; line-height: normal; color: #000; }
+.dLabel i { font-style: normal; color: #ea0808; }
+.reasons { position: absolute; left: 42px; top: 227px; display: flex; flex-direction: column; gap: 6px; }
+.radio, .radioA { position: relative; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: normal; color: #111; cursor: pointer; }
+.radio input, .radioA input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ring, .ringA { position: relative; flex: none; display: block; }
+.ring { width: 23.64px; height: 24.31px; }
+.ring img, .ringA img { position: absolute; left: 0; top: 0; }
+.ring .dot { left: 6px; top: 6px; }
+.radioOn { font-weight: 700; }
+.radio input:focus-visible + .ring, .radioA input:focus-visible + .ringA { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 50%; }
+.dArea { position: absolute; width: 512px; height: 110px; padding: 11px 26px; border: 1px solid #857b7b; border-radius: 10px; resize: none; font-weight: 300; font-size: 15px; line-height: normal; color: #111; outline: 0; }
+.dArea:focus { border-color: var(--brand); }
+.dArea::placeholder { color: #857b7b; }
+.dHint { position: absolute; left: 57px; top: 528px; width: 492px; margin: 0; display: flex; justify-content: space-between; font-weight: 300; font-size: 15px; line-height: normal; color: #000; }
+.dHint span { color: #857b7b; }
+.dErr { position: absolute; left: 44px; right: 42px; margin: 0; font-size: 13px; color: #b91c1c; }
+.dCancel { position: absolute; width: 101px; height: 54px; background: transparent; border: 1px solid var(--brand); border-radius: 10px; font-weight: 600; font-size: 24px; color: var(--brand); cursor: pointer; }
+.dReject { position: absolute; left: 451px; top: 565px; width: 135px; height: 54px; background: #dfd4c5; border: 0; border-radius: 10px; font-weight: 600; font-size: 24px; color: #5b4121; cursor: pointer; }
+.dRejectOn { background: #9f1239; color: #fff; }
+.dApprove { position: absolute; left: 377px; top: 431px; width: 189px; height: 54px; background: var(--brand); border: 0; border-radius: 10px; font-weight: 600; font-size: 24px; color: #fff; cursor: pointer; }
+.when2 { position: absolute; left: 66px; top: 174px; display: flex; flex-direction: column; gap: 22px; }
+.ringA { width: 25.6px; height: 25.6px; }
+.ringA .dotA { left: 7.35px; top: 7.35px; }
+.radioA b { display: block; font-weight: 700; font-size: 15px; }
+.radioA small { display: block; font-weight: 300; font-size: 14px; }
+.later { display: flex; align-items: center; gap: 10px; padding-left: 6px; }
+.later input { padding: 4px 8px; border: 1px solid #857b7b; border-radius: 6px; font-size: 13px; }
+
+/* MD-07 (774×366) */
+.md07 { position: relative; width: 774px; height: 366px; background: #f7f0df; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.md07 h2 { position: absolute; left: 61px; top: 40px; margin: 0; font-weight: 600; font-size: 30px; line-height: normal; color: #000; }
+.md07 p { position: absolute; left: 99px; top: 102px; margin: 0; font-weight: 200; font-size: 30px; line-height: normal; color: #000; }
+.mdCancel, .mdOk { position: absolute; top: 209px; width: 156px; height: 44px; border-radius: 11px; font-weight: 500; font-size: 20px; cursor: pointer; }
+.mdCancel { left: 345px; background: transparent; border: 1px solid #eeb749; color: var(--brand); }
+.mdOk { left: 554px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #f6f0e9; }
+
+.back:focus-visible, .reject:focus-visible, .approve:focus-visible, .files button:focus-visible, .compose:focus-visible, .dCancel:focus-visible, .dReject:focus-visible, .dApprove:focus-visible, .mdCancel:focus-visible, .mdOk:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

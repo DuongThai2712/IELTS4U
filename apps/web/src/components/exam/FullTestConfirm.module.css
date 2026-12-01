@@ -1,0 +1,17 @@
+/* MD04 Confirm Fulltest (208:1158). */
+.box { position: relative; width: 540px; background: #fff; border-radius: 28px; padding: 16px 32px 32px; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.08)); }
+.inner { padding: 32px; display: flex; flex-direction: column; gap: 28px; align-items: center; }
+.headBlock { width: 340px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.tip { width: 100%; background: #fff3d7; border-radius: 15px; padding: 10px 5px; display: flex; gap: 24px; align-items: center; justify-content: center; }
+.tip p { margin: 0; width: 273px; font-weight: 300; font-size: 14px; line-height: normal; }
+.info { width: 100%; padding: 15px 20px; display: flex; flex-direction: column; gap: 10px; }
+.info b { font-weight: 500; font-size: 16px; }
+.info ul { margin: 0; padding-left: 24px; font-weight: 300; font-size: 16px; line-height: normal; }
+.confirm { width: 279px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.confirm p { margin: 0; font-weight: 300; font-size: 16px; }
+.btn { width: 214px; padding: 8px 20px; border: 0; border-radius: 20px; background: #274576; color: #fff; font-family: inherit; font-weight: 500; font-size: 18px; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.close { position: absolute; left: 447px; top: 34px; width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+.close img { width: 32px; height: 32px; display: block; }
+.btn:focus-visible, .close:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.err { margin: 0; color: #b42318; font-size: 14px; }
