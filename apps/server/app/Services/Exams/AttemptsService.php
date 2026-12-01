@@ -61,7 +61,7 @@ class AttemptsService
     /** POST /attempts. */
     public function start(string $userId, array $d): array
     {
-        $exam = Exam::query()->where('id', $d['exam_id'])->where('status', 'PUBLISHED')->first() ?? throw ApiError::notFound();
+        $exam = Exam::query()->where('id', $d['exam_id'])->where('status', 'PUBLISHED')->where('published_at', '<=', Time::db())->first() ?? throw ApiError::notFound();
         $sections = ExamSection::query()->where('exam_id', $exam->id)->get()->keyBy('skill');
         $full = $d['mode'] === 'FULL_TEST';
         $skill = $full ? null : ($d['skill'] ?? null);

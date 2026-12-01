@@ -28,4 +28,5 @@ Thumbs.db
 !/public/.htaccess
 !/public/robots.txt
 !/public/favicon.ico
+!/public/.user.ini
 /storage/app/files

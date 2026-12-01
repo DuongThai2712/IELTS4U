@@ -111,6 +111,24 @@ class AiJobsService
                 $out['band'] = Scoring::overallBand([$c['fluency']['band'], $c['lexical']['band'], $c['grammar']['band'], $c['pronunciation']['band']]);
 
                 return [$out, $usage, $model];
+            case 'AI_PARSE_EXAM':
+                $c = \App\Models\Content::findOrFail($job->ref_id);
+                $blocks = [];
+                foreach (Upload::query()->whereIn('id', $c->attachment_upload_ids ?? [])->get() as $u) {
+                    $buf = $this->storage->get($u->storage_key);
+                    if (str_starts_with($u->mime, 'image/')) {
+                        $blocks[] = ['type' => 'image', 'source' => ['type' => 'base64', 'mediaType' => $u->mime, 'data' => base64_encode($buf)]];
+                    } elseif ($u->mime === 'application/pdf') {
+                        $blocks[] = ['type' => 'document', 'source' => ['type' => 'base64', 'mediaType' => 'application/pdf', 'data' => base64_encode($buf)], 'title' => $u->original_name ?? 'de-thi.pdf'];
+                    } elseif (str_contains($u->mime, 'wordprocessingml')) {
+                        $blocks[] = ['type' => 'document', 'source' => ['type' => 'text', 'mediaType' => 'text/plain', 'data' => mb_substr(\App\Support\Docx::text($buf), 0, 200000)], 'title' => $u->original_name ?? 'de-thi.docx'];
+                    }
+                }
+                if (! $blocks) {
+                    throw new PermanentAiError('Không có tệp PDF, DOCX hoặc ảnh để phân giải');
+                }
+
+                return $this->claude->parseExam($blocks);
         }
         throw new PermanentAiError("Loại job không hỗ trợ: $job->type");
     }

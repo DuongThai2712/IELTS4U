@@ -29,7 +29,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
-use ZipArchive;
 
 /** A-IELTS chatbot (docs/02 mục 10.1). System prompt cố định ở server; trả lời stream SSE: delta / done / error. */
 class ChatController extends Controller
@@ -100,22 +99,6 @@ class ChatController extends Controller
         return "Learner study summary: $goal Recent results: $recent";
     }
 
-    /** Đọc chữ trong DOCX (word/document.xml), giữ ngắt đoạn. */
-    private static function docxText(string $buf): string
-    {
-        $tmp = tempnam(sys_get_temp_dir(), 'dx');
-        file_put_contents($tmp, $buf);
-        $zip = new ZipArchive;
-        $xml = $zip->open($tmp) === true ? (string) $zip->getFromName('word/document.xml') : '';
-        if ($xml !== '') {
-            $zip->close();
-        }
-        @unlink($tmp);
-        $xml = preg_replace(['/<w:tab[^>]*\/>/', '/<w:br[^>]*\/>/', '/<\/w:p>/'], ["\t", "\n", "\n"], $xml);
-
-        return trim(html_entity_decode(strip_tags($xml), ENT_QUOTES | ENT_XML1));
-    }
-
     private function attachmentBlocks(string $userId, array $ids): array
     {
         $out = [];
@@ -127,7 +110,7 @@ class ChatController extends Controller
             } elseif ($up->mime === 'application/pdf') {
                 $out[] = ['type' => 'document', 'source' => ['type' => 'base64', 'mediaType' => 'application/pdf', 'data' => base64_encode($buf)], 'title' => $up->original_name ?? 'document.pdf'];
             } else {
-                $out[] = ['type' => 'document', 'source' => ['type' => 'text', 'mediaType' => 'text/plain', 'data' => mb_substr(self::docxText($buf), 0, 200000)], 'title' => $up->original_name ?? 'document.docx'];
+                $out[] = ['type' => 'document', 'source' => ['type' => 'text', 'mediaType' => 'text/plain', 'data' => mb_substr(\App\Support\Docx::text($buf), 0, 200000)], 'title' => $up->original_name ?? 'document.docx'];
             }
         }
 

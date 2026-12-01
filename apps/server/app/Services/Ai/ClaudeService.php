@@ -131,4 +131,39 @@ class ClaudeService
 
         return $this->parse(self::obj(['text' => ['type' => 'string'], 'confidence' => ['type' => 'number']]), Prompts::OCR, $content, 8000, 'low');
     }
+
+    /**
+     * Phân giải tệp đề thành đề có cấu trúc (docs/02 mục 6.3, cách 2). $blocks là các khối nội dung đã dựng sẵn
+     * (PDF dạng document, ảnh, hoặc chữ của DOCX). Trả [structured_content, usage, model].
+     */
+    public function parseExam(array $blocks): array
+    {
+        $q = self::obj(['number' => ['type' => 'integer'], 'prompt' => ['type' => 'string'], 'options' => self::strings(),
+            'accept' => self::strings(), 'choice' => ['type' => 'string'], 'choices' => self::strings(), 'word_limit' => ['type' => 'integer'], 'ai_confidence' => ['type' => 'number']]);
+        $group = self::obj(['instructions' => ['type' => 'string'], 'type' => ['type' => 'string', 'enum' => \App\Services\Content\StructuredContent::TYPES], 'options' => self::strings(), 'questions' => ['type' => 'array', 'items' => $q]]);
+        $part = self::obj(['title' => ['type' => 'string'], 'passage' => ['type' => 'string'], 'prompt' => ['type' => 'string'], 'groups' => ['type' => 'array', 'items' => $group]]);
+        $schema = self::obj(['summary' => ['type' => 'string'], 'sections' => ['type' => 'array', 'items' => self::obj(['skill' => ['type' => 'string', 'enum' => ['LISTENING', 'READING', 'WRITING', 'SPEAKING']], 'parts' => ['type' => 'array', 'items' => $part]])]]);
+        if ($this->fake()) {
+            $out = ['summary' => 'Giả lập: 1 passage · 2 câu', 'sections' => [['skill' => 'READING', 'parts' => [['title' => 'Passage 1', 'passage' => 'Text', 'prompt' => '', 'groups' => [['instructions' => 'TRUE / FALSE / NOT GIVEN', 'type' => 'TFNG', 'options' => [], 'questions' => [
+                ['number' => 1, 'prompt' => 'Statement 1', 'options' => [], 'accept' => [], 'choice' => 'TRUE', 'choices' => [], 'word_limit' => 0, 'ai_confidence' => 0.97],
+                ['number' => 2, 'prompt' => 'Statement 2', 'options' => [], 'accept' => [], 'choice' => '', 'choices' => [], 'word_limit' => 0, 'ai_confidence' => 0.4],
+            ]]]]]]]];
+            $usage = ['input_tokens' => 0, 'output_tokens' => 0];
+            $model = 'fake';
+        } else {
+            $blocks[] = ['type' => 'text', 'text' => 'Convert the attached IELTS test into the JSON structure.'];
+            [$out, $usage, $model] = $this->parse($schema, Prompts::PARSE_EXAM, $blocks, 16000, 'medium');
+        }
+        // Đổi sang dạng structured_content của hệ thống.
+        $sc = ['source' => null, 'sections' => array_map(fn ($s) => ['skill' => $s['skill'], 'parts' => array_map(fn ($p) => [
+            'title' => $p['title'] ?: 'Part', 'stimulus' => array_filter(['passage' => $p['passage'] ?? '', 'prompt' => $p['prompt'] ?? '']),
+            'groups' => array_map(fn ($g) => ['instructions' => $g['instructions'], 'type' => $g['type'], 'options' => $g['options'] ?: null, 'questions' => array_map(function ($q) {
+                $key = ! empty($q['accept']) ? ['accept' => $q['accept']] : (! empty($q['choices']) ? ['choices' => $q['choices']] : (($q['choice'] ?? '') !== '' ? ['choice' => $q['choice']] : null));
+
+                return ['number' => $q['number'], 'prompt' => $q['prompt'], 'options' => $q['options'] ?: null, 'answer_key' => $key, 'word_limit' => ($q['word_limit'] ?? 0) ?: null, 'ai_confidence' => $q['ai_confidence'] ?? null];
+            }, $g['questions'] ?? [])], $p['groups'] ?? []),
+        ], $s['parts'] ?? [])], $out['sections'] ?? [])];
+
+        return [['structured_content' => $sc, 'summary' => $out['summary'] ?? ''], $usage, $model];
+    }
 }

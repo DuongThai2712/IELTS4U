@@ -27,12 +27,16 @@ class UploadsController extends Controller
         if (! $file || ! $file->isValid()) {
             throw ApiError::validation(['file' => 'Vui lòng chọn tệp']);
         }
-        if ($file->getSize() > 15 * UploadsService::MB) {
-            throw new ApiError(413, 'FILE_TOO_LARGE', 'Tệp quá lớn');
-        }
         $u = $this->user($r);
+        $purpose = UploadsService::PURPOSE_FROM_API[$d['purpose']];
+        if (in_array($purpose, UploadsService::AUTHOR_PURPOSES, true) && Authenticate::ROLE_RANK[$u['role']] < Authenticate::ROLE_RANK['CONTRIBUTOR']) {
+            throw ApiError::forbidden();
+        }
+        if ($file->getSize() > UploadsService::rule($purpose)[0]) {
+            throw new ApiError(413, 'FILE_TOO_LARGE', 'Tệp quá lớn ('.UploadsService::rule($purpose)[2].')');
+        }
         $this->rl->consume("upload:{$u['id']}", 120, 3600, 'Bạn tải tệp quá nhiều lần. Vui lòng thử lại sau.');
-        $up = $this->uploads->create($u['id'], UploadsService::PURPOSE_FROM_API[$d['purpose']], (string) file_get_contents($file->getRealPath()), $file->getClientOriginalName());
+        $up = $this->uploads->create($u['id'], $purpose, (string) file_get_contents($file->getRealPath()), $file->getClientOriginalName());
 
         return response()->json(['upload_id' => $up->id, 'status' => $up->status, 'mime' => $up->mime, 'size' => $up->size], 201);
     }

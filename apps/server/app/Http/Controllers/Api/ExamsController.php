@@ -86,7 +86,7 @@ class ExamsController extends Controller
         $page = Input::int($r->query('page'), 1, 1, 100000);
         $size = Input::int($r->query('page_size'), 12, 1, 50);
         $uid = $this->user($r)['id'];
-        $q = Exam::query()->where('status', 'PUBLISHED')
+        $q = Exam::query()->where('status', 'PUBLISHED')->where('published_at', '<=', Time::db())
             ->when($d['source'] ?? null, fn ($b, $s) => $b->where('source', $s))
             ->when(trim($d['q'] ?? ''), fn ($b, $s) => $b->where('title', 'like', '%'.addcslashes($s, '%_\\').'%'));
         if ($st = $d['status'] ?? null) {
@@ -119,7 +119,7 @@ class ExamsController extends Controller
     /** SCR22 tổng quan. my_progress_percent = số kỹ năng đã xong của lượt Full Test đang làm / 4. */
     public function show(Request $r, string $id): JsonResponse
     {
-        $e = Exam::query()->where('id', $id)->where('status', 'PUBLISHED')->first() ?? throw ApiError::notFound();
+        $e = Exam::query()->where('id', $id)->where('status', 'PUBLISHED')->where('published_at', '<=', Time::db())->first() ?? throw ApiError::notFound();
         $uid = $this->user($r)['id'];
         $full = Attempt::query()->where(['user_id' => $uid, 'exam_id' => $id, 'mode' => 'FULL_TEST', 'status' => 'IN_PROGRESS'])->first();
         $inProgress = Attempt::query()->where(['user_id' => $uid, 'exam_id' => $id, 'status' => 'IN_PROGRESS'])->get();

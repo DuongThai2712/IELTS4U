@@ -5,9 +5,15 @@ use App\Http\Controllers\Api\AdminUsersController;
 use App\Http\Controllers\Api\AttemptsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ChatController;
+use App\Http\Controllers\Api\ContributionsController;
+use App\Http\Controllers\Api\CoursesAdminController;
+use App\Http\Controllers\Api\CoursesController;
 use App\Http\Controllers\Api\ExamsController;
 use App\Http\Controllers\Api\MeAttemptsController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\ModerationController;
+use App\Http\Controllers\Api\PostsController;
+use App\Http\Controllers\Api\ReportsController;
 use App\Http\Controllers\Api\UploadsController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +36,8 @@ Route::prefix('auth')->controller(AuthController::class)->group(function () {
 });
 // Phục vụ tệp theo URL ký (driver local): chữ ký chính là quyền truy cập.
 Route::get('files/raw', [UploadsController::class, 'raw']);
+// Video bài giảng (HLS) theo URL ký 3 giờ gắn với người xem.
+Route::get('videos/{id}/hls/{file}', [CoursesController::class, 'hls'])->where('file', '[A-Za-z0-9.]+');
 
 // ── Đã đăng nhập (U) ──
 Route::middleware('auth.api')->group(function () {
@@ -72,6 +80,47 @@ Route::middleware('auth.api')->group(function () {
         Route::get('{id}/result', 'result');
     });
 
+    // ── Module 2: đóng góp nội dung (Contributor trở lên) ──
+    Route::prefix('contributions')->middleware('auth.api:CONTRIBUTOR')->controller(ContributionsController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+        Route::get('{id}', 'show');
+        Route::patch('{id}', 'update');
+        Route::post('{id}/submit', 'submit');
+        Route::post('{id}/withdraw', 'withdraw');
+        Route::post('{id}/revise', 'revise');
+        Route::delete('{id}', 'destroy');
+    });
+
+    // ── Module 2: diễn đàn / bài đăng (người học) ──
+    Route::controller(PostsController::class)->group(function () {
+        Route::get('posts', 'index');
+        Route::get('posts/{id}', 'show');
+        Route::get('posts/{id}/comments', 'comments');
+        Route::post('posts/{id}/comments', 'comment');
+        Route::get('comments/{id}/replies', 'replies');
+        Route::patch('comments/{id}', 'updateComment');
+        Route::delete('comments/{id}', 'deleteComment');
+        Route::put('{type}/{id}/like', 'like')->where('type', 'posts|comments');
+        Route::delete('{type}/{id}/like', 'like')->where('type', 'posts|comments');
+    });
+    Route::post('reports', [ReportsController::class, 'store']);
+
+    // ── Module 2: khóa học (người học) ──
+    Route::controller(CoursesController::class)->group(function () {
+        Route::get('courses', 'index');
+        Route::get('me/courses', 'mine');
+        Route::get('me/flashcards/due', 'due');
+        Route::get('courses/{id}', 'show');
+        Route::post('courses/{id}/enroll', 'enroll');
+        Route::get('courses/{id}/lessons/{lessonId}', 'lesson');
+        Route::put('courses/{id}/lessons/{lessonId}/progress', 'progressLesson');
+        Route::post('courses/{id}/lessons/{lessonId}/check', 'check');
+        Route::post('flashcards/{cardId}/review', 'review');
+        Route::get('courses/{id}/reviews', 'reviews');
+        Route::put('courses/{id}/reviews/me', 'putReview');
+    });
+
     Route::prefix('ai/chat/sessions')->controller(ChatController::class)->group(function () {
         Route::post('/', 'create');
         Route::get('/', 'index');
@@ -102,4 +151,68 @@ Route::middleware('auth.api:ADMIN')->prefix('admin')->controller(AdminSecurityCo
     Route::delete('security/ip-blocks/{id}', 'unblock');
     Route::get('settings/security', 'getSettings');
     Route::put('settings/security', 'putSettings');
+});
+
+// ── Module 2: soạn khóa học (Contributor trở lên; Contributor chỉ khóa của mình) ──
+Route::middleware('auth.api:CONTRIBUTOR')->prefix('mod')->controller(CoursesAdminController::class)->group(function () {
+    Route::get('courses', 'index');
+    Route::post('courses', 'store');
+    Route::get('courses/{id}', 'show');
+    Route::patch('courses/{id}', 'update');
+    Route::delete('courses/{id}', 'destroy');
+    Route::post('courses/{id}/submit', 'submit');
+    Route::post('courses/{id}/withdraw', 'withdraw');
+    Route::post('courses/{id}/publish', 'publish')->middleware('auth.api:ADMIN');
+    Route::post('courses/{id}/revise', 'revise');
+    Route::put('courses/{id}/order', 'order');
+    Route::post('courses/{id}/chapters', 'addChapter');
+    Route::patch('chapters/{chapterId}', 'updateChapter');
+    Route::delete('chapters/{chapterId}', 'deleteChapter');
+    Route::post('chapters/{chapterId}/lessons', 'addLesson');
+    Route::get('lessons/{lessonId}', 'showLesson');
+    Route::patch('lessons/{lessonId}', 'updateLesson');
+    Route::delete('lessons/{lessonId}', 'deleteLesson');
+    Route::put('lessons/{lessonId}/cards', 'putCards');
+    Route::post('lessons/{lessonId}/cards/import', 'importCards');
+    Route::post('videos', 'createVideo');
+    Route::get('videos/{id}', 'showVideo');
+    Route::put('videos/{id}/chunk', 'chunk');
+    Route::delete('videos/{id}', 'deleteVideo');
+});
+
+// ── Module 2 + 7: kiểm duyệt, thư viện, bài đăng quản trị, báo cáo vi phạm (Moderator trở lên) ──
+Route::middleware('auth.api:MODERATOR')->prefix('mod')->group(function () {
+    Route::controller(ModerationController::class)->group(function () {
+        Route::get('queue', 'queue');
+        Route::get('contents/{id}', 'show');
+        Route::post('contents/{id}/approve', 'approve');
+        Route::post('contents/{id}/reject', 'reject');
+        Route::put('contents/{id}/structured', 'putStructured');
+        Route::post('contents/{id}/ai-parse', 'aiParse');
+        Route::get('contents/{id}/ai-parse', 'aiParseStatus');
+        Route::get('library', 'library');
+        Route::post('library/{id}/remove', 'remove');
+        Route::post('library/{id}/restore', 'restore');
+        Route::put('library/{id}/tags', 'setTags');
+        Route::get('tags', 'tags');
+        Route::post('tags', 'createTag');
+        Route::patch('tags/{id}', 'updateTag');
+        Route::delete('tags/{id}', 'deleteTag');
+    });
+    Route::controller(PostsController::class)->group(function () {
+        Route::get('posts', 'modIndex');
+        Route::post('posts', 'store');
+        Route::get('posts/{id}', 'modShow');
+        Route::patch('posts/{id}', 'update');
+        Route::post('posts/{id}/pin', 'pin');
+        Route::post('posts/{id}/unpin', 'pin');
+        Route::post('posts/{id}/lock-comments', 'lockComments');
+        Route::delete('posts/{id}', 'destroy');
+    });
+    Route::controller(ReportsController::class)->group(function () {
+        Route::get('reports', 'index');
+        Route::get('reports/{type}/{id}', 'show');
+        Route::post('reports/{type}/{id}/resolve', 'resolve');
+    });
+    Route::put('courses/{id}/reviews/{userId}/feature', [CoursesController::class, 'featureReview']);
 });

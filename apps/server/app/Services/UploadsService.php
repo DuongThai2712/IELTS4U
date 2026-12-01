@@ -21,9 +21,13 @@ class UploadsService
 
     private const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-    public const PURPOSE_FROM_API = ['avatar' => 'AVATAR', 'handwriting' => 'HANDWRITING', 'speaking_answer' => 'SPEAKING_ANSWER', 'chat_attachment' => 'CHAT_ATTACHMENT'];
+    public const PURPOSE_FROM_API = ['avatar' => 'AVATAR', 'handwriting' => 'HANDWRITING', 'speaking_answer' => 'SPEAKING_ANSWER', 'chat_attachment' => 'CHAT_ATTACHMENT',
+        'contribution' => 'CONTRIBUTION', 'cover' => 'COVER', 'lesson_file' => 'LESSON_FILE', 'subtitle' => 'SUBTITLE', 'flashcard_audio' => 'FLASHCARD_AUDIO'];
 
-    private const EXT = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'audio/webm' => 'webm', 'audio/ogg' => 'ogg', 'audio/mpeg' => 'mp3', 'audio/mp4' => 'm4a', 'application/pdf' => 'pdf', self::DOCX => 'docx'];
+    /** Mục đích chỉ Contributor trở lên được tải (soạn nội dung). */
+    public const AUTHOR_PURPOSES = ['CONTRIBUTION', 'COVER', 'LESSON_FILE', 'SUBTITLE', 'FLASHCARD_AUDIO'];
+
+    private const EXT = ['text/vtt' => 'vtt', 'image/jpeg' => 'jpg', 'image/png' => 'png', 'audio/webm' => 'webm', 'audio/ogg' => 'ogg', 'audio/mpeg' => 'mp3', 'audio/mp4' => 'm4a', 'application/pdf' => 'pdf', self::DOCX => 'docx'];
 
     public function __construct(private StorageService $storage) {}
 
@@ -35,6 +39,12 @@ class UploadsService
             'HANDWRITING' => [10 * self::MB, self::IMG, 'JPG, PNG tối đa 10 MB'],
             'SPEAKING_ANSWER' => [15 * self::MB, self::AUDIO, 'WebM, OGG, MP3, M4A tối đa 15 MB'],
             'CHAT_ATTACHMENT' => [5 * self::MB, self::IMG + ['application/pdf' => 'application/pdf', self::DOCX => self::DOCX], 'Ảnh JPG/PNG, PDF, DOCX dưới 5 MB'],
+            // Tệp đính kèm tài liệu (SCR29): PDF, DOCX, MP3, PNG ≤ 20 MB (thêm JPG cho ảnh chụp đề).
+            'CONTRIBUTION' => [20 * self::MB, self::IMG + ['application/pdf' => 'application/pdf', self::DOCX => self::DOCX, 'audio/mpeg' => 'audio/mpeg'], 'PDF, DOCX, MP3, PNG tối đa 20 MB'],
+            'COVER' => [5 * self::MB, self::IMG, 'Ảnh JPG, PNG tối đa 5 MB'],
+            'LESSON_FILE' => [20 * self::MB, self::IMG + ['application/pdf' => 'application/pdf', self::DOCX => self::DOCX, 'audio/mpeg' => 'audio/mpeg'], 'PDF, DOCX, MP3, ảnh tối đa 20 MB'],
+            'SUBTITLE' => [1 * self::MB, ['text/vtt' => 'text/vtt'], 'Phụ đề WebVTT (.vtt) tối đa 1 MB'],
+            'FLASHCARD_AUDIO' => [5 * self::MB, ['audio/mpeg' => 'audio/mpeg', 'audio/ogg' => 'audio/ogg', 'audio/webm' => 'audio/webm', 'audio/mp4' => 'audio/mp4'], 'MP3, OGG tối đa 5 MB'],
             'EXAM_MEDIA' => [200 * self::MB, self::IMG + self::AUDIO + ['application/pdf' => 'application/pdf'], 'Ảnh, audio, PDF'],
         };
     }
@@ -62,6 +72,9 @@ class UploadsService
         }
         if (substr($buf, 4, 4) === 'ftyp') {
             return 'audio/mp4';
+        }
+        if (str_starts_with(ltrim($buf, "\xEF\xBB\xBF"), 'WEBVTT')) {
+            return 'text/vtt';
         }
         if (str_starts_with($buf, "PK\x03\x04")) {
             // Office Open XML: kiểm tra có word/document.xml.
