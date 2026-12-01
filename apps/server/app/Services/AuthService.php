@@ -210,6 +210,10 @@ class AuthService
             [$count] = $this->rl->hit("lf:$eh:$bucket", $sec['login_lock_minutes'] * 60);
             if ($user) {
                 LoginHistory::create(['id' => Crypto::newId(), 'user_id' => $user->id, 'device_name' => $in['device']['name'], 'ip' => $ip, 'success' => false, 'created_at' => Time::now()]);
+                // Nhật ký hoạt động: đăng nhập tài khoản quản trị thất bại.
+                if (in_array($user->role, ['MODERATOR', 'ADMIN'], true)) {
+                    $this->events->audit('ADMIN_LOGIN', $user->id, 'session', null, ['target_label' => $in['device']['name'].' · sai mật khẩu'], $ip, 'FAILURE', $user->role);
+                }
             }
             if ($count >= $sec['login_max_failures']) {
                 $this->rl->setFlag($lockKey, $sec['login_lock_minutes'] * 60);
@@ -236,6 +240,9 @@ class AuthService
         [$session, $refreshToken, $replaced] = $this->sessions->create($user->id, $in['device'], $ip);
         LoginHistory::create(['id' => Crypto::newId(), 'user_id' => $user->id, 'session_id' => $session->id, 'device_name' => $in['device']['name'], 'ip' => $ip, 'success' => true, 'created_at' => Time::now()]);
         $user->update(['last_active_at' => Time::now()]);
+        if (in_array($user->role, ['MODERATOR', 'ADMIN'], true)) {
+            $this->events->audit('ADMIN_LOGIN', $user->id, 'session', $session->id, ['target_label' => $in['device']['name']], $ip, 'SUCCESS', $user->role);
+        }
 
         $access = $this->tokens->sign(['sub' => $user->id, 'sid' => $session->id, 'role' => $user->role, 'ver' => $user->token_version]);
 

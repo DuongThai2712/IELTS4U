@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\Analytics\ActivityService;
 use App\Models\Session;
 use App\Models\User;
 use App\Support\Time;
@@ -61,5 +62,6 @@ class SessionCacheService
         $now = Time::db();
         Session::query()->where('id', $sid)->update(['last_active_at' => $now]);
         User::query()->where('id', $uid)->update(['last_active_at' => $now]);
+        app(ActivityService::class)->touchDay($uid);
     }
 }

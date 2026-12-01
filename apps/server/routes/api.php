@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\AdminAttemptsController;
+use App\Http\Controllers\Api\AdminReportsController;
 use App\Http\Controllers\Api\AdminSecurityController;
+use App\Http\Controllers\Api\AnalyticsController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\AdminUsersController;
 use App\Http\Controllers\Api\AttemptsController;
 use App\Http\Controllers\Api\AuthController;
@@ -36,6 +40,8 @@ Route::prefix('auth')->controller(AuthController::class)->group(function () {
 });
 // Phục vụ tệp theo URL ký (driver local): chữ ký chính là quyền truy cập.
 Route::get('files/raw', [UploadsController::class, 'raw']);
+// Beacon lượt truy cập (Module 5): khách và người đã đăng nhập.
+Route::post('analytics/events', [AnalyticsController::class, 'events']);
 // Video bài giảng (HLS) theo URL ký 3 giờ gắn với người xem.
 Route::get('videos/{id}/hls/{file}', [CoursesController::class, 'hls'])->where('file', '[A-Za-z0-9.]+');
 
@@ -53,6 +59,7 @@ Route::middleware('auth.api')->group(function () {
         Route::delete('sessions', 'revokeOthers');
         Route::get('login-history', 'loginHistory');
     });
+    Route::get('me/dashboard', [DashboardController::class, 'show']);
     Route::get('me/attempts', [MeAttemptsController::class, 'index']);
     Route::delete('me/attempts/{id}', [MeAttemptsController::class, 'destroy']);
 
@@ -140,6 +147,27 @@ Route::middleware('auth.api:MODERATOR')->prefix('admin/users')->controller(Admin
     Route::post('{id}/lock', 'lock')->middleware('auth.api:ADMIN');
     Route::post('{id}/unlock', 'unlock')->middleware('auth.api:ADMIN');
     Route::delete('{id}/sessions', 'revokeAll')->middleware('auth.api:ADMIN');
+});
+
+// ── Module 5: báo cáo & bài thi đã nộp (Moderator trở lên; xuất Excel, xóa bài, nhật ký: chỉ Admin) ──
+Route::middleware('auth.api:MODERATOR')->prefix('admin')->group(function () {
+    Route::controller(AdminAttemptsController::class)->prefix('attempts')->group(function () {
+        Route::get('/', 'index');
+        Route::get('export', 'export')->middleware('auth.api:ADMIN');
+        Route::get('{id}', 'show');
+        Route::post('{id}/regrade', 'regrade');
+        Route::patch('{id}/scores', 'scores');
+        Route::delete('{id}', 'destroy')->middleware('auth.api:ADMIN');
+    });
+    Route::controller(AdminReportsController::class)->group(function () {
+        Route::get('overview', 'overview');
+        Route::get('search', 'search');
+        Route::get('reports/system', 'system');
+        Route::get('reports/contributions', 'contributions');
+        Route::get('reports/{report}/export', 'export')->where('report', 'overview|system|contributions|audit-logs')->middleware('auth.api:ADMIN');
+        Route::get('audit-logs', 'auditLogs')->middleware('auth.api:ADMIN');
+        Route::get('audit-logs/{id}', 'auditLog')->middleware('auth.api:ADMIN');
+    });
 });
 
 // ── Quản trị: chỉ Admin (A) ──

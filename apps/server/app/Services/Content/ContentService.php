@@ -9,6 +9,7 @@ use App\Models\Course;
 use App\Models\Exam;
 use App\Models\Post;
 use App\Models\User;
+use App\Services\SecurityEventsService;
 use App\Services\UploadsService;
 use App\Support\ApiError;
 use App\Support\Crypto;
@@ -30,6 +31,8 @@ class ContentService
 
     public const REASONS = ['WRONG_ANSWER', 'COPYRIGHT', 'INAPPROPRIATE', 'LOW_QUALITY', 'DUPLICATE', 'OTHER'];
 
+    public const REASON_LABELS = ['WRONG_ANSWER' => 'Sai đáp án', 'COPYRIGHT' => 'Vi phạm bản quyền', 'INAPPROPRIATE' => 'Nội dung không phù hợp', 'LOW_QUALITY' => 'Chất lượng chưa đạt', 'DUPLICATE' => 'Trùng lặp', 'OTHER' => 'Khác'];
+
     public function __construct(private UploadsService $uploads, private ExamPublisher $exams) {}
 
     public static function markdown(?string $md): string
@@ -41,6 +44,12 @@ class ContentService
     public function event(Content $c, ?string $actorId, string $action, ?array $details = null): void
     {
         ContentEvent::create(['id' => Crypto::newId(), 'content_id' => $c->id, 'actor_id' => $actorId, 'action' => $action, 'details' => $details, 'created_at' => Time::now()]);
+        // Nhật ký hoạt động (Module 5): các quyết định kiểm duyệt.
+        $audit = ['APPROVED' => 'CONTENT_APPROVE', 'REJECTED' => 'CONTENT_REJECT', 'REMOVED' => 'CONTENT_REMOVE', 'RESTORED' => 'CONTENT_RESTORE', 'ESCALATED' => 'CONTENT_ESCALATE'][$action] ?? null;
+        if ($audit && $actorId) {
+            $label = $c->title.(isset($details['reason_code']) ? ' · '.(self::REASON_LABELS[$details['reason_code']] ?? $details['reason_code']) : '');
+            app(SecurityEventsService::class)->audit($audit, $actorId, 'content', $c->id, ['target_label' => $label, 'type' => $c->type] + array_intersect_key($details ?? [], array_flip(['reason_code', 'comment', 'reason', 'note'])), request()->ip());
+        }
     }
 
     /** Chủ sở hữu, hoặc Moderator trở lên. */
