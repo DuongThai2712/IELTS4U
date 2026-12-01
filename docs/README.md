@@ -16,4 +16,5 @@
 | 12 | [`12-php-migration-round21.md`](12-php-migration-round21.md) | Chuyển backend sang PHP (Laravel 12, MVC) + MariaDB, web xuất tĩnh; vòng 21: SCR33 Lịch sử bài thi, bảng tiêu chí Writing, trình phát từng câu Speaking |
 | 13 | [`13-build-module2.md`](13-build-module2.md) | Giai đoạn 3 — Module 2: vòng đời nội dung đóng góp, kiểm duyệt (Gửi Admin duyệt), thư viện, diễn đàn + hashtag, báo cáo vi phạm, khóa học (HLS, flashcard SM-2), 16 diễn giải cần xác nhận |
 | 14 | [`14-build-module5.md`](14-build-module5.md) | Giai đoạn 4 — Module 5: dashboard tiến độ SCR24, bài thi đã nộp SCR27 (chấm lại, sửa điểm), báo cáo hệ thống/đóng góp, nhật ký hoạt động, tổng quan SCR46, tìm kiếm DD13, lượt truy cập; 14 quyết định vòng 24 |
+| 15 | [`15-build-module6.md`](15-build-module6.md) | Giai đoạn 5 — Module 6: bạn bè, nhắn tin, thông báo, realtime (Laravel Reverb); 12 quyết định vòng 25 |
 | 8 | [`08-build-prep.md`](08-build-prep.md) | Chuẩn bị xây dựng: quyết định C1–C4, bản nháp trạng thái ST01–ST08, so sánh mô hình A-IELTS, câu hỏi còn mở |
