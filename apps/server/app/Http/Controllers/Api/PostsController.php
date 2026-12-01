@@ -65,7 +65,9 @@ class PostsController extends Controller
         $size = Input::int($r->query('page_size'), 10, 1, 50);
         $q = $this->visible()->when($d['category'] ?? null, fn ($b, $c) => $b->where('category', $c))
             ->when(trim($d['q'] ?? ''), fn ($b, $s) => $b->where(fn ($w) => $w->where('title', 'like', '%'.addcslashes($s, '%_\\').'%')->orWhere('body_markdown', 'like', '%'.addcslashes($s, '%_\\').'%')))
-            ->when(ltrim($d['tag'] ?? '', '#'), fn ($b, $t) => $b->whereJsonContains('hashtags', $t));
+            ->when(ltrim($d['tag'] ?? '', '#'), fn ($b, $t) => $b->where(fn ($w) => $w->whereJsonContains('hashtags', $t)
+                // Không phân biệt hoa/thường: #listening khớp #Listening.
+                ->orWhereRaw('LOWER(hashtags) LIKE ?', ['%'.addcslashes(json_encode(mb_strtolower($t)), '%_\\').'%'])));
         $total = (clone $q)->count();
         // Bài ghim đứng đầu.
         $rows = $q->orderByDesc('pinned')->orderByDesc('publish_at')->offset(($page - 1) * $size)->limit($size)->get();

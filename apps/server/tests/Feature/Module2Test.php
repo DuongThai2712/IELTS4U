@@ -98,6 +98,16 @@ class Module2Test extends TestCase
         $this->assertNotNull($postId);
         $this->api('GET', "/posts/$postId", ['token' => $user['token']])->assertOk()->assertJsonPath('title', 'Mẹo luyện nghe');
 
+        // SCR38 "Gửi Admin duyệt": sau khi chuyển, Moderator không thấy trong hàng chờ và không duyệt được; Admin duyệt.
+        $e = $this->api('POST', '/contributions', ['token' => $con['token'], 'body' => ['type' => 'QUESTION', 'title' => 'Câu chuyển Admin', 'skills' => ['READING'], 'structured_content' => self::questionSc()]])->json('id');
+        $this->api('POST', "/contributions/$e/submit", ['token' => $con['token'], 'body' => ['copyright_confirmed' => true]])->assertOk();
+        $this->assertSame(403, $this->api('POST', "/mod/contents/$e/escalate", ['token' => $user['token']])->status());
+        $this->api('POST', "/mod/contents/$e/escalate", ['token' => $mod['token']])->assertOk()->assertJsonPath('escalated', true);
+        $this->assertNotContains($e, array_column($this->api('GET', '/mod/queue?page_size=50', ['token' => $mod2['token']])->json('data'), 'id'));
+        $this->assertSame(403, $this->api('POST', "/mod/contents/$e/approve", ['token' => $mod2['token']])->status());
+        $this->assertContains($e, array_column($this->api('GET', '/mod/queue?page_size=50', ['token' => $admin['token']])->json('data'), 'id'));
+        $this->api('POST', "/mod/contents/$e/approve", ['token' => $admin['token']])->assertOk();
+
         // Đã duyệt: xóa cần xác nhận gỡ.
         $this->assertSame(400, $this->api('DELETE', "/contributions/$id", ['token' => $con['token']])->status());
         $this->assertSame(204, $this->api('DELETE', "/contributions/$id?confirm_unpublish=1", ['token' => $con['token']])->status());
@@ -153,6 +163,13 @@ class Module2Test extends TestCase
         $this->api('PUT', "/posts/$pid/like", ['token' => $u2['token']])->assertOk(); // lặp lại không đếm 2 lần
         $this->assertSame(1, $this->api('GET', "/posts/$pid", ['token' => $u1['token']])->json('like_count'));
 
+        // Hashtag lấy từ nội dung; lọc theo thẻ và danh sách thẻ phổ biến.
+        $h = $this->api('POST', '/mod/posts', ['token' => $mod['token'], 'body' => ['title' => 'Mẹo nghe', 'category' => 'TIP', 'body_markdown' => 'Luyện mỗi ngày #Listening #band7']]);
+        $this->assertSame(201, $h->status(), $h->getContent());
+        $this->assertContains($h->json('id'), array_column($this->api('GET', '/posts?tag=listening', ['token' => $u1['token']])->json('data'), 'id'));
+        $this->assertNotContains($pid, array_column($this->api('GET', '/posts?tag=Listening', ['token' => $u1['token']])->json('data'), 'id'));
+        $this->assertContains('Listening', $this->api('GET', '/posts/tags', ['token' => $u1['token']])->assertOk()->json('data'));
+
         // Khóa bình luận.
         $this->api('POST', "/mod/posts/$pid/lock-comments", ['token' => $mod['token']])->assertOk();
         $this->assertSame(403, $this->api('POST', "/posts/$pid/comments", ['token' => $u1['token'], 'body' => ['body' => 'Nữa']])->status());
@@ -200,6 +217,18 @@ class Module2Test extends TestCase
         $this->assertCount(1, $imp->json('errors'));
         $cards = $this->api('PUT', "/mod/lessons/$fc/cards", ['token' => $con['token'], 'body' => ['cards' => $imp->json('cards')]])->assertOk()->json('cards');
         $this->assertSame('scarce, rare', $cards[1]['front']);
+
+        // Phiên âm + từ đồng nghĩa được lưu; đổi loại bài xóa dữ liệu riêng của loại cũ.
+        $cards[0]['phonetic'] = '/əˈbʌn.dənt/';
+        $cards[0]['synonyms'] = ['plentiful', 'ample'];
+        $cards = $this->api('PUT', "/mod/lessons/$fc/cards", ['token' => $con['token'], 'body' => ['cards' => $cards]])->assertOk()->json('cards');
+        $this->assertSame('/əˈbʌn.dənt/', $cards[0]['phonetic']);
+        $this->assertSame(['plentiful', 'ample'], $cards[0]['synonyms']);
+        $tmp = $this->api('POST', "/mod/chapters/$ch/lessons", ['token' => $con['token'], 'body' => ['type' => 'FLASHCARD_SET', 'title' => 'Tạm']])->json('id');
+        $this->api('PUT', "/mod/lessons/$tmp/cards", ['token' => $con['token'], 'body' => ['cards' => [['front' => 'a', 'back' => 'b']]]])->assertOk();
+        $this->api('PATCH', "/mod/lessons/$tmp", ['token' => $con['token'], 'body' => ['type' => 'READING', 'body_markdown' => 'x']])->assertOk();
+        $this->api('GET', "/mod/lessons/$tmp", ['token' => $con['token']])->assertOk()->assertJsonPath('type', 'READING')->assertJsonPath('cards', null);
+        $this->api('DELETE', "/mod/lessons/$tmp", ['token' => $con['token']])->assertNoContent();
 
         // Video chưa có → không gửi duyệt được.
         $vid = $this->api('POST', "/mod/chapters/$ch/lessons", ['token' => $con['token'], 'body' => ['type' => 'VIDEO', 'title' => 'Video giới thiệu']])->json('id');
