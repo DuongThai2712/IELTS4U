@@ -95,6 +95,7 @@ Route::middleware('auth.api')->group(function () {
     // ── Module 2: diễn đàn / bài đăng (người học) ──
     Route::controller(PostsController::class)->group(function () {
         Route::get('posts', 'index');
+        Route::get('posts/tags', 'tags');
         Route::get('posts/{id}', 'show');
         Route::get('posts/{id}/comments', 'comments');
         Route::post('posts/{id}/comments', 'comment');

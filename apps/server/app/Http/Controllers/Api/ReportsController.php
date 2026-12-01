@@ -25,7 +25,8 @@ class ReportsController extends Controller
 {
     public const TARGETS = ['CONTENT', 'POST', 'COMMENT', 'USER', 'MESSAGE'];
 
-    public const REASONS = ['WRONG_ANSWER', 'COPYRIGHT', 'SPAM_HARASSMENT', 'HARD_TO_UNDERSTAND', 'OTHER'];
+    /** MD11 (bài đăng, bình luận…): SPAM · HARASSMENT · INAPPROPRIATE · MISINFORMATION · OTHER; nội dung học tập (366:6785): WRONG_ANSWER · COPYRIGHT · HARD_TO_UNDERSTAND. */
+    public const REASONS = ['SPAM', 'HARASSMENT', 'INAPPROPRIATE', 'MISINFORMATION', 'WRONG_ANSWER', 'COPYRIGHT', 'HARD_TO_UNDERSTAND', 'OTHER'];
 
     public function __construct(private ContentService $content, private SecurityEventsService $events, private RateLimitService $rl) {}
 

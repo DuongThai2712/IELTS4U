@@ -46,6 +46,11 @@ export default function ContributionsPage() {
   const [toast, setToast] = useState('');
 
   useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('type') as ContentType | null;
+    if (t && t in TYPE_LABEL) setType(t);
+  }, []);
+
+  useEffect(() => {
     const t = setTimeout(() => setQuery(q.trim()), 300);
     return () => clearTimeout(t);
   }, [q]);

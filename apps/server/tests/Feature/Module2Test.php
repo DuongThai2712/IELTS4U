@@ -158,8 +158,8 @@ class Module2Test extends TestCase
         $this->assertSame(403, $this->api('POST', "/posts/$pid/comments", ['token' => $u1['token'], 'body' => ['body' => 'Nữa']])->status());
 
         // Báo cáo: không tự báo cáo mình, không báo cáo trùng; Moderator gỡ bình luận.
-        $this->assertSame(400, $this->api('POST', '/reports', ['token' => $u1['token'], 'body' => ['target_type' => 'COMMENT', 'target_id' => $cid, 'reason_code' => 'SPAM_HARASSMENT']])->status());
-        $this->api('POST', '/reports', ['token' => $u2['token'], 'body' => ['target_type' => 'COMMENT', 'target_id' => $cid, 'reason_code' => 'SPAM_HARASSMENT', 'detail' => 'Spam']])->assertStatus(201);
+        $this->assertSame(400, $this->api('POST', '/reports', ['token' => $u1['token'], 'body' => ['target_type' => 'COMMENT', 'target_id' => $cid, 'reason_code' => 'SPAM']])->status());
+        $this->api('POST', '/reports', ['token' => $u2['token'], 'body' => ['target_type' => 'COMMENT', 'target_id' => $cid, 'reason_code' => 'SPAM', 'detail' => 'Spam']])->assertStatus(201);
         $this->assertSame(409, $this->api('POST', '/reports', ['token' => $u2['token'], 'body' => ['target_type' => 'COMMENT', 'target_id' => $cid, 'reason_code' => 'OTHER']])->status());
         $list = $this->api('GET', '/mod/reports?target_type=COMMENT', ['token' => $mod['token']])->assertOk();
         $this->assertContains($cid, array_column($list->json('data'), 'target_id'));

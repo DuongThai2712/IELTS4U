@@ -88,13 +88,28 @@ export interface PostCard {
 
 // ───── Báo cáo vi phạm ─────
 export type ReportTarget = 'CONTENT' | 'POST' | 'COMMENT' | 'USER' | 'MESSAGE';
-/** Lý do báo cáo (MD11 2029:1736, 366:6785) — khớp ReportsController::REASONS. */
+/** Lý do báo cáo — khớp ReportsController::REASONS. MD11 (2029:1736) cho bài đăng/bình luận/người dùng/tin nhắn; nội dung học tập thêm các lý do của 366:6785. */
 export const REPORT_REASONS: [string, string][] = [
+  ['SPAM', 'Spam / quảng cáo'],
+  ['HARASSMENT', 'Quấy rối / xúc phạm'],
+  ['INAPPROPRIATE', 'Nội dung không phù hợp'],
+  ['MISINFORMATION', 'Thông tin sai lệch'],
   ['WRONG_ANSWER', 'Sai đáp án'],
   ['COPYRIGHT', 'Vi phạm bản quyền'],
-  ['SPAM_HARASSMENT', 'Spam, quấy rối'],
   ['HARD_TO_UNDERSTAND', 'Nội dung khó hiểu'],
   ['OTHER', 'Lý do khác'],
 ];
+export const REASONS_FOR: Record<ReportTarget, string[]> = {
+  CONTENT: ['WRONG_ANSWER', 'COPYRIGHT', 'HARD_TO_UNDERSTAND', 'INAPPROPRIATE', 'OTHER'],
+  POST: ['SPAM', 'HARASSMENT', 'INAPPROPRIATE', 'MISINFORMATION', 'OTHER'],
+  COMMENT: ['SPAM', 'HARASSMENT', 'INAPPROPRIATE', 'MISINFORMATION', 'OTHER'],
+  USER: ['SPAM', 'HARASSMENT', 'INAPPROPRIATE', 'MISINFORMATION', 'OTHER'],
+  MESSAGE: ['SPAM', 'HARASSMENT', 'INAPPROPRIATE', 'MISINFORMATION', 'OTHER'],
+};
 export const reportReason = (code: string | null) => REPORT_REASONS.find(([k]) => k === code)?.[1] ?? '';
 export const TARGET_LABEL: Record<ReportTarget, string> = { CONTENT: 'Nội dung', POST: 'Bài đăng', COMMENT: 'Bình luận', USER: 'Người dùng', MESSAGE: 'Tin nhắn' };
+/** Chữ viết tắt trên avatar tròn (SCR41): 2 chữ cái đầu của họ và tên. */
+export const initials = (name: string | null | undefined) => {
+  const w = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  return ((w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] ?? '?').slice(0, 2)) || '?').toUpperCase();
+};

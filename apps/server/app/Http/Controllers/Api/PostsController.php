@@ -52,7 +52,7 @@ class PostsController extends Controller
         return [
             'id' => $p->id, 'category' => $p->category, 'title' => $p->title, 'excerpt' => mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags($p->body_html))), 0, 200),
             'cover_url' => $this->cover($p->cover_upload_id), 'pinned' => $p->pinned, 'author' => $a ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => $a->avatar_key, 'role' => $a->role] : null,
-            'publish_at' => Time::iso($p->publish_at), 'like_count' => $p->like_count, 'comment_count' => $p->comment_count, 'view_count' => $p->view_count, 'liked' => isset($liked[$p->id]),
+            'hashtags' => $p->hashtags ?? [], 'publish_at' => Time::iso($p->publish_at), 'like_count' => $p->like_count, 'comment_count' => $p->comment_count, 'view_count' => $p->view_count, 'liked' => isset($liked[$p->id]),
         ];
     }
 
@@ -60,11 +60,12 @@ class PostsController extends Controller
 
     public function index(Request $r): JsonResponse
     {
-        $d = Input::validate($r->query(), ['category' => 'nullable|in:'.implode(',', self::CATEGORIES), 'q' => 'nullable|string|max:100']);
+        $d = Input::validate($r->query(), ['category' => 'nullable|in:'.implode(',', self::CATEGORIES), 'q' => 'nullable|string|max:100', 'tag' => 'nullable|string|max:30']);
         $page = Input::int($r->query('page'), 1, 1, 100000);
         $size = Input::int($r->query('page_size'), 10, 1, 50);
         $q = $this->visible()->when($d['category'] ?? null, fn ($b, $c) => $b->where('category', $c))
-            ->when(trim($d['q'] ?? ''), fn ($b, $s) => $b->where('title', 'like', '%'.addcslashes($s, '%_\\').'%'));
+            ->when(trim($d['q'] ?? ''), fn ($b, $s) => $b->where(fn ($w) => $w->where('title', 'like', '%'.addcslashes($s, '%_\\').'%')->orWhere('body_markdown', 'like', '%'.addcslashes($s, '%_\\').'%')))
+            ->when(ltrim($d['tag'] ?? '', '#'), fn ($b, $t) => $b->whereJsonContains('hashtags', $t));
         $total = (clone $q)->count();
         // Bài ghim đứng đầu.
         $rows = $q->orderByDesc('pinned')->orderByDesc('publish_at')->offset(($page - 1) * $size)->limit($size)->get();
@@ -87,7 +88,33 @@ class PostsController extends Controller
         $users = ContentService::users([$p->author_id]);
         $liked = Like::query()->where(['user_id' => $actor['id'], 'target_type' => 'POST', 'target_id' => $id])->exists() ? [$id => true] : [];
 
-        return response()->json($this->card($p, $users, $liked) + ['body_html' => $p->body_html, 'status' => $p->status, 'comments_locked' => $p->comments_locked]);
+        $words = count(preg_split('/\s+/u', trim(html_entity_decode(strip_tags((string) $p->body_html))), -1, PREG_SPLIT_NO_EMPTY));
+        $related = $this->visible()->where('category', $p->category)->where('id', '!=', $p->id)->orderByDesc('publish_at')->limit(3)->get(['id', 'title', 'category']);
+        $author = $users[$p->author_id] ?? null;
+
+        return response()->json($this->card($p, $users, $liked) + [
+            'body_html' => $p->body_html, 'status' => $p->status, 'comments_locked' => $p->comments_locked, 'reading_minutes' => max(1, (int) ceil($words / 200)),
+            'author_stats' => $author ? [
+                'contributions' => \App\Models\Content::query()->where('author_id', $author->id)->where('status', 'APPROVED')->count(),
+                'target_band' => \App\Models\LearningGoal::query()->where('user_id', $author->id)->value('target_band'),
+            ] : null,
+            'related' => $related->map(fn ($x) => ['id' => $x->id, 'title' => $x->title, 'category' => $x->category])->values(),
+        ]);
+    }
+
+    /** "Chủ đề nổi bật": hashtag dùng nhiều nhất trong bài đang hiển thị 90 ngày gần đây. */
+    public function tags(): JsonResponse
+    {
+        $count = [];
+        foreach ($this->visible()->where('publish_at', '>=', Time::db(Time::now()->subDays(90)))->whereNotNull('hashtags')->pluck('hashtags') as $tags) {
+            foreach ((array) $tags as $t) {
+                $k = mb_strtolower($t);
+                $count[$k] = ['tag' => $count[$k]['tag'] ?? $t, 'n' => ($count[$k]['n'] ?? 0) + 1];
+            }
+        }
+        usort($count, fn ($a, $b) => $b['n'] <=> $a['n']);
+
+        return response()->json(['data' => array_map(fn ($x) => $x['tag'], array_slice(array_values($count), 0, 8))]);
     }
 
     // ───────────── Bình luận ─────────────
@@ -99,7 +126,7 @@ class PostsController extends Controller
 
         return [
             'id' => $c->id, 'parent_id' => $c->parent_id, 'body' => $deleted ? null : $c->body, 'deleted' => $deleted, 'edited' => (bool) $c->edited_at,
-            'author' => $a && ! $deleted ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => $a->avatar_key] : null,
+            'author' => $a && ! $deleted ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => $a->avatar_key, 'role' => $a->role] : null,
             'like_count' => $c->like_count, 'reply_count' => $c->reply_count, 'liked' => isset($liked[$c->id]), 'created_at' => Time::iso($c->created_at),
         ];
     }

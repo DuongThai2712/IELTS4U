@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { showActionError } from '@/components/GlobalToasts';
 import { DeleteContentDialog } from './DeleteContentDialog';
 import { Toast } from '@/components/Toast';
@@ -47,6 +47,13 @@ export function ContributionForm({ initial }: { initial?: ContentDetail }) {
   const [toast, setToast] = useState('');
   const input = useRef<HTMLInputElement>(null);
   const replaceAt = useRef<number | null>(null);
+
+  // "+ Đăng bài" ở Diễn đàn mở sẵn loại Bài đăng (?type=POST).
+  useEffect(() => {
+    if (edit) return;
+    const t = new URLSearchParams(window.location.search).get('type') as ContentType | null;
+    if (t && TYPES.includes(t)) setType(t);
+  }, [edit]);
 
   const needsBody = type === 'POST' || type === 'SAMPLE_ANSWER';
   const canSubmit = !!type && title.trim() !== '' && (type === 'POST' || skills.length > 0) && copyright && !uploading && !locked;
