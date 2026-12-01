@@ -26,15 +26,32 @@ class MailService
         }
     }
 
-    // Nội dung email. Giao diện HTML theo EM01/EM02 sẽ dựng ở bước giao diện email.
-    public static function verifyEmail(string $name, string $link): array
+    /** Giao diện HTML chung của EM01/EM02 (resources/views/emails/action.blade.php). */
+    private static function action(array $v): string
     {
-        return ['IELTS4U - Xác thực email của bạn', '<p>Xin chào '.e($name).',</p><p><a href="'.e($link).'">Xác thực email</a></p><p>Liên kết hết hạn sau 24 giờ.</p>', "Xin chào $name,\nHãy xác thực email bằng liên kết sau (hết hạn sau 24 giờ): $link"];
+        return view('emails.action', $v + ['origin' => rtrim(config('ielts.web_origin'), '/'), 'support' => config('ielts.support_email')])->render();
     }
 
+    /** EM01 · Email xác thực (108:302). */
+    public static function verifyEmail(string $name, string $link): array
+    {
+        $intro = 'Cảm ơn bạn đã đăng kí IELTS4U. Nhấn nút bên dưới để xác thực email và bắt đầu ôn luyện.';
+        $note = 'Link có hiệu lực 24 giờ. Nếu bạn không tạo tài khoản, hãy bỏ qua email này.';
+        $html = self::action(['title' => 'XÁC THỰC EMAIL IELTS4U', 'name' => $name, 'intro' => $intro, 'button' => 'Xác thực email', 'link' => $link, 'note' => $note,
+            'buttonGap' => 36, 'afterButton' => 50, 'footerGap' => 124]);
+
+        return ['IELTS4U - Xác thực email của bạn', $html, "Xin chào $name,\n$intro\n$link\n$note"];
+    }
+
+    /** EM02 · Email đặt lại mật khẩu (130:729). */
     public static function resetPassword(string $name, string $link): array
     {
-        return ['IELTS4U - Đặt lại mật khẩu', '<p>Xin chào '.e($name).',</p><p><a href="'.e($link).'">Đặt lại mật khẩu</a></p><p>Link hết hạn sau 30 phút. Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>', "Xin chào $name,\nĐặt lại mật khẩu tại: $link\nLink hết hạn sau 30 phút. Nếu bạn không yêu cầu, hãy bỏ qua email này."];
+        $intro = 'Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn. Nhấn nút bên dưới để tạo mật khẩu mới';
+        $note = 'Link hết hạn sau 30 phút. Nếu bạn không yêu cầu, hãy bỏ qua email này - mật khẩu của bạn sẽ không thay đổi';
+        $html = self::action(['title' => 'ĐẶT LẠI MẬT KHẨU IELTS4U', 'name' => $name, 'intro' => $intro, 'button' => 'Đặt lại mật khẩu', 'link' => $link, 'note' => $note,
+            'buttonGap' => 25, 'afterButton' => 34, 'footerGap' => 98]);
+
+        return ['IELTS4U - Đặt lại mật khẩu', $html, "Xin chào $name,\n$intro\n$link\n$note"];
     }
 
     public static function emailAlreadyUsed(): array

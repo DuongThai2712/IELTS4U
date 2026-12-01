@@ -6,6 +6,8 @@
  */
 return [
     'web_origin' => env('WEB_ORIGIN', 'http://localhost:8000'),
+    // Địa chỉ hỗ trợ ở chân email EM01/EM02.
+    'support_email' => env('SUPPORT_EMAIL', 'support@ielts4u.vn'),
     'jwt_private_key_b64' => env('JWT_PRIVATE_KEY_B64'), // Ed25519 (sodium), 64 byte secret key
     'jwt_public_key_b64' => env('JWT_PUBLIC_KEY_B64'),
     'password_pepper' => env('PASSWORD_PEPPER'),
