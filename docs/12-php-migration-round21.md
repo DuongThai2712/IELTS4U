@@ -143,7 +143,7 @@ Theo Figma:
   - các nút "Xem kết quả", "Làm lại", Xóa (có tooltip "Xóa bài làm").
 - "Làm lại" = tạo lượt mới cùng đề / kỹ năng / chế độ (bài Luyện tập giữ thời gian đã chọn). Nếu đang có lượt dở thì mở lượt đó.
 
-### 4.3 Diễn giải cần chủ dự án xác nhận
+### 4.3 Diễn giải — chủ dự án đã duyệt cả 4 ý (vòng 22, 01/12/2026)
 
 1. **DD08**:
    - Bấm 2 ngày để chọn "Từ" và "Đến"; bấm lại đúng ngày "Từ" để bỏ chọn.
