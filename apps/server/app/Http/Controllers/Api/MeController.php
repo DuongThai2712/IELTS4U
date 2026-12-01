@@ -75,7 +75,10 @@ class MeController extends Controller
 
     public function goals(Request $r): JsonResponse
     {
-        return response()->json($this->goal($this->user($r)['id']));
+        $g = $this->goal($this->user($r)['id']);
+
+        // Chưa đặt mục tiêu → trả JSON null (response()->json(null) sẽ ra "{}" làm web hiểu nhầm là có mục tiêu).
+        return $g === null ? JsonResponse::fromJsonString('null') : response()->json($g);
     }
 
     public function putGoals(Request $r): JsonResponse

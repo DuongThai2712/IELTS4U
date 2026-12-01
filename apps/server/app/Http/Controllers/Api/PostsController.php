@@ -136,7 +136,9 @@ class PostsController extends Controller
 
     public function comments(Request $r, string $id): JsonResponse
     {
-        $this->visible()->where('id', $id)->exists() ?: throw ApiError::notFound();
+        // Cùng quy tắc với show(): Moderator xem được bài nháp/đã lên lịch nên cũng xem được bình luận của bài đó.
+        $isMod = Authenticate::ROLE_RANK[$this->user($r)['role']] >= Authenticate::ROLE_RANK['MODERATOR'];
+        ($isMod ? Post::query() : $this->visible())->where('id', $id)->exists() ?: throw ApiError::notFound();
         $d = Input::validate($r->query(), ['sort' => 'nullable|in:newest,top']);
         $page = Input::int($r->query('page'), 1, 1, 100000);
         $q = Comment::query()->where('post_id', $id)->whereNull('parent_id');

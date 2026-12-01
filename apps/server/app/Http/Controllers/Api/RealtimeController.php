@@ -20,9 +20,8 @@ class RealtimeController extends Controller
     {
         $key = config('broadcasting.connections.reverb.key');
 
-        return response()->json(['enabled' => config('broadcasting.default') === 'reverb' && (bool) $key, 'key' => $key,
-            'host' => env('REVERB_CLIENT_HOST') ?: null, 'port' => (int) env('REVERB_CLIENT_PORT', env('REVERB_PORT', 8080)),
-            'scheme' => env('REVERB_CLIENT_SCHEME', env('REVERB_SCHEME', 'http'))]);
+        return response()->json(['enabled' => config('broadcasting.default') === 'reverb' && (bool) $key, 'key' => $key]
+            + config('broadcasting.connections.reverb.browser'));
     }
 
     public function auth(Request $r): JsonResponse

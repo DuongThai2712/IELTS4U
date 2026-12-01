@@ -26,11 +26,27 @@ class SecurityHeaders
         }
         if (! $h->has('Content-Security-Policy')) {
             $api = str_starts_with($request->path(), 'api/');
+            $ws = self::realtimeOrigin($request);
             $h->set('Content-Security-Policy', $api
                 ? "default-src 'none'; frame-ancestors 'none'"
-                : "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'");
+                : "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'".$ws."; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'");
         }
 
         return $res;
+    }
+
+    /** Cho trình duyệt nối WebSocket tới Reverb (cổng khác nên 'self' không bao gồm). */
+    private static function realtimeOrigin(Request $request): string
+    {
+        if (config('broadcasting.default') !== 'reverb') {
+            return '';
+        }
+        $b = config('broadcasting.connections.reverb.browser');
+        $host = $b['host'] ?: $request->getHost();
+        if ($host === $request->getHost() && $b['port'] === $request->getPort()) {
+            return ''; // Đã qua proxy cùng nguồn (infra/nginx.conf): 'self' bao gồm wss.
+        }
+
+        return ' '.($b['scheme'] === 'https' ? 'wss' : 'ws')."://$host:{$b['port']}";
     }
 }

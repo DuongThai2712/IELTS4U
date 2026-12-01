@@ -44,6 +44,12 @@ return [
             'client_options' => [
                 // Guzzle client options: https://docs.guzzlephp.org/en/stable/request-options.html
             ],
+            // Địa chỉ trình duyệt dùng để nối WebSocket (docs/15 §3.4). host = null → cùng tên miền với trang web.
+            'browser' => [
+                'host' => env('REVERB_CLIENT_HOST') ?: null,
+                'port' => (int) env('REVERB_CLIENT_PORT', env('REVERB_PORT', 8080)),
+                'scheme' => env('REVERB_CLIENT_SCHEME', env('REVERB_SCHEME', 'http')),
+            ],
         ],
 
         'pusher' => [
