@@ -27,6 +27,7 @@ class WebAppController extends Controller
         '#^dong-gop/khoa-hoc/[^/]+$#' => 'dong-gop/khoa-hoc/_',
         '#^quan-tri/noi-dung/khoa-hoc/[^/]+$#' => 'quan-tri/noi-dung/khoa-hoc/_',
         '#^dien-dan/[^/]+$#' => 'dien-dan/_',
+        '#^tin-nhan/[^/]+$#' => 'tin-nhan/_',
         '#^quan-tri/noi-dung/xem/[^/]+$#' => 'quan-tri/noi-dung/xem/_',
         '#^quan-tri/noi-dung/soan-de/[^/]+$#' => 'quan-tri/noi-dung/soan-de/_',
     ];

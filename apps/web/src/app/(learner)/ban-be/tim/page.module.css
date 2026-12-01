@@ -1,0 +1,24 @@
+/* SCR-17 (116:826): ô tìm 748×44 + nút Tìm 156; dòng người dùng p16 gap16 bo 20 viền #e0d6c0. */
+.wrap { padding: 16px 48px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.row { display: flex; gap: 12px; align-items: center; }
+.box { width: 748px; height: 44px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border: 1px solid #b8aa90; border-radius: 8px; }
+.box input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font-size: 26px; line-height: normal; color: #1e1d1b; }
+.box input::placeholder { font-size: 18px; color: #9e9589; }
+.box:focus-within { border-color: var(--brand); }
+.go, .primary { width: 156px; height: 44px; padding: 0 12px; border-radius: 11px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; font-weight: 500; font-size: 14px; line-height: normal; cursor: pointer; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); white-space: nowrap; }
+.go:hover, .primary:hover { background: var(--brand-hover); }
+.ghost, .ghostText { width: 156px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; background: transparent; border: 0; font-weight: 500; font-size: 14px; line-height: normal; color: #c47f2c; white-space: nowrap; }
+.ghost { cursor: pointer; }
+.ghost:hover { background: rgba(196, 127, 44, 0.08); }
+.primary:disabled, .ghost:disabled { opacity: 0.6; cursor: progress; }
+.go:focus-visible, .primary:focus-visible, .ghost:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.err { margin: 0; font-size: 14px; color: #b42318; }
+.idle { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 20px; line-height: normal; color: #5c5549; text-align: center; }
+.idle b { font-weight: 600; color: #1e1d1b; }
+.list { margin: 0; padding: 0; list-style: none; width: 1334px; display: flex; flex-direction: column; gap: 12px; }
+.item { display: flex; gap: 16px; align-items: center; padding: 16px; background: #fff; border: 1px solid #e0d6c0; border-radius: 20px; }
+.info { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; line-height: normal; }
+.info b { font-weight: 600; font-size: 30px; color: #1e1d1b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.info p { margin: 0; font-weight: 300; font-size: 18px; color: #5c5549; white-space: pre; }
+.info strong { font-weight: 700; }
+.actions { display: flex; gap: 12px; align-items: center; }

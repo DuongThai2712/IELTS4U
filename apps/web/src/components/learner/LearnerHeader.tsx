@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth';
+import { useRealtime } from '@/lib/realtime';
 import s from './LearnerHeader.module.css';
 
 const NAV = [
@@ -15,7 +16,11 @@ const NAV = [
 ] as const;
 
 /** Header A (vòng 3–5) — dùng cho mọi màn người học. Mục đang mở: chữ đen + gạch chân màu brand. */
-export function LearnerHeader({ unreadMessages = 0, onOpenLogout }: { unreadMessages?: number; onOpenLogout: () => void }) {
+export function LearnerHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
+  // Số chưa đọc trên biểu tượng tin nhắn và chuông (Module 6, ý 11).
+  const { badges } = useRealtime();
+  const unreadMessages = badges.messages;
+  const unreadNotes = badges.notifications;
   const path = usePathname();
   const { me } = useAuth();
   const [open, setOpen] = useState(false);
@@ -63,10 +68,11 @@ export function LearnerHeader({ unreadMessages = 0, onOpenLogout }: { unreadMess
         <img src="/figma/icon-chat.svg" alt="" width={28} height={28} />
       </Link>
       {unreadMessages > 0 && <span className={s.badge}>{unreadMessages > 9 ? '9+' : unreadMessages}</span>}
-      <Link href="/thong-bao" className={s.bell} aria-label="Thông báo">
+      <Link href="/thong-bao" className={s.bell} aria-label={`Thông báo${unreadNotes ? ` (${unreadNotes} chưa đọc)` : ''}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/figma/icon-bell.svg" alt="" width={48} height={48} />
       </Link>
+      {unreadNotes > 0 && <span className={`${s.badge} ${s.bellBadge}`}>{unreadNotes > 9 ? '9+' : unreadNotes}</span>}
       <div ref={menuRef}>
         <button type="button" className={s.avatar} aria-label="Menu tài khoản" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

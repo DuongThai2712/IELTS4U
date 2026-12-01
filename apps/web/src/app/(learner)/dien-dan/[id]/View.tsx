@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { showActionError } from '@/components/GlobalToasts';
 import { ReportDialog, type ReportTargetInfo } from '@/components/m2/ReportDialog';
+import { ProfileDialog } from '@/components/m6/Social';
 import { StateInner } from '@/components/state/StateScreen';
 import { Toast } from '@/components/Toast';
 import { api, ApiError } from '@/lib/api';
@@ -39,6 +40,8 @@ const postedAt = (iso: string | null) => {
 export default function View() {
   const id = usePathSegment(1);
   const { me } = useAuth();
+  // Module 6: "Kết bạn" mở hồ sơ người đăng (Kết bạn / Nhắn tin theo quan hệ).
+  const [profileOf, setProfileOf] = useState<string | null>(null);
   const [post, setPost] = useState<Detail | null>(null);
   const [state, setState] = useState<'loading' | 'ok' | 'not-found' | 'error'>('loading');
   const [sort, setSort] = useState<'newest' | 'top'>('newest');
@@ -296,7 +299,7 @@ export default function View() {
                   {post.author_stats?.target_band && <span>Band mục tiêu {post.author_stats.target_band}</span>}
                 </div>
               </div>
-              {post.author.id !== me?.id && <button type="button" className={s.friend} disabled title="Kết bạn có ở Module 6 (Mạng xã hội học tập)">Kết bạn</button>}
+              {post.author.id !== me?.id && <button type="button" className={s.friend} onClick={() => post.author && setProfileOf(post.author.id)}>Kết bạn</button>}
             </section>
           )}
           {post.related.length > 0 && (
@@ -314,6 +317,7 @@ export default function View() {
       </div>
       <ReportDialog target={report} onClose={() => setReport(null)} onDone={(m) => { setReport(null); flash(m); }} />
       {toast && <Toast style={{ position: 'fixed', left: '50%', bottom: 43, transform: 'translateX(-50%)' }}>{toast}</Toast>}
+      <ProfileDialog userId={profileOf} onClose={() => setProfileOf(null)} />
     </div>
   );
 }

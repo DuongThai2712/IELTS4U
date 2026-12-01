@@ -31,3 +31,4 @@
 @media (max-width: 1439px) {
   .header { width: 1440px; transform-origin: top left; }
 }
+.bellBadge { left: 1326px; }
