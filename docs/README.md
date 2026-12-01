@@ -17,4 +17,5 @@
 | 13 | [`13-build-module2.md`](13-build-module2.md) | Giai đoạn 3 — Module 2: vòng đời nội dung đóng góp, kiểm duyệt (Gửi Admin duyệt), thư viện, diễn đàn + hashtag, báo cáo vi phạm, khóa học (HLS, flashcard SM-2), 16 diễn giải cần xác nhận |
 | 14 | [`14-build-module5.md`](14-build-module5.md) | Giai đoạn 4 — Module 5: dashboard tiến độ SCR24, bài thi đã nộp SCR27 (chấm lại, sửa điểm), báo cáo hệ thống/đóng góp, nhật ký hoạt động, tổng quan SCR46, tìm kiếm DD13, lượt truy cập; 14 quyết định vòng 24 |
 | 15 | [`15-build-module6.md`](15-build-module6.md) | Giai đoạn 5 — Module 6: bạn bè, nhắn tin, thông báo, realtime (Laravel Reverb); 12 quyết định vòng 25 |
+| 16 | [16-system-review.md](16-system-review.md) | Rà soát toàn hệ thống: lỗi đã sửa, SCR44, DD11, MD06, EM01/02, kiểm tra bảo mật, việc còn mở |
 | 8 | [`08-build-prep.md`](08-build-prep.md) | Chuẩn bị xây dựng: quyết định C1–C4, bản nháp trạng thái ST01–ST08, so sánh mô hình A-IELTS, câu hỏi còn mở |
