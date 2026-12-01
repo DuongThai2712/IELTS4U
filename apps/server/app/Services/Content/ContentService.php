@@ -131,7 +131,7 @@ class ContentService
         if ($c->status !== 'PENDING') {
             throw new ApiError(409, 'INVALID_STATE', 'Chỉ rút được tài liệu đang chờ duyệt');
         }
-        $c->update(['status' => 'DRAFT', 'submitted_at' => null, 'locked_by' => null, 'locked_until' => null, 'version' => $c->version + 1, 'updated_at' => Time::now()]);
+        $c->update(['status' => 'DRAFT', 'submitted_at' => null, 'escalated_by' => null, 'locked_by' => null, 'locked_until' => null, 'version' => $c->version + 1, 'updated_at' => Time::now()]);
         $this->event($c, $actor['id'], 'WITHDRAWN');
 
         return $c;
@@ -193,6 +193,25 @@ class ContentService
         if ($c->author_id === $actor['id'] || ! in_array($c->author_role, self::reviewableRoles($actor['role']), true)) {
             throw new ApiError(403, 'CANNOT_REVIEW_OWN_LEVEL', 'Bạn không thể duyệt nội dung này');
         }
+        if ($c->escalated_by && $actor['role'] !== 'ADMIN') {
+            throw new ApiError(403, 'CANNOT_REVIEW_OWN_LEVEL', 'Đề đã được gửi Admin duyệt');
+        }
+    }
+
+    /** SCR38 "Gửi Admin duyệt": đề do Moderator soạn cấu trúc chỉ Admin được duyệt/từ chối. */
+    public function escalate(Content $c, array $actor): Content
+    {
+        $this->assertReviewer($c, $actor);
+        if ($c->status !== 'PENDING') {
+            throw new ApiError(409, 'INVALID_STATE', 'Tài liệu không còn ở trạng thái chờ duyệt');
+        }
+        if (! StructuredContent::complete($c->type, $c->structured_content)) {
+            throw new ApiError(409, 'STRUCTURE_INCOMPLETE', 'Đề chưa đủ điều kiện duyệt', ['checks' => array_map(fn ($x) => ['key' => $x[0], 'ok' => $x[1], 'label' => $x[2]], StructuredContent::checks($c->type, $c->structured_content))]);
+        }
+        $c->update(['escalated_by' => $actor['id'], 'locked_by' => null, 'locked_until' => null, 'updated_at' => Time::now()]);
+        $this->event($c, $actor['id'], 'ESCALATED');
+
+        return $c;
     }
 
     /** Khóa mềm 10 phút khi người duyệt mở xem (SCR-15). Trả người đang giữ khóa nếu là người khác. */
@@ -281,7 +300,7 @@ class ContentService
     public function reject(Content $c, array $actor, string $reason, string $comment): Content
     {
         $this->assertReviewer($c, $actor);
-        $ok = Content::query()->where('id', $c->id)->where('status', 'PENDING')->update(['status' => 'REJECTED', 'reviewed_by' => $actor['id'], 'reviewed_at' => Time::db(), 'reject_reason_code' => $reason, 'reject_comment' => $comment, 'locked_by' => null, 'locked_until' => null]);
+        $ok = Content::query()->where('id', $c->id)->where('status', 'PENDING')->update(['status' => 'REJECTED', 'escalated_by' => null, 'reviewed_by' => $actor['id'], 'reviewed_at' => Time::db(), 'reject_reason_code' => $reason, 'reject_comment' => $comment, 'locked_by' => null, 'locked_until' => null]);
         if (! $ok) {
             throw new ApiError(409, 'INVALID_STATE', 'Tài liệu không còn ở trạng thái chờ duyệt');
         }
@@ -351,7 +370,7 @@ class ContentService
             'id' => $c->id, 'type' => $c->type, 'title' => $c->title, 'skills' => $c->skills, 'status' => $c->status, 'display_status' => self::displayStatus($c),
             'revision_of' => $c->revision_of, 'author' => $a ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'role' => $c->author_role] : null,
             'submitted_at' => Time::iso($c->submitted_at), 'reviewed_at' => Time::iso($c->reviewed_at), 'updated_at' => Time::iso($c->updated_at), 'created_at' => Time::iso($c->created_at),
-            'publish_at' => Time::iso($c->publish_at), 'usage_count' => $c->usage_count, 'reject_reason_code' => $c->reject_reason_code, 'reject_comment' => $c->reject_comment,
+            'publish_at' => Time::iso($c->publish_at), 'usage_count' => $c->usage_count, 'reject_reason_code' => $c->reject_reason_code, 'reject_comment' => $c->reject_comment, 'course_id' => $c->course_id,
         ];
     }
 
@@ -374,6 +393,7 @@ class ContentService
             'checks' => in_array($c->type, ['EXAM', 'QUESTION'], true) ? array_map(fn ($x) => ['key' => $x[0], 'ok' => $x[1], 'label' => $x[2]], StructuredContent::checks($c->type, $c->structured_content)) : [],
             'attachments' => $files->map(fn ($f) => ['id' => $f->id, 'name' => $f->original_name, 'mime' => $f->mime, 'size' => $f->size])->values(),
             'exam_id' => $c->exam_id, 'course_id' => $c->course_id, 'post_id' => $c->post_id, 'removed_reason' => $c->removed_reason,
+            'escalated' => (bool) $c->escalated_by,
             'locked_by' => $forReviewer && $c->locked_by && $c->locked_until?->isFuture() ? ['id' => $c->locked_by, 'name' => $name($c->locked_by)] : null,
             'timeline' => $events->map(fn ($e) => ['action' => $e->action, 'actor' => $name($e->actor_id), 'details' => $e->details, 'at' => Time::iso($e->created_at)])->values(),
         ];

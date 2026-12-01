@@ -1,0 +1,7 @@
+.tabs { display: flex; align-items: flex-end; padding: 16px 48px 0; }
+.tab, .on { padding: 8px 16px 12px; font-size: 15px; line-height: normal; color: #857b7b; white-space: nowrap; }
+.on { position: relative; color: var(--brand); }
+.on::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 2px; background: var(--brand); }
+.tab:hover { color: #292a26; }
+.tab:focus-visible, .on:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.divider { width: 1440px; height: 1px; background: #e0d6c0; }

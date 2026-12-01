@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import s from './AdminHeader.module.css';
 
@@ -37,8 +38,13 @@ export function AdminHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
   const contentRef = useDismiss(menu === 'content', close);
   const accountRef = useDismiss(menu === 'account', close);
   const on = (p: string) => (path.startsWith(p) ? s.active : '');
-  // Số chờ duyệt và số thông báo: Module 2 / thông báo chưa xây — ẩn khi bằng 0.
-  const pending = 0;
+  // Số tài liệu chờ người này duyệt (Module 2). Số thông báo: chưa có module thông báo — ẩn khi bằng 0.
+  const [pending, setPending] = useState(0);
+  useEffect(() => {
+    api<{ meta: { counts_by_type: { all: number } } }>('/mod/queue?page_size=1')
+      .then((r) => setPending(r.meta.counts_by_type.all))
+      .catch(() => setPending(0));
+  }, [path]);
   const notifications = 0;
 
   return (

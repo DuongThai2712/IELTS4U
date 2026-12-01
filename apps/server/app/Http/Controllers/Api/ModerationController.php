@@ -38,7 +38,8 @@ class ModerationController extends Controller
         $page = Input::int($r->query('page'), 1, 1, 100000);
         $size = Input::int($r->query('page_size'), 4, 1, 50);
         $actor = $this->user($r);
-        $scope = fn () => Content::query()->where('status', 'PENDING')->whereIn('author_role', ContentService::reviewableRoles($actor['role']))->where('author_id', '!=', $actor['id']);
+        $scope = fn () => Content::query()->where('status', 'PENDING')->whereIn('author_role', ContentService::reviewableRoles($actor['role']))->where('author_id', '!=', $actor['id'])
+            ->when($actor['role'] !== 'ADMIN', fn ($b) => $b->whereNull('escalated_by'));
         $q = $scope()
             ->when($d['type'] ?? null, fn ($b, $t) => $b->where('type', $t))
             ->when($d['contributor_id'] ?? null, fn ($b, $u) => $b->where('author_id', $u))
@@ -55,7 +56,7 @@ class ModerationController extends Controller
             'data' => $rows->map(fn ($c) => $this->svc->row($c, $users)),
             'meta' => [
                 'page' => $page, 'page_size' => $size, 'total' => $total, 'total_pages' => (int) ceil($total / $size),
-                'counts_by_type' => ['all' => array_sum($byType->all())] + array_fill_keys(ContentService::TYPES, 0) + array_map('intval', $byType->all()),
+                'counts_by_type' => ['all' => array_sum($byType->all())] + array_merge(array_fill_keys(ContentService::TYPES, 0), array_map('intval', $byType->all())),
                 'contributors' => collect($contributors)->map(fn ($u) => ['id' => $u->id, 'name' => $u->display_name ?? $u->full_name])->values(),
             ],
         ]);
@@ -111,6 +112,14 @@ class ModerationController extends Controller
         $this->svc->event($c, $actor['id'], 'STRUCTURE_EDITED');
 
         return response()->json($this->svc->detail($c, true));
+    }
+
+    /** SCR38 · "Gửi Admin duyệt". */
+    public function escalate(Request $r, string $id): JsonResponse
+    {
+        $c = Content::find($id) ?? throw ApiError::notFound();
+
+        return response()->json($this->svc->detail($this->svc->escalate($c, $this->user($r)), true));
     }
 
     /** Cách 2: AI đọc tệp đính kèm rồi phân giải thành đề có cấu trúc. Kết quả luôn phải được người xem lại. */

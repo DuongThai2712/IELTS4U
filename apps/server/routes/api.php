@@ -188,6 +188,7 @@ Route::middleware('auth.api:MODERATOR')->prefix('mod')->group(function () {
         Route::post('contents/{id}/approve', 'approve');
         Route::post('contents/{id}/reject', 'reject');
         Route::put('contents/{id}/structured', 'putStructured');
+        Route::post('contents/{id}/escalate', 'escalate');
         Route::post('contents/{id}/ai-parse', 'aiParse');
         Route::get('contents/{id}/ai-parse', 'aiParseStatus');
         Route::get('library', 'library');

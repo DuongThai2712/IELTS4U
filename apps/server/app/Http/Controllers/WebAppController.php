@@ -20,6 +20,9 @@ class WebAppController extends Controller
         '#^lich-su/ket-qua/[^/]+/[^/]+$#' => 'lich-su/ket-qua/_/_',
         '#^lich-su/ket-qua/[^/]+$#' => 'lich-su/ket-qua/_',
         '#^quan-tri/nguoi-dung/[^/]+$#' => 'quan-tri/nguoi-dung/_',
+        '#^dong-gop/sua/[^/]+$#' => 'dong-gop/sua/_',
+        '#^quan-tri/noi-dung/xem/[^/]+$#' => 'quan-tri/noi-dung/xem/_',
+        '#^quan-tri/noi-dung/soan-de/[^/]+$#' => 'quan-tri/noi-dung/soan-de/_',
     ];
 
     public function __invoke(Request $r): Response
