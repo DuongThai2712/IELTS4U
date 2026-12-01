@@ -11,6 +11,7 @@ Nhánh code: `feature/system-build`, PR [DuongThai2712/IELTS4U#1](https://github
 | `bb010d6` | Khóa học: lịch ôn thẻ 4 mức, phiên âm và từ đồng nghĩa cho thẻ, lọc kỹ năng, ẩn khóa đã gỡ |
 | `4843584` | Web: quản lý khóa học (SCR45, SCR40), học khóa học (SCR35–37), flashcard SCR43, trình phát HLS |
 | `ed6fce1` | Kiểm thử bổ sung; lọc hashtag không phân biệt hoa/thường |
+| `18c8248` | Vòng 23: bỏ mức "Đã thuộc"; ô phiên âm, nghĩa, từ đồng nghĩa luôn hiện |
 
 ## 1. Quyết định của chủ dự án trước khi làm
 
@@ -127,7 +128,7 @@ Admin xuất bản. Sửa khóa đã xuất bản thì tạo bản sửa (`revis
 | Dễ (4) | 4 ngày | khoảng cách × hệ số × 1.3 | +0.15 |
 
 * Hệ số dễ bắt đầu ở 2.5, tối thiểu 1.3.
-* Khoảng cách ≥ 21 ngày thì thẻ là "Đã thuộc".
+* Thẻ chỉ có 2 trạng thái: **Mới** (chưa ôn) và **Đang học** (đã ôn ít nhất một lần). Chủ dự án bỏ mức "Đã thuộc" ở vòng 23.
 * Nút nào cũng hiện trước khoảng cách sẽ áp dụng, ví dụ "1 ngày · phím 3".
 * Space để lật thẻ. "Nghe phát âm" dùng tệp âm thanh nếu có, nếu không thì dùng `speechSynthesis` của trình duyệt.
 
@@ -162,7 +163,9 @@ Các trang có tham số được xuất tĩnh với tham số giữ chỗ `_`. 
 4. Khóa học: soạn, CSV, **phiên âm và từ đồng nghĩa**, **đổi loại bài**, chặn gửi khi thiếu, duyệt và xuất bản, ghi danh, tiến độ, chấm bài tập, lịch ôn Srs, khóa ARCHIVED trả 404.
 5. Video: tải lên từng phần, HLS ký sai trả 403.
 
-## 9. Diễn giải đã áp dụng — cần chủ dự án xác nhận
+## 9. Diễn giải đã áp dụng — chủ dự án đã duyệt (vòng 23)
+
+Chủ dự án đồng ý 15/16 ý. Ý 11 được sửa như ghi bên dưới.
 
 1. **Lý do báo cáo**: MD11 và màn 366:6785 liệt kê lý do khác nhau. Hệ thống dùng hợp các mã: SPAM, HARASSMENT, INAPPROPRIATE, MISINFORMATION, WRONG_ANSWER, COPYRIGHT, HARD_TO_UNDERSTAND, OTHER. Mỗi loại đối tượng chỉ hiện các lý do phù hợp.
 2. **Tab giữa ở Báo cáo vi phạm**: Figma ghi "Nháp". Hệ thống đổi thành "Đã xử lý", vì báo cáo không có trạng thái nháp.
@@ -174,7 +177,7 @@ Các trang có tham số được xuất tĩnh với tham số giữ chỗ `_`. 
 8. **Ô nội dung cho POST và SAMPLE_ANSWER**: thêm ô soạn nội dung vào form đóng góp (SCR29), vì Figma chỉ có tệp đính kèm.
 9. **Hashtag**: tách tự động từ nội dung, không có ô nhập riêng.
 10. **Nút "Kết bạn"** ở SCR42 tạm vô hiệu cho tới Module 6.
-11. **Flashcard**: thêm trường phiên âm và từ đồng nghĩa (SCR43 có hiển thị). Khoảng ôn và ngưỡng "Đã thuộc" ≥ 21 ngày theo mục 6.4.
+11. **Flashcard** (đã sửa theo vòng 23): **không có "Đã thuộc"**. Thẻ có các trường phiên âm, nghĩa (mặt sau), ví dụ và danh sách từ đồng nghĩa. Trong trình soạn, các ô này luôn hiện, không còn ẩn sau nút "+ Phiên âm, đồng nghĩa". Trên Figma, chip "Đã thuộc 7" ở SCR43 đã được xóa.
 12. **MD14**: khóa đã gỡ (ARCHIVED) bị ẩn cả với người đã đăng ký.
 13. **SCR35**: thẻ khóa học rộng 450 px, 2 thẻ mỗi hàng.
 14. **"Xem trước"** trong SCR40 bị vô hiệu cho tới khi khóa được xuất bản.
@@ -190,3 +193,11 @@ Các trang có tham số được xuất tĩnh với tham số giữ chỗ `_`. 
 ```bash
 php artisan queue:work --queue=ai,video,default
 ```
+
+## 11. Vòng 23 — kết quả duyệt
+
+| Việc | Thay đổi |
+|---|---|
+| Bỏ "Đã thuộc" | Backend: bỏ `Srs::MATURE_DAYS` và trạng thái `MASTERED`, `cardState` chỉ trả NEW hoặc LEARNING. Web: bỏ chip ở SCR43. Figma: xóa nút `2011:394` ("Nhãn Đã thuộc 7"). |
+| Trường phiên âm, nghĩa, từ đồng nghĩa | Bảng thẻ trong SCR40 có 2 cột: "Từ · Phiên âm" và "Nghĩa · Ví dụ · Từ đồng nghĩa". Ô nào cũng luôn hiện. Ô từ đồng nghĩa giữ nguyên chuỗi người dùng gõ, kể cả dấu `;`, và chỉ tách thành danh sách khi lưu. Bản trước tách ngay khi gõ nên không gõ được dấu `;`; lỗi này đã được sửa. |
+| SCR43 | Từ đồng nghĩa hiện dạng danh sách như Figma, không có nhãn đứng trước. |
