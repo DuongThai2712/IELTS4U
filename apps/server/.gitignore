@@ -22,3 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Bản xuất tĩnh của apps/web (sinh bởi `pnpm --filter @ielts4u/web build`)
+/public/*
+!/public/index.php
+!/public/.htaccess
+!/public/robots.txt
+!/public/favicon.ico
+/storage/app/files

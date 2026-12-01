@@ -1,16 +1,15 @@
 # Môi trường phát triển. Không dùng mật khẩu này cho production.
 services:
-  postgres:
-    image: postgres:16-alpine
+  mariadb:
+    image: mariadb:10.11
     environment:
-      POSTGRES_USER: ielts4u
-      POSTGRES_PASSWORD: ielts4u_dev
-      POSTGRES_DB: ielts4u
-    ports: ["5432:5432"]
-    volumes: [pg:/var/lib/postgresql/data]
-  redis:
-    image: redis:7-alpine
-    ports: ["6379:6379"]
+      MARIADB_ROOT_PASSWORD: root_dev
+      MARIADB_DATABASE: ielts4u
+      MARIADB_USER: ielts4u
+      MARIADB_PASSWORD: devpass
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["3306:3306"]
+    volumes: [db:/var/lib/mysql]
   minio:
     image: minio/minio:RELEASE.2025-04-22T22-12-26Z
     command: server /data --console-address ":9001"
@@ -23,5 +22,5 @@ services:
     image: axllent/mailpit:v1.21
     ports: ["1025:1025", "8025:8025"]
 volumes:
-  pg: {}
+  db: {}
   minio: {}

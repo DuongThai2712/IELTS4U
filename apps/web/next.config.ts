@@ -1,40 +1,20 @@
 import type { NextConfig } from 'next';
 
-const API_ORIGIN = process.env.API_ORIGIN ?? 'http://localhost:4000';
-
-// CSP: chỉ cho phép tài nguyên cùng nguồn + Cloudflare Turnstile (CAPTCHA).
-const csp = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-src https://challenges.cloudflare.com",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ');
+/*
+ * Giao diện được xuất thành HTML/CSS/JS tĩnh (output: 'export') và do máy chủ PHP (Laravel) phục vụ.
+ * Node.js chỉ dùng để build và chạy máy chủ phát triển — không chạy ở môi trường thật (quy định đồ án).
+ * Header bảo mật (CSP…) do Laravel gắn: apps/server/app/Http/Middleware/SecurityHeaders.php.
+ */
+const API_ORIGIN = process.env.API_ORIGIN ?? 'http://localhost:8000';
+const dev = process.env.NODE_ENV === 'development';
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
   poweredByHeader: false,
-  // API đi qua cùng origin để cookie refresh (SameSite=Strict, Path=/api/v1/auth) hoạt động.
-  async rewrites() {
-    return [{ source: '/api/v1/:path*', destination: `${API_ORIGIN}/api/v1/:path*` }];
-  },
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          { key: 'Content-Security-Policy', value: csp },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Frame-Options', value: 'DENY' },
-        ],
-      },
-    ];
-  },
+  // Chỉ khi `next dev`: chuyển /api/v1 sang Laravel để cookie cùng origin hoạt động.
+  ...(dev ? { async rewrites() { return [{ source: '/api/v1/:path*', destination: `${API_ORIGIN}/api/v1/:path*` }]; } } : {}),
 };
 
 export default nextConfig;

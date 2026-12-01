@@ -30,6 +30,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->prependToGroup('api', RequestGuard::class);
         $middleware->alias(['auth.api' => Authenticate::class]);
+        // Không dùng phiên/cookie phía server của Laravel (xác thực bằng JWT + refresh token riêng):
+        // nhóm "web" chỉ phục vụ giao diện tĩnh.
+        $middleware->web(remove: [
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Lỗi trả về theo định dạng docs/02 mục 1.4; lỗi không lường trước không lộ chi tiết.
