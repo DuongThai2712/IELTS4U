@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\LearningGoal;
 use App\Models\LoginHistory;
 use App\Models\Session;
+use App\Models\Upload;
 use App\Models\User;
 use App\Services\SessionService;
+use App\Services\Social\SocialService;
+use App\Services\StorageService;
+use App\Services\UploadsService;
 use App\Support\ApiError;
 use App\Support\Input;
 use App\Support\Ip;
@@ -35,7 +39,7 @@ class MeController extends Controller
             'display_name' => $u->display_name ?? $u->full_name,
             'birth_date' => Time::date($u->birth_date),
             'bio' => $u->bio,
-            'avatar_url' => $u->avatar_key,
+            'avatar_url' => app(SocialService::class)->avatarUrl($u->avatar_key),
             'role' => $u->role,
             'created_at' => Time::iso($u->created_at),
         ];
@@ -57,6 +61,26 @@ class MeController extends Controller
         $u->update(['display_name' => $d['display_name'], 'birth_date' => $d['birth_date'] ?? null, 'bio' => $d['bio'] ?? null, 'updated_at' => Time::now()]);
 
         return response()->json($this->profile($u));
+    }
+
+    /**
+     * MD06 · Đổi ảnh đại diện: web cắt vùng vuông rồi tải lên (purpose=avatar, ảnh được mã hóa lại ở máy chủ),
+     * sau đó gọi API này với upload_id. Chỉ nhận tệp AVATAR của chính người dùng.
+     */
+    public function putAvatar(Request $r, UploadsService $uploads, StorageService $storage): JsonResponse
+    {
+        $d = Input::validate($r->all(), ['upload_id' => 'required|string|max:26']);
+        $me = User::findOrFail($this->user($r)['id']);
+        $up = $uploads->own($me->id, $d['upload_id'], 'AVATAR');
+        $old = $me->avatar_key;
+        $me->update(['avatar_key' => $up->storage_key, 'updated_at' => Time::now()]);
+        // Ảnh cũ không còn dùng: xóa tệp và bản ghi tải lên.
+        if ($old && $old !== $up->storage_key) {
+            Upload::query()->where(['owner_id' => $me->id, 'storage_key' => $old])->delete();
+            rescue(fn () => $storage->remove($old), report: false);
+        }
+
+        return response()->json($this->profile($me));
     }
 
     private function goal(string $userId): ?array

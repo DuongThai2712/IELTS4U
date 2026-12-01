@@ -7,6 +7,7 @@ import { StateInner } from '@/components/state/StateScreen';
 import { api } from '@/lib/api';
 import { SKILL_ICON, SKILL_LABEL, skillCount, SORTS, SOURCES, splitTitle, STATUSES, type ExamSummary } from '@/lib/exams';
 import s from './page.module.css';
+import { useSearchQueryParam } from '@/lib/searchParam';
 
 /* eslint-disable @next/next/no-img-element */
 type Menu = 'source' | 'status' | 'sort' | null;
@@ -37,6 +38,7 @@ export default function ExamsPage() {
   const [guide, setGuide] = useState(false);
   const [q, setQ] = useState('');
   const [qd, setQd] = useState('');
+  useSearchQueryParam(setQ);
   const [source, setSource] = useState('');
   const [status, setStatus] = useState('');
   const [sort, setSort] = useState('newest');

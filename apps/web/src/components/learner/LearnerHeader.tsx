@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { LearnerSearch } from '@/components/search/LearnerSearch';
 import { useAuth } from '@/lib/auth';
 import { useRealtime } from '@/lib/realtime';
 import s from './LearnerHeader.module.css';
@@ -25,6 +26,8 @@ export function LearnerHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
   const { me } = useAuth();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const [searching, setSearching] = useState(false);
+  const closeSearch = useCallback(() => setSearching(false), []);
 
   useEffect(() => {
     if (!open) return;
@@ -59,10 +62,13 @@ export function LearnerHeader({ onOpenLogout }: { onOpenLogout: () => void }) {
           </Link>
         ))}
       </nav>
-      <Link href="/tim-kiem" className={s.search} aria-label="Tìm kiếm">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/figma/icon-search.svg" alt="" width={48} height={48} />
-      </Link>
+      <div className={s.searchWrap}>
+        <button type="button" className={s.search} aria-label="Tìm kiếm" aria-haspopup="dialog" aria-expanded={searching} onClick={() => setSearching((x) => !x)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/figma/icon-search.svg" alt="" width={48} height={48} />
+        </button>
+        {searching && <LearnerSearch onClose={closeSearch} />}
+      </div>
       <Link href="/tin-nhan" className={s.chat} aria-label={`Tin nhắn${unreadMessages ? ` (${unreadMessages} chưa đọc)` : ''}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/figma/icon-chat.svg" alt="" width={28} height={28} />

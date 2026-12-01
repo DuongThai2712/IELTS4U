@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\ModerationController;
 use App\Http\Controllers\Api\NotificationsController;
 use App\Http\Controllers\Api\PostsController;
 use App\Http\Controllers\Api\RealtimeController;
+use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\ReportsController;
 use App\Http\Controllers\Api\UploadsController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,7 @@ Route::middleware('auth.api')->group(function () {
     Route::prefix('me')->controller(MeController::class)->group(function () {
         Route::get('/', 'show');
         Route::patch('/', 'update');
+        Route::put('avatar', 'putAvatar');
         Route::get('goals', 'goals');
         Route::put('goals', 'putGoals');
         Route::get('sessions', 'sessions');
@@ -134,6 +136,9 @@ Route::middleware('auth.api')->group(function () {
         Route::get('courses/{id}/reviews', 'reviews');
         Route::put('courses/{id}/reviews/me', 'putReview');
     });
+
+    // DD11 · Tìm kiếm chung (header người học).
+    Route::get('search', [SearchController::class, 'search']);
 
     // ── Module 6: bạn bè, lời mời, nhắn tin, thông báo, realtime ──
     Route::controller(FriendsController::class)->group(function () {

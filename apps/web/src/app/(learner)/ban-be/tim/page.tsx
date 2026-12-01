@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { showActionError } from '@/components/GlobalToasts';
 import { Avatar, ConfirmDialog, FriendMenu, FriendsShell, useToast, type Relation, type UserCard } from '@/components/m6/Social';
 import { api, ApiError } from '@/lib/api';
+import { useSearchQueryParam } from '@/lib/searchParam';
 import s from './page.module.css';
 
 interface Found extends UserCard { relation: Relation; request_id: string | null; target_band: string | null }
@@ -25,9 +26,8 @@ export default function FindFriends() {
     api<{ meta: { friends: number; requests: number } }>('/friends?page_size=1').then((r) => setCounts({ friends: r.meta.friends, requests: r.meta.requests })).catch(() => {});
   }, []);
 
-  const search = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    const term = q.trim();
+  const find = async (raw: string) => {
+    const term = raw.trim();
     if (term.length < 2) return setErr('Nhập ít nhất 2 ký tự');
     setErr('');
     try {
@@ -36,6 +36,12 @@ export default function FindFriends() {
       setErr(x instanceof ApiError ? x.message : 'Không tìm được. Vui lòng thử lại.');
     }
   };
+  const search = (e: React.FormEvent) => {
+    e.preventDefault();
+    void find(q);
+  };
+  // "Xem thêm ›" ở DD11 mở màn này với ?q=... và tìm ngay.
+  useSearchQueryParam((v) => (setQ(v), void find(v)));
   const patch = (id: string, p: Partial<Found>) => setRows((r) => r?.map((x) => (x.id === id ? { ...x, ...p } : x)) ?? null);
   const run = async (u: Found, fn: () => Promise<void>) => {
     setBusy(u.id);

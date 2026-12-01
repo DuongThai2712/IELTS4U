@@ -1,0 +1,22 @@
+/* MD06 · Cắt ảnh đại diện (133:1234): khung 1440×1157 nền #efe2cf, phủ toàn màn hình. */
+.page { position: fixed; inset: 0; z-index: 200; background: #efe2cf; overflow: auto; }
+.stage { position: relative; width: 1440px; height: 1157px; margin: 0 auto; }
+.close { position: absolute; left: 1279px; top: 108px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
+.close:focus-visible, .cancel:focus-visible, .box:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.title { position: absolute; left: 152px; top: 154px; margin: 0; font-weight: 600; font-size: 32px; line-height: normal; color: #000; }
+.box { position: absolute; left: 470px; top: 240px; width: 500px; height: 500px; border: 1px dashed #000; background: #efe2cf; overflow: hidden; touch-action: none; }
+.img { position: absolute; max-width: none; cursor: grab; user-select: none; }
+.img:active { cursor: grabbing; }
+.hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 18px; color: #000; }
+.zoom { position: absolute; left: 470px; top: 763px; width: 500px; height: 23px; margin: 0; appearance: none; background: #efe2cf; border: 1px solid #000; border-radius: 5px; cursor: pointer; }
+.zoom::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #c47f2c; border: 0; }
+.zoom::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #c47f2c; border: 0; }
+.zoom:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.zoomLabel { position: absolute; left: 603px; top: 809px; margin: 0; font-weight: 500; font-size: 18px; line-height: normal; color: #000; white-space: nowrap; }
+.preview { position: absolute; left: 245px; top: 869px; width: 100px; height: 100px; border-radius: 50%; background: #d9d9d9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 300; font-size: 14px; color: #000; }
+.preview img { position: absolute; max-width: none; }
+.warn { position: absolute; left: 405px; top: 902px; margin: 0; padding: 5px; display: flex; gap: 20px; align-items: center; font-weight: 300; font-size: 16px; line-height: normal; color: #000; white-space: nowrap; }
+.error { color: #b42318; }
+.cancel { position: absolute; left: 837px; top: 993px; width: 156px; height: 44px; border: 1px solid #c47f2c; border-radius: 11px; background: #efe2cf; font-family: inherit; font-weight: 500; font-size: 14px; color: #c47f2c; cursor: pointer; }
+.cancel:hover { background: #f5e9d7; }
+.ok { position: absolute; left: 1041px; top: 993px; }

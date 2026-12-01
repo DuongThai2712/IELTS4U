@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Services\Social\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\Authenticate;
 use App\Models\Comment;
+use App\Models\Content;
+use App\Models\LearningGoal;
 use App\Models\Like;
 use App\Models\Post;
 use App\Models\Upload;
 use App\Services\Content\ContentService;
 use App\Services\RateLimitService;
+use App\Services\Social\NotificationService;
+use App\Services\Social\SocialService;
 use App\Services\StorageService;
 use App\Services\UploadsService;
 use App\Support\ApiError;
@@ -52,7 +55,7 @@ class PostsController extends Controller
 
         return [
             'id' => $p->id, 'category' => $p->category, 'title' => $p->title, 'excerpt' => mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags($p->body_html))), 0, 200),
-            'cover_url' => $this->cover($p->cover_upload_id), 'pinned' => $p->pinned, 'author' => $a ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => $a->avatar_key, 'role' => $a->role] : null,
+            'cover_url' => $this->cover($p->cover_upload_id), 'pinned' => $p->pinned, 'author' => $a ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => app(SocialService::class)->avatarUrl($a->avatar_key), 'role' => $a->role] : null,
             'hashtags' => $p->hashtags ?? [], 'publish_at' => Time::iso($p->publish_at), 'like_count' => $p->like_count, 'comment_count' => $p->comment_count, 'view_count' => $p->view_count, 'liked' => isset($liked[$p->id]),
         ];
     }
@@ -98,8 +101,8 @@ class PostsController extends Controller
         return response()->json($this->card($p, $users, $liked) + [
             'body_html' => $p->body_html, 'status' => $p->status, 'comments_locked' => $p->comments_locked, 'reading_minutes' => max(1, (int) ceil($words / 200)),
             'author_stats' => $author ? [
-                'contributions' => \App\Models\Content::query()->where('author_id', $author->id)->where('status', 'APPROVED')->count(),
-                'target_band' => \App\Models\LearningGoal::query()->where('user_id', $author->id)->value('target_band'),
+                'contributions' => Content::query()->where('author_id', $author->id)->where('status', 'APPROVED')->count(),
+                'target_band' => LearningGoal::query()->where('user_id', $author->id)->value('target_band'),
             ] : null,
             'related' => $related->map(fn ($x) => ['id' => $x->id, 'title' => $x->title, 'category' => $x->category])->values(),
         ]);
@@ -129,7 +132,7 @@ class PostsController extends Controller
 
         return [
             'id' => $c->id, 'parent_id' => $c->parent_id, 'body' => $deleted ? null : $c->body, 'deleted' => $deleted, 'edited' => (bool) $c->edited_at,
-            'author' => $a && ! $deleted ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => $a->avatar_key, 'role' => $a->role] : null,
+            'author' => $a && ! $deleted ? ['id' => $a->id, 'name' => $a->display_name ?? $a->full_name, 'avatar_url' => app(SocialService::class)->avatarUrl($a->avatar_key), 'role' => $a->role] : null,
             'like_count' => $c->like_count, 'reply_count' => $c->reply_count, 'liked' => isset($liked[$c->id]), 'created_at' => Time::iso($c->created_at),
         ];
     }

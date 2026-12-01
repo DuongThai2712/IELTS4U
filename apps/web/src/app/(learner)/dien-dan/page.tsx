@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { CATEGORY_LABEL, initials, STATUS_LABEL, type ContentRow, type PostCard, type PostCategory } from '@/lib/content';
 import { relTime, ROLE_LABEL } from '@/lib/roles';
 import s from './page.module.css';
+import { useSearchQueryParam } from '@/lib/searchParam';
 
 /* eslint-disable @next/next/no-img-element */
 interface Resp { data: (PostCard & { hashtags: string[] })[]; meta: { page: number; total_pages: number } }
@@ -20,6 +21,7 @@ export default function ForumPage() {
   const [tag, setTag] = useState('');
   const [q, setQ] = useState('');
   const [query, setQuery] = useState('');
+  useSearchQueryParam((v) => (setQ(v), setPage(1)));
   const [page, setPage] = useState(1);
   const [res, setRes] = useState<Resp | null>(null);
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');

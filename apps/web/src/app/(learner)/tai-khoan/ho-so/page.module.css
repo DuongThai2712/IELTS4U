@@ -1,9 +1,15 @@
 /* SCR09 Hồ sơ (133:856): avatar 200px ở (178,330), form x=549 rộng 637. */
 .grid { position: relative; height: 790px; }
-.avatar { position: absolute; left: 66px; top: 25px; width: 200px; height: 200px; border-radius: 50%; background: #d9d9d9; overflow: hidden; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar { position: absolute; left: 66px; top: 25px; width: 200px; height: 200px; padding: 0; border: 0; border-radius: 50%; background: #d9d9d9; overflow: hidden; cursor: pointer; }
+.avatar > img:first-child:not(.camera) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 133:1181: máy ảnh 80px ở giữa ảnh khi rê chuột. */
+.camera { position: absolute; left: 60px; top: 70px; opacity: 0; transition: opacity 0.15s; }
+.avatar:hover .camera, .avatar:focus-visible .camera { opacity: 1; }
+.avatar:hover > img:not(.camera) { filter: brightness(0.75); }
+.avatar:focus-visible, .change:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.avatarErr { position: absolute; left: 40px; top: 325px; width: 260px; text-align: center; }
 .change { position: absolute; left: 89px; top: 258px; width: 154px; height: 57px; border: 1px solid #b97820; border-radius: 12px; background: var(--cream); color: #b97820; font-weight: 600; font-size: 20px; cursor: pointer; font-family: inherit; }
-.change:disabled { cursor: not-allowed; opacity: 0.6; }
+.change:hover { background: #f5e9d7; }
 .form { position: absolute; left: 437px; top: 59px; width: 637px; }
 .label { display: block; font-weight: 600; font-size: 20px; line-height: normal; margin-bottom: 18px; }
 .group + .group { margin-top: 33px; }

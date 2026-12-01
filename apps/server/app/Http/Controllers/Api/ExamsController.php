@@ -22,7 +22,7 @@ class ExamsController extends Controller
     public function __construct(private ResultsService $results) {}
 
     /** Kỹ năng của đề: thời lượng, các part, số câu. */
-    private function skills(array $examIds): array
+    public function skills(array $examIds): array
     {
         $rows = DB::table('exam_sections as s')->join('exam_parts as p', 'p.section_id', '=', 's.id')
             ->leftJoin('question_groups as g', 'g.part_id', '=', 'p.id')->leftJoin('questions as q', 'q.group_id', '=', 'g.id')

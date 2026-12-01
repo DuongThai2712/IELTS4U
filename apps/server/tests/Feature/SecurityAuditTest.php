@@ -88,4 +88,34 @@ class SecurityAuditTest extends TestCase
         $r = $this->api('GET', '/realtime/config');
         $this->assertSame('nosniff', $r->headers->get('X-Content-Type-Options'));
     }
+
+    public function test_anh_dai_dien_md06_va_tim_kiem_chung_dd11(): void
+    {
+        $a = $this->as('Ảnh Đại Diện');
+        $b = $this->as('Người Khác');
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $up = fn ($t, $purpose = 'avatar') => $this->call('POST', '/api/v1/uploads', ['purpose' => $purpose], [], ['file' => UploadedFile::fake()->createWithContent('a.png', $png)], ['REMOTE_ADDR' => '10.9.9.9', 'HTTP_AUTHORIZATION' => "Bearer $t", 'HTTP_ACCEPT' => 'application/json'])->json('upload_id');
+
+        // Không dùng được tệp của người khác hoặc tệp sai mục đích.
+        $this->assertSame(400, $this->api('PUT', '/me/avatar', ['token' => $a['token'], 'body' => ['upload_id' => $up($b['token'])]])->status());
+        $this->assertSame(400, $this->api('PUT', '/me/avatar', ['token' => $a['token'], 'body' => ['upload_id' => $up($a['token'], 'handwriting')]])->status());
+        $first = $up($a['token']);
+        $r = $this->api('PUT', '/me/avatar', ['token' => $a['token'], 'body' => ['upload_id' => $first]])->assertOk();
+        $this->assertStringStartsWith('/api/v1/files/raw?', $r->json('avatar_url'));
+        $this->assertStringStartsWith('/api/v1/files/raw?', $this->api('GET', '/me', ['token' => $a['token']])->json('avatar_url'));
+        // Đổi ảnh lần hai: bản ghi ảnh cũ bị xóa.
+        $this->api('PUT', '/me/avatar', ['token' => $a['token'], 'body' => ['upload_id' => $up($a['token'])]])->assertOk();
+        $this->assertSame(0, DB::table('uploads')->where('id', $first)->count());
+
+        // DD11: đủ 4 nhóm, không trả email, chỉ nội dung đã xuất bản; tối thiểu 2 ký tự.
+        $this->assertSame(400, $this->api('GET', '/search?q=a', ['token' => $b['token']])->status());
+        $s = $this->api('GET', '/search?q='.urlencode('Ảnh Đại'), ['token' => $b['token']])->assertOk();
+        $this->assertSame(['EXAM', 'COURSE', 'POST', 'USER'], array_keys($s->json()));
+        $this->assertSame($a['id'], $s->json('USER.0.id'));
+        $this->assertSame('NONE', $s->json('USER.0.relation'));
+        $this->assertNull($s->json('USER.0.streak_days'));
+        $this->assertArrayNotHasKey('email', $s->json('USER.0'));
+        $this->assertCount(0, $this->api('GET', '/search?q='.urlencode(substr($a['email'], 0, 6)), ['token' => $b['token']])->json('USER'));
+        $this->assertCount(1, $this->api('GET', '/search?q='.urlencode($a['email']), ['token' => $b['token']])->json('USER'));
+    }
 }

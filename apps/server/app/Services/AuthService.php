@@ -249,7 +249,7 @@ class AuthService
         return [$refreshToken, [
             'access_token' => $access,
             'expires_in' => TokenService::ACCESS_TTL_SECONDS,
-            'user' => ['id' => $user->id, 'full_name' => $user->full_name, 'role' => $user->role, 'avatar_url' => $user->avatar_key, 'onboarding_goal_set' => LearningGoal::query()->where('user_id', $user->id)->exists()],
+            'user' => ['id' => $user->id, 'full_name' => $user->full_name, 'role' => $user->role, 'avatar_url' => app(\App\Services\Social\SocialService::class)->avatarUrl($user->avatar_key), 'onboarding_goal_set' => LearningGoal::query()->where('user_id', $user->id)->exists()],
             'replaced_session' => $replaced ? ['device' => $replaced->device_name, 'last_active_at' => Time::iso($replaced->last_active_at)] : null,
         ]];
     }

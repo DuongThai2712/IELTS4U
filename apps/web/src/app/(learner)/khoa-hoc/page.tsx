@@ -5,6 +5,7 @@ import { StateInner } from '@/components/state/StateScreen';
 import { api } from '@/lib/api';
 import { compact, durationText, type CourseCard, type SkillCode } from '@/lib/content';
 import s from './page.module.css';
+import { useSearchQueryParam } from '@/lib/searchParam';
 
 /* eslint-disable @next/next/no-img-element */
 type Card = CourseCard & { enrolled: boolean; progress: { percent: number } | null };
@@ -16,6 +17,7 @@ export default function CoursesPage() {
   const [skill, setSkill] = useState<'' | SkillCode>('');
   const [q, setQ] = useState('');
   const [query, setQuery] = useState('');
+  useSearchQueryParam((v) => (setQ(v), setPage(1)));
   const [page, setPage] = useState(1);
   const [res, setRes] = useState<Resp | null>(null);
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');

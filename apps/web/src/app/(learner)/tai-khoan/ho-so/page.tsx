@@ -1,6 +1,7 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccountShell, Notice, useDirtyGuard } from '@/components/account/AccountShell';
+import { AvatarCropper, avatarFileError } from '@/components/account/AvatarCropper';
 import { Button } from '@/components/Button';
 import { api, ApiError } from '@/lib/api';
 import { useAuth, type Me } from '@/lib/auth';
@@ -16,6 +17,9 @@ function ProfileForm({ onResult }: { onResult: (r: 'ok' | 'error' | null) => voi
   const [v, setV] = useState(() => initial(me!));
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const [crop, setCrop] = useState<File | null>(null);
+  const [avatarErr, setAvatarErr] = useState<string | null>(null);
   const base = initial(me!);
   const dirty = v.name !== base.name || v.birth !== base.birth || v.bio !== base.bio;
 
@@ -49,14 +53,26 @@ function ProfileForm({ onResult }: { onResult: (r: 'ok' | 'error' | null) => voi
 
   return (
     <div className={s.grid}>
-      <div className={s.avatar}>
+      {/* Rê chuột lên ảnh hiện biểu tượng máy ảnh (133:1181); bấm ảnh hoặc "Đổi ảnh" để chọn tệp rồi mở MD06. */}
+      <button type="button" className={s.avatar} onClick={() => picker.current?.click()} aria-label="Đổi ảnh đại diện">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {me?.avatar_url && <img src={me.avatar_url} alt="Ảnh đại diện" />}
-      </div>
-      {/* Đổi ảnh (MD06 cắt ảnh) cần luồng tải tệp — làm cùng module tải tệp ở giai đoạn 2. */}
-      <button type="button" className={s.change} disabled title="Sẽ có ở giai đoạn 2">
+        {me?.avatar_url && <img src={me.avatar_url} alt="" />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/figma/md06/camera.svg" alt="" width={80} height={60} className={s.camera} />
+      </button>
+      <button type="button" className={s.change} onClick={() => picker.current?.click()}>
         Đổi ảnh
       </button>
+      <input ref={picker} type="file" accept="image/jpeg,image/png" hidden onChange={(e) => {
+        const f = e.target.files?.[0];
+        e.target.value = '';
+        if (!f) return;
+        const bad = avatarFileError(f);
+        setAvatarErr(bad);
+        if (!bad) setCrop(f);
+      }} />
+      {avatarErr && <p className={`${s.err} ${s.avatarErr}`} role="alert">{avatarErr}</p>}
+      {crop && <AvatarCropper file={crop} onClose={() => setCrop(null)} onSaved={() => (setCrop(null), void reload(), onResult('ok'))} />}
       <form className={s.form} onSubmit={(e) => (e.preventDefault(), dirty && save())} noValidate>
         <div className={s.group}>
           <label className={s.label} htmlFor="pf-name">Họ tên hiển thị</label>
@@ -90,7 +106,7 @@ function ProfileForm({ onResult }: { onResult: (r: 'ok' | 'error' | null) => voi
   );
 }
 
-/** SCR09 Hồ sơ (133:856 · 133:1311 lưu thành công · 133:1373 lỗi khi lưu · MD05). */
+/** SCR09 Hồ sơ (133:856 · 133:1181 rê chuột lên ảnh · 133:1311 lưu thành công · 133:1373 lỗi khi lưu · MD05 · MD06 cắt ảnh). */
 export default function ProfilePage() {
   const [result, setResult] = useState<'ok' | 'error' | null>(null);
   useEffect(() => {
