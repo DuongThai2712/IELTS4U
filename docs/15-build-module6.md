@@ -2,7 +2,7 @@
 
 Nhánh code: `feature/system-build`, PR [DuongThai2712/IELTS4U#1](https://github.com/DuongThai2712/IELTS4U/pull/1). Tài liệu này tiếp nối [`14-build-module5.md`](14-build-module5.md).
 
-> Trạng thái: **hoàn thành, chờ chủ dự án duyệt**. Commit backend `517fdc4`, web `62a7c18`.
+> Trạng thái: **hoàn thành, chủ dự án đã duyệt (vòng 26)**. Commit backend `517fdc4`, web `62a7c18`.
 
 ## 1. Quyết định của chủ dự án (vòng 25, đồng ý cả 12 đề xuất)
 
@@ -176,7 +176,7 @@ Thành phần dùng chung trong `components/m6/Social.tsx`: `Avatar` (vòng trò
 
 Toàn bộ bộ test: **45 bài, 946 khẳng định, đều đạt**. Web: `tsc` không lỗi, `eslint` không lỗi, build tĩnh thành công. Đã chụp kiểm tra SCR-16 (kèm menu ⋯), SCR-17 (có kết quả), SCR-18, SCR-19, SCR-20 (gửi tin có emoji) và màn Thông báo.
 
-## 10. Diễn giải khi Figma không nói rõ (cần chủ dự án xác nhận)
+## 10. Diễn giải khi Figma không nói rõ (chủ dự án đã đồng ý toàn bộ — vòng 26)
 
 1. MD-08 có hai nút "Gửi lại" và "Thu hồi": "Gửi lại" được hiểu là **giữ lời mời** (đóng hộp thoại, không làm gì).
 2. Kiểu thẻ "đang chọn" (cao 110, nền #fff8ec, viền cam) ở màn Thông báo được dùng khi **rê chuột / focus**; thông báo chưa đọc thể hiện bằng chấm cam và chữ đậm hơn.
