@@ -1,0 +1,25 @@
+.dlg { width: 760px; padding: 32px 40px; background: #f7f0df; border: 1px solid rgba(0, 0, 0, 0.97); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.dlg h2 { margin: 0 0 4px; font-weight: 600; font-size: 28px; color: #000; }
+.field { flex: 1; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #292a26; }
+.field i { font-style: normal; color: #ea0808; }
+.field em { font-style: normal; font-weight: 400; font-size: 13px; color: #b91c1c; }
+.field input, .field select, .field textarea { padding: 10px 12px; background: #fff; border: 1px solid #dadad7; border-radius: 8px; font-weight: 400; font-size: 15px; color: #292a26; outline: 0; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand); }
+.field textarea { height: 220px; resize: vertical; }
+.row { display: flex; gap: 16px; }
+.file { display: flex; flex-direction: column; gap: 4px; }
+.file input { padding: 7px 8px; font-size: 13px; }
+.file b { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 13px; color: #555; }
+.file b button { padding: 0 4px; border: 0; background: none; font-size: 16px; color: #b91c1c; cursor: pointer; }
+.opts { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 14px; color: #292a26; }
+.opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.opts input[type='radio'], .opts input[type='checkbox'] { accent-color: var(--brand); width: 16px; height: 16px; }
+.opts input[type='datetime-local'] { padding: 4px 8px; border: 1px solid #dadad7; border-radius: 6px; font-size: 13px; }
+.pin { margin-left: auto; }
+.err { margin: 0; font-size: 13px; color: #b91c1c; }
+.actions { display: flex; gap: 16px; justify-content: flex-end; margin-top: 6px; }
+.cancel, .save { width: 156px; height: 44px; border-radius: 11px; font-weight: 500; font-size: 14px; cursor: pointer; }
+.cancel { background: #fff; border: 1px solid #d6c4a8; color: var(--brand); }
+.save { background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; }
+.save:disabled { opacity: 0.5; cursor: default; }
+.cancel:focus-visible, .save:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

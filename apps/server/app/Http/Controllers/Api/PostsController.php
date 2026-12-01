@@ -317,7 +317,7 @@ class PostsController extends Controller
         }
         if (isset($d['publish'])) {
             $f['status'] = $d['publish'] ? 'PUBLISHED' : 'DRAFT';
-            if ($d['publish'] && empty($f['publish_at']) && ! $p->publish_at) {
+            if ($d['publish'] && empty($f['publish_at']) && (array_key_exists('publish_at', $f) || ! $p->publish_at || $p->status === 'DRAFT')) {
                 $f['publish_at'] = Time::now();
             }
         }

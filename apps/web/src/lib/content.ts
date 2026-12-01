@@ -64,3 +64,37 @@ export const fileSize = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(
 
 /** Đường dẫn chỉnh sửa: khóa học mở trình soạn khóa học, còn lại mở SCR30. */
 export const editHref = (r: Pick<ContentRow, 'id' | 'type' | 'course_id'>) => (r.type === 'COURSE' && r.course_id ? `/dong-gop/khoa-hoc/${r.course_id}/` : `/dong-gop/sua/${r.id}/`);
+
+// ───── Bài đăng / diễn đàn ─────
+export type PostCategory = 'ANNOUNCEMENT' | 'TIP' | 'NEWS' | 'DISCUSSION';
+export type PostStatus = 'DRAFT' | 'SCHEDULED' | 'PUBLISHED' | 'REMOVED';
+/** Loại bài đăng (364:6249): Thông báo · Mẹo học · Tin tức; "Thảo luận" là bài của Contributor qua luồng đóng góp. */
+export const CATEGORY_LABEL: Record<PostCategory, string> = { ANNOUNCEMENT: 'Thông báo', TIP: 'Mẹo học', NEWS: 'Tin tức', DISCUSSION: 'Thảo luận' };
+export const POST_STATUS_LABEL: Record<PostStatus, string> = { DRAFT: 'Nháp', SCHEDULED: 'Đã lên lịch', PUBLISHED: 'Đang hiển thị', REMOVED: 'Đã gỡ' };
+export interface PostCard {
+  id: string;
+  category: PostCategory;
+  title: string;
+  excerpt: string;
+  cover_url: string | null;
+  pinned: boolean;
+  author: { id: string; name: string; avatar_url: string | null; role: string } | null;
+  publish_at: string | null;
+  like_count: number;
+  comment_count: number;
+  view_count: number;
+  liked: boolean;
+}
+
+// ───── Báo cáo vi phạm ─────
+export type ReportTarget = 'CONTENT' | 'POST' | 'COMMENT' | 'USER' | 'MESSAGE';
+/** Lý do báo cáo (MD11 2029:1736, 366:6785) — khớp ReportsController::REASONS. */
+export const REPORT_REASONS: [string, string][] = [
+  ['WRONG_ANSWER', 'Sai đáp án'],
+  ['COPYRIGHT', 'Vi phạm bản quyền'],
+  ['SPAM_HARASSMENT', 'Spam, quấy rối'],
+  ['HARD_TO_UNDERSTAND', 'Nội dung khó hiểu'],
+  ['OTHER', 'Lý do khác'],
+];
+export const reportReason = (code: string | null) => REPORT_REASONS.find(([k]) => k === code)?.[1] ?? '';
+export const TARGET_LABEL: Record<ReportTarget, string> = { CONTENT: 'Nội dung', POST: 'Bài đăng', COMMENT: 'Bình luận', USER: 'Người dùng', MESSAGE: 'Tin nhắn' };

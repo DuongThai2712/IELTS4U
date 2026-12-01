@@ -10,6 +10,7 @@ import { StateInner } from '@/components/state/StateScreen';
 import { Toast } from '@/components/Toast';
 import { api, ApiError } from '@/lib/api';
 import { editHref, STATUS_LABEL, TYPE_LABEL, vnDay, vnNum, type ContentRow, type ContentStatus, type ContentType } from '@/lib/content';
+import f from '@/components/m2/Filters.module.css';
 import s from './page.module.css';
 
 /* eslint-disable @next/next/no-img-element */
@@ -170,17 +171,17 @@ export default function ContributionsPage() {
         ))}
       </div>
 
-      <div className={s.filters}>
-        <label className={s.searchCol}>
+      <div className={f.filters}>
+        <label className={f.searchCol}>
           <span>Tìm kiếm</span>
-          <span className={s.searchBox}>
+          <span className={f.searchBox}>
             <img src="/figma/m2/c-search.svg" alt="" width={21} height={21} />
             <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Tìm theo tiêu đề..." maxLength={100} />
           </span>
         </label>
-        <label className={s.selCol}>
+        <label className={f.selCol}>
           <span>Loại tài liệu</span>
-          <span className={s.select}>
+          <span className={f.select}>
             <select value={type} onChange={(e) => { setType(e.target.value as ContentType | ''); setPage(1); }}>
               <option value="">Tất cả loại</option>
               {(Object.keys(TYPE_LABEL) as ContentType[]).map((k) => <option key={k} value={k}>{TYPE_LABEL[k]}</option>)}
@@ -188,17 +189,17 @@ export default function ContributionsPage() {
             <img src="/figma/m2/c-chev.svg" alt="" width={14} height={14} />
           </span>
         </label>
-        <label className={s.selCol}>
+        <label className={f.selCol}>
           <span>Sắp xếp</span>
-          <span className={s.select}>
+          <span className={f.select}>
             <select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }}>
               {SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select>
             <img src="/figma/m2/c-chev.svg" alt="" width={14} height={14} />
           </span>
         </label>
-        <span className={s.gap} />
-        <button type="button" className={s.reset} onClick={reset}>
+        <span className={f.gap} />
+        <button type="button" className={f.reset} onClick={reset}>
           <img src="/figma/m2/c-reset.svg" alt="" width={16} height={16} />Đặt lại
         </button>
       </div>

@@ -1,0 +1,49 @@
+/* Nội dung · Bài đăng (364:6249). */
+.body { padding-bottom: 40px; }
+.crumb { display: flex; gap: 6px; padding: 16px 48px 0; font-size: 13px; line-height: normal; color: #857b7b; }
+.titleRow { padding: 8px 48px 0; height: 69px; }
+.title { margin: 0; font-weight: 700; font-size: 28px; line-height: normal; color: #1a1a1a; }
+.desc { margin: 12px 0 0; font-weight: 300; font-size: 10px; line-height: normal; color: #1a1a1a; }
+.tabsRow { position: relative; }
+.compose { position: absolute; left: 1328px; top: 16px; width: 137px; height: 40px; display: flex; align-items: center; gap: 3px; padding: 0 0 0 2px; background: var(--brand); border: 0; border-radius: 5px; font-weight: 600; font-size: 15px; line-height: normal; color: #000; cursor: pointer; white-space: nowrap; }
+.compose:hover { background: var(--brand-hover); }
+.stats { display: flex; padding: 0 30px; }
+.stat, .statOn { position: relative; width: 270px; height: 64px; border: 0; border-right: 1px solid #f2c282; background: #fff; text-align: left; cursor: pointer; line-height: 1.3; white-space: nowrap; }
+.stat:last-child, .statOn:last-child { border-right: 0; }
+.statOn { background: rgba(196, 127, 44, 0.7); }
+.stat span, .statOn span { position: absolute; left: 20px; top: 18px; font-weight: 300; font-size: 25px; color: #000; }
+.statOn span { left: 33px; top: 16px; font-weight: 600; }
+.stat b, .statOn b { position: absolute; right: 30px; top: 12px; font-weight: 300; font-size: 40px; color: var(--brand); }
+.statOn b { font-weight: 600; color: #fff; right: 23px; }
+.filters { padding-left: 30px; padding-right: 30px; }
+.table { min-height: 562px; padding: 16px 48px 0; background: #fff; }
+.table h2 { height: 52px; margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3; color: #000; }
+.thead { display: flex; padding: 10px 16px; background: #f0e8d6; border-radius: 8px 8px 0 0; font-weight: 600; font-size: 13px; line-height: normal; color: #555; }
+.hTitle { width: 292px; }
+.hType { width: 215px; }
+.hAuthor { width: 207px; }
+.hTime { width: 161px; }
+.row { position: relative; width: 1426px; height: 44px; border-bottom: 1px solid #f1e7d5; font-size: 13px; line-height: 1.3; color: #292a26; }
+.rTitle { position: absolute; left: 12px; top: 13px; width: 262px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cat { position: absolute; left: 285px; top: 12px; width: 81px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-style: normal; font-weight: 300; font-size: 13px; color: #000; }
+.cANNOUNCEMENT { background: rgba(225, 177, 110, 0.57); }
+.cTIP { background: rgba(208, 225, 110, 0.57); }
+.cNEWS { background: rgba(225, 110, 112, 0.57); }
+.cDISCUSSION { background: rgba(110, 170, 225, 0.4); }
+.rAuthor { position: absolute; left: 484px; top: 13px; width: 150px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rTime { position: absolute; left: 705px; top: 13px; width: 125px; text-align: center; color: #000; white-space: nowrap; }
+.st { position: absolute; left: 873px; top: 8px; width: 108px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: 500; font-size: 13px; color: #000; }
+.sDRAFT { background: #9e9e9e; }
+.sSCHEDULED { background: #f0d3ab; }
+.sPUBLISHED { background: #b3d0b2; }
+.sREMOVED { background: #dde1e2; color: #555; }
+.edit { position: absolute; left: 1257px; top: 11px; padding: 5px 12px; background: #fff3cd; border: 1px solid #e8dfc8; border-radius: 6px; font-weight: 500; font-size: 12px; line-height: normal; color: var(--brand); cursor: pointer; }
+.moreWrap { position: absolute; left: 1327px; top: 11px; }
+.more { width: 55px; height: 25px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: 1px solid #d9ae79; border-radius: 10px; cursor: pointer; }
+.menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 200px; padding: 6px; background: #fff; border: 1px solid #e0d6c0; border-radius: 10px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.08)); display: flex; flex-direction: column; }
+.menu button, .menu a { width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 14px; color: #292a26; cursor: pointer; }
+.menu button:hover, .menu a:hover { background: #f7f0df; }
+.menu .danger { color: #b91c1c; }
+.empty { margin: 0; padding: 60px 0; text-align: center; font-size: 14px; color: #8a8980; }
+.pager { padding: 16px 48px; }
+.compose:focus-visible, .stat:focus-visible, .statOn:focus-visible, .edit:focus-visible, .more:focus-visible, .menu button:focus-visible, .menu a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
