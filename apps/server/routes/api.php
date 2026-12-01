@@ -13,10 +13,14 @@ use App\Http\Controllers\Api\ContributionsController;
 use App\Http\Controllers\Api\CoursesAdminController;
 use App\Http\Controllers\Api\CoursesController;
 use App\Http\Controllers\Api\ExamsController;
+use App\Http\Controllers\Api\FriendsController;
 use App\Http\Controllers\Api\MeAttemptsController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\MessagesController;
 use App\Http\Controllers\Api\ModerationController;
+use App\Http\Controllers\Api\NotificationsController;
 use App\Http\Controllers\Api\PostsController;
+use App\Http\Controllers\Api\RealtimeController;
 use App\Http\Controllers\Api\ReportsController;
 use App\Http\Controllers\Api\UploadsController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +46,8 @@ Route::prefix('auth')->controller(AuthController::class)->group(function () {
 Route::get('files/raw', [UploadsController::class, 'raw']);
 // Beacon lượt truy cập (Module 5): khách và người đã đăng nhập.
 Route::post('analytics/events', [AnalyticsController::class, 'events']);
+// Module 6: thông số kết nối realtime (Reverb) cho web.
+Route::get('realtime/config', [RealtimeController::class, 'config']);
 // Video bài giảng (HLS) theo URL ký 3 giờ gắn với người xem.
 Route::get('videos/{id}/hls/{file}', [CoursesController::class, 'hls'])->where('file', '[A-Za-z0-9.]+');
 
@@ -128,6 +134,36 @@ Route::middleware('auth.api')->group(function () {
         Route::get('courses/{id}/reviews', 'reviews');
         Route::put('courses/{id}/reviews/me', 'putReview');
     });
+
+    // ── Module 6: bạn bè, lời mời, nhắn tin, thông báo, realtime ──
+    Route::controller(FriendsController::class)->group(function () {
+        Route::get('friends', 'index');
+        Route::delete('friends/{userId}', 'destroy');
+        Route::get('users/search', 'search');
+        Route::get('users/{id}/profile', 'profile');
+        Route::get('friend-requests', 'requests');
+        Route::post('friend-requests', 'send');
+        Route::post('friend-requests/{id}/accept', 'accept');
+        Route::post('friend-requests/{id}/decline', 'decline');
+        Route::delete('friend-requests/{id}', 'cancel');
+    });
+    Route::controller(MessagesController::class)->group(function () {
+        Route::get('conversations', 'index');
+        Route::post('conversations', 'open');
+        Route::get('conversations/{id}', 'show');
+        Route::get('conversations/{id}/messages', 'messages');
+        Route::post('conversations/{id}/messages', 'send');
+        Route::post('conversations/{id}/read', 'read');
+        Route::delete('messages/{id}', 'destroy');
+        Route::get('me/badges', 'badges');
+    });
+    Route::controller(NotificationsController::class)->group(function () {
+        Route::get('notifications', 'index');
+        Route::post('notifications/read-all', 'readAll');
+        Route::post('notifications/{id}/read', 'read');
+    });
+    Route::post('broadcasting/auth', [RealtimeController::class, 'auth']);
+    Route::post('realtime/ping', [RealtimeController::class, 'ping']);
 
     Route::prefix('ai/chat/sessions')->controller(ChatController::class)->group(function () {
         Route::post('/', 'create');

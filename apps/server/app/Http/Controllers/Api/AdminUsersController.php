@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\Social\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\SecurityEventsService;
@@ -143,6 +144,8 @@ class AdminUsersController extends Controller
         $this->cache->invalidateUser($id);
         $this->events->audit('ROLE_CHANGED', $actor['id'], 'user', $id, ['from' => $target->role, 'to' => $d['role'], 'reason' => $d['reason'] ?? null], $this->ip($r));
         $this->events->record('ROLE_CHANGED', $id, $this->ip($r), ['from' => $target->role, 'to' => $d['role'], 'by' => $actor['id']]);
+        $roleName = ['USER' => 'User', 'CONTRIBUTOR' => 'Contributor', 'MODERATOR' => 'Moderator', 'ADMIN' => 'Admin'][$d['role']] ?? $d['role'];
+        NotificationService::notify($id, 'ROLE_CHANGED', "Vai trò của bạn đã thay đổi thành $roleName", '/tai-khoan/ho-so/', $actor['id'], null, ['role' => $d['role']]);
 
         return response()->json($this->row(User::find($id)));
     }

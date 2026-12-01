@@ -17,6 +17,7 @@ use App\Models\Video;
 use App\Services\Content\ContentService;
 use App\Services\Courses\CourseService;
 use App\Services\Courses\Srs;
+use App\Services\Social\SocialService;
 use App\Services\Courses\VideoService;
 use App\Services\Exams\Scoring;
 use App\Services\StorageService;
@@ -292,6 +293,7 @@ class CoursesController extends Controller
     /** Đánh dấu hoàn thành; true nếu là lần đầu. */
     private function complete(string $uid, string $lessonId): bool
     {
+        SocialService::learned($uid); // streak (Module 6)
         $now = Time::db();
         $n = LessonProgress::query()->where(['user_id' => $uid, 'lesson_id' => $lessonId])->whereNull('completed_at')->update(['completed_at' => $now, 'updated_at' => $now]);
         if ($n) {
@@ -344,6 +346,7 @@ class CoursesController extends Controller
         $n = Srs::next($s?->ease ?? 2.5, $s?->interval_days ?? 0, $s?->repetitions ?? 0, $d['rating']);
         $now = Time::now();
         $due = $now->addMinutes($n['due_minutes']);
+        SocialService::learned($uid); // ôn flashcard tính là một ngày học (streak)
         FlashcardReview::query()->upsert([['user_id' => $uid, 'card_id' => $card->id, 'ease' => $n['ease'], 'interval_days' => $n['interval_days'], 'repetitions' => $n['repetitions'], 'due_at' => Time::db($due), 'reviewed_at' => Time::db($now)]],
             ['user_id', 'card_id'], ['ease', 'interval_days', 'repetitions', 'due_at', 'reviewed_at']);
         $lessonCards = Flashcard::query()->where('lesson_id', $card->lesson_id)->pluck('id');

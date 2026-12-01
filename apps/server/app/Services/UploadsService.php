@@ -21,7 +21,7 @@ class UploadsService
 
     private const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-    public const PURPOSE_FROM_API = ['avatar' => 'AVATAR', 'handwriting' => 'HANDWRITING', 'speaking_answer' => 'SPEAKING_ANSWER', 'chat_attachment' => 'CHAT_ATTACHMENT',
+    public const PURPOSE_FROM_API = ['avatar' => 'AVATAR', 'handwriting' => 'HANDWRITING', 'speaking_answer' => 'SPEAKING_ANSWER', 'chat_attachment' => 'CHAT_ATTACHMENT', 'message_file' => 'MESSAGE_FILE',
         'contribution' => 'CONTRIBUTION', 'cover' => 'COVER', 'lesson_file' => 'LESSON_FILE', 'subtitle' => 'SUBTITLE', 'flashcard_audio' => 'FLASHCARD_AUDIO'];
 
     /** Mục đích chỉ Contributor trở lên được tải (soạn nội dung). */
@@ -39,6 +39,8 @@ class UploadsService
             'HANDWRITING' => [10 * self::MB, self::IMG, 'JPG, PNG tối đa 10 MB'],
             'SPEAKING_ANSWER' => [15 * self::MB, self::AUDIO, 'WebM, OGG, MP3, M4A tối đa 15 MB'],
             'CHAT_ATTACHMENT' => [5 * self::MB, self::IMG + ['application/pdf' => 'application/pdf', self::DOCX => self::DOCX], 'Ảnh JPG/PNG, PDF, DOCX dưới 5 MB'],
+            // Tệp gửi trong tin nhắn (SCR-20, vòng 25 ý 8): ảnh JPG/PNG hoặc PDF tối đa 10 MB.
+            'MESSAGE_FILE' => [10 * self::MB, self::IMG + ['application/pdf' => 'application/pdf'], 'Ảnh JPG/PNG hoặc PDF tối đa 10 MB'],
             // Tệp đính kèm tài liệu (SCR29): PDF, DOCX, MP3, PNG ≤ 20 MB (thêm JPG cho ảnh chụp đề).
             'CONTRIBUTION' => [20 * self::MB, self::IMG + ['application/pdf' => 'application/pdf', self::DOCX => self::DOCX, 'audio/mpeg' => 'audio/mpeg'], 'PDF, DOCX, MP3, PNG tối đa 20 MB'],
             'COVER' => [5 * self::MB, self::IMG, 'Ảnh JPG, PNG tối đa 5 MB'],

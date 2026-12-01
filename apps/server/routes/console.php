@@ -14,3 +14,5 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::call(fn () => app(AttemptsService::class)->sweepExpired())->name('sweep-expired-attempts')->everyThirtySeconds()->withoutOverlapping();
 Schedule::call(fn () => Log::info('Đã xóa '.app(UploadsService::class)->cleanup().' tệp không dùng'))->name('cleanup-uploads')->hourly()->withoutOverlapping();
 Schedule::call(fn () => app(AttemptsService::class)->purgeDeleted())->name('purge-deleted-attempts')->daily()->withoutOverlapping();
+// Module 6: nhắc học vào giờ người học đã đặt (chỉ khi hôm đó chưa học).
+Schedule::call(fn () => app(\App\Services\Social\StudyReminder::class)->run())->name('study-reminder')->everyMinute()->withoutOverlapping();

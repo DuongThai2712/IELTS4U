@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Services\Analytics\ActivityService;
+use App\Services\Social\Realtime;
+use App\Services\Social\SocialService;
 use App\Models\Session;
 use App\Models\User;
 use App\Support\Time;
@@ -60,8 +62,16 @@ class SessionCacheService
             return;
         }
         $now = Time::db();
+        $before = User::query()->where('id', $uid)->value('last_active_at');
         Session::query()->where('id', $sid)->update(['last_active_at' => $now]);
         User::query()->where('id', $uid)->update(['last_active_at' => $now]);
+        // Module 6: vừa chuyển từ offline sang online → báo cho bạn bè (presence.changed).
+        if (! SocialService::isOnline($before ? \Carbon\CarbonImmutable::parse($before, 'UTC') : null)) {
+            $friends = app(SocialService::class)->friendIds($uid);
+            if ($friends) {
+                Realtime::push($friends, 'presence.changed', ['user_id' => $uid, 'online' => true]);
+            }
+        }
         app(ActivityService::class)->touchDay($uid);
     }
 }

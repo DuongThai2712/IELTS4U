@@ -10,6 +10,7 @@ use App\Models\Exam;
 use App\Models\Post;
 use App\Models\User;
 use App\Services\SecurityEventsService;
+use App\Services\Social\NotificationService;
 use App\Services\UploadsService;
 use App\Support\ApiError;
 use App\Support\Crypto;
@@ -46,6 +47,14 @@ class ContentService
         ContentEvent::create(['id' => Crypto::newId(), 'content_id' => $c->id, 'actor_id' => $actorId, 'action' => $action, 'details' => $details, 'created_at' => Time::now()]);
         // Nhật ký hoạt động (Module 5): các quyết định kiểm duyệt.
         $audit = ['APPROVED' => 'CONTENT_APPROVE', 'REJECTED' => 'CONTENT_REJECT', 'REMOVED' => 'CONTENT_REMOVE', 'RESTORED' => 'CONTENT_RESTORE', 'ESCALATED' => 'CONTENT_ESCALATE'][$action] ?? null;
+        // NT-04 / NT-05: báo cho người đóng góp (không báo khi tự duyệt nội dung của mình).
+        if (in_array($action, ['APPROVED', 'REJECTED'], true) && $actorId && $c->author_id !== $actorId) {
+            $t = '"'.NotificationService::quote($c->title, 60).'"';
+            $action === 'APPROVED'
+                ? NotificationService::notify($c->author_id, 'CONTENT_APPROVED', "Nội dung $t của bạn đã được duyệt", '/dong-gop/', $actorId, null, ['content_id' => $c->id])
+                : NotificationService::notify($c->author_id, 'CONTENT_REJECTED', "Nội dung $t bị từ chối: ".(trim((string) ($details['comment'] ?? '')) ?: (self::REASON_LABELS[$details['reason_code'] ?? ''] ?? 'xem lý do trong mục Đóng góp')),
+                    $c->type === 'COURSE' && $c->course_id ? "/dong-gop/khoa-hoc/{$c->course_id}/" : "/dong-gop/sua/{$c->id}/", $actorId, null, ['content_id' => $c->id]);
+        }
         if ($audit && $actorId) {
             $label = $c->title.(isset($details['reason_code']) ? ' · '.(self::REASON_LABELS[$details['reason_code']] ?? $details['reason_code']) : '');
             app(SecurityEventsService::class)->audit($audit, $actorId, 'content', $c->id, ['target_label' => $label, 'type' => $c->type] + array_intersect_key($details ?? [], array_flip(['reason_code', 'comment', 'reason', 'note'])), request()->ip());

@@ -2,6 +2,8 @@
 
 namespace App\Services\Exams;
 
+use App\Services\Social\NotificationService;
+use App\Services\Social\SocialService;
 use App\Jobs\RunAiJob;
 use App\Models\AiJob;
 use App\Models\Attempt;
@@ -267,6 +269,7 @@ class AttemptsService
         if ($a->status !== 'IN_PROGRESS') {
             return ['attempt_id' => $a->id, 'status' => $a->status];
         }
+        SocialService::learned($a->user_id); // streak (Module 6)
         $finished = $a->mode === 'FULL_TEST' && $a->current_skill ? [...$a->finished_skills, $a->current_skill] : $a->finished_skills;
         $locked = Attempt::query()->where('id', $a->id)->where('status', 'IN_PROGRESS')->update(['status' => 'GRADING', 'submitted_at' => Time::db(), 'submitted_by' => $by, 'finished_skills' => json_encode($finished)]);
         if (! $locked) {
@@ -343,6 +346,11 @@ class AttemptsService
         }
         $bands = array_map(fn ($s) => (float) ($results[$s]->band ?? 0), $skills);
         $a->update(['status' => 'GRADED', 'band_overall' => $a->mode === 'FULL_TEST' ? Scoring::overallBand($bands) : $bands[0]]);
+        // Thông báo "bài đã chấm xong" cho bài chấm bằng AI (Viết/Nói) — docs/15 ý 12.
+        if (AiJob::query()->where('attempt_id', $attemptId)->whereIn('type', ['AI_GRADE_WRITING', 'AI_GRADE_SPEAKING'])->exists()) {
+            $title = Exam::query()->where('id', $a->exam_id)->value('title') ?? 'bài thi';
+            NotificationService::notify($a->user_id, 'ATTEMPT_GRADED', 'Bài "'.$title.'" đã được chấm xong: band '.number_format((float) $a->band_overall, 1), "/lich-su/ket-qua/{$a->id}/", null, null, ['attempt_id' => $a->id]);
+        }
 
         return 'GRADED';
     }

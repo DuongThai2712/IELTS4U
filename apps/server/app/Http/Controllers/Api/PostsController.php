@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\Social\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\Authenticate;
 use App\Models\Comment;
@@ -193,6 +194,15 @@ class PostsController extends Controller
 
             return $c;
         });
+        // Thông báo "có người trả lời" cho tác giả bài đăng và người viết bình luận gốc (docs/15 ý 12).
+        $who = NotificationService::nameOf($uid);
+        $quote = NotificationService::quote($body);
+        if ($p->author_id && $p->author_id !== $uid) {
+            NotificationService::notify($p->author_id, 'POST_REPLY', $who.' đã bình luận bài "'.NotificationService::quote($p->title, 50).'": "'.$quote.'"', "/dien-dan/$id/", $uid);
+        }
+        if ($parent && $parent->author_id !== $uid && $parent->author_id !== $p->author_id) {
+            NotificationService::notify($parent->author_id, 'POST_REPLY', $who.' đã trả lời bình luận của bạn: "'.$quote.'"', "/dien-dan/$id/", $uid);
+        }
 
         return response()->json($this->commentRow($c, ContentService::users([$uid]), []), 201);
     }
