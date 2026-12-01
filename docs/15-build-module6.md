@@ -170,9 +170,9 @@ Thành phần dùng chung trong `components/m6/Social.tsx`: `Avatar` (vòng trò
 ## 9. Kiểm thử
 
 `tests/Feature/Module6Test.php` (3 bài, nhiều bước):
-1. **Bạn bè**: tìm (email phải khớp đủ), gửi lời mời, gửi trùng → 409, lời mời chéo tự chấp nhận, chấp nhận, thông báo NT-01/NT-02, hồ sơ không có email, hủy kết bạn.
-2. **Nhắn tin**: không phải bạn → 403; gửi, gửi lặp cùng `client_message_id` không tạo tin mới; nội dung trong DB đã mã hóa; số chưa đọc và badge; đánh dấu đọc; thu hồi; báo cáo tin của người kia và gỡ → thu hồi; hủy kết bạn → chỉ đọc (403 `CONVERSATION_READ_ONLY`).
-3. **Thông báo và nhắc học**: gộp theo `group_key`, phân trang, đánh dấu tất cả; `StudyReminder` gửi đúng giờ, không gửi lần hai trong ngày, không gửi nếu đã học; ký kênh realtime chỉ cho kênh của mình.
+1. **Bạn bè**: tìm (email phải khớp đủ), gửi lời mời → NT-01, gửi trùng → 409, tự mời → 400, lời mời chéo tự chấp nhận, chấp nhận → NT-02, từ chối, thu hồi, hồ sơ không có email, hủy kết bạn.
+2. **Nhắn tin**: không phải bạn → 403; gửi, gửi lặp cùng `client_message_id` không tạo tin mới; nội dung trong DB đã mã hóa; số chưa đọc, badge, đánh dấu đọc và "đã xem"; báo cáo tin của người kia (được), tin của mình (400), người ngoài hội thoại (404); thu hồi chỉ người gửi; hủy kết bạn → chỉ đọc (403 khi gửi) nhưng vẫn xem được lịch sử.
+3. **Thông báo**: NT-04/NT-05 khi duyệt/từ chối, NT-06 khi đổi vai trò, POST_REPLY, CONTENT_WARNING qua "Cảnh báo người đăng"; đánh dấu tất cả đã đọc; `StudyReminder` gửi đúng giờ, không gửi lần hai trong ngày, không gửi nếu đã học; ký kênh realtime chỉ cho kênh của mình (kênh người khác → 403).
 
 Toàn bộ bộ test: **45 bài, 946 khẳng định, đều đạt**. Web: `tsc` không lỗi, `eslint` không lỗi, build tĩnh thành công. Đã chụp kiểm tra SCR-16 (kèm menu ⋯), SCR-17 (có kết quả), SCR-18, SCR-19, SCR-20 (gửi tin có emoji) và màn Thông báo.
 
