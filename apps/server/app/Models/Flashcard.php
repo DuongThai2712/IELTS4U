@@ -9,5 +9,6 @@ class Flashcard extends BaseModel
 
     protected $casts = [
         'order' => 'integer',
+        'synonyms' => 'array',
     ];
 }

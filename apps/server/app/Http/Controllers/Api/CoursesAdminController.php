@@ -77,7 +77,7 @@ class CoursesAdminController extends Controller
     public function index(Request $r): JsonResponse
     {
         $d = Input::validate($r->query(), ['q' => 'nullable|string|max:100', 'status' => 'nullable|in:ALL,DRAFT,PENDING,PUBLISHED,REJECTED,ARCHIVED',
-            'level' => 'nullable|in:BEGINNER,INTERMEDIATE,ADVANCED', 'sort' => 'nullable|in:updated,newest,students,rating,title']);
+            'level' => 'nullable|in:BEGINNER,INTERMEDIATE,ADVANCED', 'skill' => 'nullable|in:LISTENING,READING,WRITING,SPEAKING', 'sort' => 'nullable|in:updated,newest,students,rating,title']);
         $actor = $this->user($r);
         $page = Input::int($r->query('page'), 1, 1, 100000);
         $size = Input::int($r->query('page_size'), 9, 1, 50);
@@ -86,6 +86,7 @@ class CoursesAdminController extends Controller
         $q = (clone $base)
             ->when(($d['status'] ?? 'ALL') !== 'ALL', fn ($b) => $b->where('status', $d['status']))
             ->when($d['level'] ?? null, fn ($b, $l) => $b->where('level', $l))
+            ->when($d['skill'] ?? null, fn ($b, $k) => $b->whereJsonContains('skills', $k))
             ->when(trim($d['q'] ?? ''), fn ($b, $s) => $b->where('title', 'like', '%'.addcslashes($s, '%_\\').'%'));
         $q = match ($d['sort'] ?? 'updated') {
             'newest' => $q->orderByDesc('created_at'), 'students' => $q->orderByDesc('enroll_count'),
@@ -415,7 +416,8 @@ class CoursesAdminController extends Controller
     public function putCards(Request $r, string $lessonId): JsonResponse
     {
         $d = Input::validate($r->all(), ['cards' => 'present|array|max:500', 'cards.*.id' => 'nullable|string|max:26', 'cards.*.front' => 'required|string|max:500',
-            'cards.*.back' => 'required|string|max:2000', 'cards.*.example' => 'nullable|string|max:2000', 'cards.*.audio_upload_id' => 'nullable|string|max:26'],
+            'cards.*.back' => 'required|string|max:2000', 'cards.*.example' => 'nullable|string|max:2000', 'cards.*.audio_upload_id' => 'nullable|string|max:26',
+            'cards.*.phonetic' => 'nullable|string|max:120', 'cards.*.synonyms' => 'nullable|array|max:8', 'cards.*.synonyms.*' => 'string|max:60'],
             ['cards.*.front.required' => 'Vui lòng nhập mặt trước', 'cards.*.back.required' => 'Vui lòng nhập mặt sau']);
         $actor = $this->user($r);
         [$c, , $l] = $this->flashLesson($r, $lessonId);
@@ -428,7 +430,8 @@ class CoursesAdminController extends Controller
                 if ($audio && (! $old || $old->audio_upload_id !== $audio)) {
                     $audio = $this->uploads->own($actor['id'], $audio, 'FLASHCARD_AUDIO')->id;
                 }
-                $f = ['order' => $i + 1, 'front' => trim($card['front']), 'back' => trim($card['back']), 'example' => isset($card['example']) ? trim($card['example']) : null, 'audio_upload_id' => $audio];
+                $f = ['order' => $i + 1, 'front' => trim($card['front']), 'phonetic' => isset($card['phonetic']) ? trim($card['phonetic']) : null, 'back' => trim($card['back']),
+                    'example' => isset($card['example']) ? trim($card['example']) : null, 'synonyms' => array_values(array_filter(array_map('trim', $card['synonyms'] ?? []))), 'audio_upload_id' => $audio];
                 if ($old) {
                     $old->update($f);
                     $keep[] = $old->id;
@@ -444,7 +447,7 @@ class CoursesAdminController extends Controller
     }
 
     /**
-     * Nhập CSV (UTF-8): mỗi dòng "mặt trước,mặt sau[,ví dụ]"; dòng đầu là tiêu đề thì bỏ qua.
+     * Nhập CSV (UTF-8): mỗi dòng "mặt trước,mặt sau[,ví dụ[,phiên âm[,từ đồng nghĩa ngăn bởi ;]]]"; dòng đầu là tiêu đề thì bỏ qua.
      * Trả danh sách thẻ đọc được để người soạn xem lại trước khi lưu (không ghi vào CSDL).
      */
     public function importCards(Request $r, string $lessonId): JsonResponse
@@ -473,13 +476,14 @@ class CoursesAdminController extends Controller
             if ($line === 1 && preg_match('/^(front|mặt trước|term|từ)/iu', trim((string) $row[0]))) {
                 continue;
             }
-            [$front, $back, $ex] = array_pad(array_map(fn ($x) => trim((string) $x), $row), 3, '');
+            [$front, $back, $ex, $ph, $syn] = array_pad(array_map(fn ($x) => trim((string) $x), $row), 5, '');
             if ($front === '' || $back === '' || mb_strlen($front) > 500 || mb_strlen($back) > 2000) {
                 $errors[] = ['line' => $line, 'message' => 'Thiếu mặt trước/mặt sau hoặc quá dài'];
 
                 continue;
             }
-            $cards[] = ['front' => $front, 'back' => $back, 'example' => $ex !== '' ? mb_substr($ex, 0, 2000) : null];
+            $cards[] = ['front' => $front, 'back' => $back, 'example' => $ex !== '' ? mb_substr($ex, 0, 2000) : null, 'phonetic' => $ph !== '' ? mb_substr($ph, 0, 120) : null,
+                'synonyms' => array_slice(array_values(array_filter(array_map(fn ($x) => mb_substr(trim($x), 0, 60), preg_split('/[;|]/', $syn)))), 0, 8)];
             if (count($cards) > 500) {
                 throw ApiError::validation(['file' => 'Tối đa 500 thẻ']);
             }
@@ -492,7 +496,7 @@ class CoursesAdminController extends Controller
     private function cards(string $lessonId): array
     {
         return Flashcard::query()->where('lesson_id', $lessonId)->orderBy('order')->get()
-            ->map(fn ($f) => ['id' => $f->id, 'order' => $f->order, 'front' => $f->front, 'back' => $f->back, 'example' => $f->example, 'audio_upload_id' => $f->audio_upload_id])->all();
+            ->map(fn ($f) => ['id' => $f->id, 'order' => $f->order, 'front' => $f->front, 'phonetic' => $f->phonetic, 'back' => $f->back, 'example' => $f->example, 'synonyms' => $f->synonyms ?? [], 'audio_upload_id' => $f->audio_upload_id])->all();
     }
 
     // ───────────── Video (tải theo phần, HLS) ─────────────

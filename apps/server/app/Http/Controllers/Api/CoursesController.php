@@ -16,6 +16,7 @@ use App\Models\Upload;
 use App\Models\Video;
 use App\Services\Content\ContentService;
 use App\Services\Courses\CourseService;
+use App\Services\Courses\Srs;
 use App\Services\Courses\VideoService;
 use App\Services\Exams\Scoring;
 use App\Services\StorageService;
@@ -49,9 +50,8 @@ class CoursesController extends Controller
     private function visible(string $id, string $uid): Course
     {
         $c = Course::find($id);
-        $ok = $c && ! $c->revision_of && (
-            ($c->status === 'PUBLISHED' && $c->published_at && ! $c->published_at->isFuture())
-            || ($c->status === 'ARCHIVED' && $this->enrollment($uid, $id)));
+        // Khóa đã gỡ (MD14) không còn hiển thị, kể cả với học viên cũ.
+        $ok = $c && ! $c->revision_of && $c->status === 'PUBLISHED' && $c->published_at && ! $c->published_at->isFuture();
 
         return $ok ? $c : throw ApiError::notFound();
     }
@@ -95,7 +95,7 @@ class CoursesController extends Controller
     {
         $uid = $this->user($r)['id'];
         $en = Enrollment::query()->where('user_id', $uid)->orderByDesc(DB::raw('coalesce(last_lesson_at, created_at)'))->get();
-        $rows = Course::query()->whereIn('id', $en->pluck('course_id'))->get()->keyBy('id');
+        $rows = Course::query()->whereIn('id', $en->pluck('course_id'))->where('status', 'PUBLISHED')->get()->keyBy('id');
 
         return response()->json(['data' => $this->cards($en->map(fn ($e) => $rows[$e->course_id] ?? null)->filter()->values(), $uid)]);
     }
@@ -211,9 +211,14 @@ class CoursesController extends Controller
                 $cards = Flashcard::query()->where('lesson_id', $l->id)->orderBy('order')->get();
                 $rev = FlashcardReview::query()->where('user_id', $uid)->whereIn('card_id', $cards->pluck('id'))->get()->keyBy('card_id');
                 $audio = Upload::query()->whereIn('id', $cards->pluck('audio_upload_id')->filter())->get()->keyBy('id');
-                $out['cards'] = $cards->map(fn ($f) => ['id' => $f->id, 'front' => $f->front, 'back' => $f->back, 'example' => $f->example,
-                    'audio_url' => isset($audio[$f->audio_upload_id]) ? $this->storage->signedUrl($audio[$f->audio_upload_id]->storage_key, $audio[$f->audio_upload_id]->mime, 3600)['url'] : null,
-                    'due_at' => Time::iso($rev[$f->id]->due_at ?? null), 'repetitions' => $rev[$f->id]->repetitions ?? 0])->values();
+                $out['cards'] = $cards->map(function ($f) use ($rev, $audio) {
+                    $x = $rev[$f->id] ?? null;
+
+                    return ['id' => $f->id, 'front' => $f->front, 'phonetic' => $f->phonetic, 'back' => $f->back, 'example' => $f->example, 'synonyms' => $f->synonyms ?? [],
+                        'audio_url' => isset($audio[$f->audio_upload_id]) ? $this->storage->signedUrl($audio[$f->audio_upload_id]->storage_key, $audio[$f->audio_upload_id]->mime, 3600)['url'] : null,
+                        'due_at' => Time::iso($x?->due_at), 'repetitions' => $x?->repetitions ?? 0, 'state' => self::cardState($x?->repetitions ?? 0, $x?->interval_days ?? 0, (bool) $x),
+                        'next' => Srs::preview($x?->ease ?? 2.5, $x?->interval_days ?? 0, $x?->repetitions ?? 0)];
+                })->values();
                 break;
         }
 
@@ -325,23 +330,21 @@ class CoursesController extends Controller
 
     // ───────────── Flashcard: ôn tập SM-2 ─────────────
 
-    /** Chấm 1 thẻ: AGAIN / HARD / GOOD / EASY (chất lượng SM-2 = 1 / 3 / 4 / 5). */
+    /** Chấm 1 thẻ: AGAIN / HARD / GOOD / EASY (Học lại / Khó / Tốt / Dễ — xem App\\Services\\Courses\\Srs). */
     public function review(Request $r, string $cardId): JsonResponse
     {
-        $d = Input::validate($r->all(), ['rating' => 'required|in:AGAIN,HARD,GOOD,EASY']);
+        $d = Input::validate($r->all(), ['rating' => 'required|in:'.implode(',', Srs::RATINGS)]);
         $uid = $this->user($r)['id'];
         $card = Flashcard::find($cardId) ?? throw ApiError::notFound();
         $ch = Chapter::query()->join('lessons', 'lessons.chapter_id', '=', 'chapters.id')->where('lessons.id', $card->lesson_id)->value('chapters.course_id');
         if (! $ch || ! $this->enrollment($uid, $ch)) {
             throw new ApiError(403, 'NOT_ENROLLED', 'Bạn cần đăng ký khóa học để ôn thẻ này');
         }
-        $q = ['AGAIN' => 1, 'HARD' => 3, 'GOOD' => 4, 'EASY' => 5][$d['rating']];
         $s = FlashcardReview::query()->where(['user_id' => $uid, 'card_id' => $card->id])->first();
-        [$ease, $interval, $reps] = self::sm2($s?->ease ?? 2.5, $s?->interval_days ?? 0, $s?->repetitions ?? 0, $q);
+        $n = Srs::next($s?->ease ?? 2.5, $s?->interval_days ?? 0, $s?->repetitions ?? 0, $d['rating']);
         $now = Time::now();
-        // "Lại" thì gặp lại sau 1 phút trong phiên ôn; các mức khác theo số ngày SM-2.
-        $due = $q < 3 ? $now->addMinute() : $now->addDays($interval);
-        FlashcardReview::query()->upsert([['user_id' => $uid, 'card_id' => $card->id, 'ease' => $ease, 'interval_days' => $interval, 'repetitions' => $reps, 'due_at' => Time::db($due), 'reviewed_at' => Time::db($now)]],
+        $due = $now->addMinutes($n['due_minutes']);
+        FlashcardReview::query()->upsert([['user_id' => $uid, 'card_id' => $card->id, 'ease' => $n['ease'], 'interval_days' => $n['interval_days'], 'repetitions' => $n['repetitions'], 'due_at' => Time::db($due), 'reviewed_at' => Time::db($now)]],
             ['user_id', 'card_id'], ['ease', 'interval_days', 'repetitions', 'due_at', 'reviewed_at']);
         $lessonCards = Flashcard::query()->where('lesson_id', $card->lesson_id)->pluck('id');
         $reviewed = FlashcardReview::query()->where('user_id', $uid)->whereIn('card_id', $lessonCards)->count();
@@ -349,19 +352,14 @@ class CoursesController extends Controller
             $this->complete($uid, $card->lesson_id);
         }
 
-        return response()->json(['card_id' => $card->id, 'interval_days' => $interval, 'due_at' => Time::iso($due), 'repetitions' => $reps]);
+        return response()->json(['card_id' => $card->id, 'interval_days' => $n['interval_days'], 'repetitions' => $n['repetitions'], 'due_at' => Time::iso($due),
+            'state' => self::cardState($n['repetitions'], $n['interval_days'], true), 'next' => Srs::preview($n['ease'], $n['interval_days'], $n['repetitions'])]);
     }
 
-    /** SM-2 (SuperMemo 2). @return array{0:float,1:int,2:int} [ease, interval_days, repetitions] */
-    public static function sm2(float $ease, int $interval, int $reps, int $q): array
+    /** NEW (chưa ôn) · LEARNING (đang học) · MASTERED (khoảng ôn ≥ 21 ngày — "Đã thuộc"). */
+    private static function cardState(int $reps, int $interval, bool $seen): string
     {
-        if ($q < 3) {
-            return [max(1.3, $ease - 0.2), 0, 0];
-        }
-        $interval = match ($reps) { 0 => 1, 1 => 6, default => (int) round($interval * $ease) };
-        $ease = max(1.3, $ease + (0.1 - (5 - $q) * (0.08 + (5 - $q) * 0.02)));
-
-        return [round($ease, 2), min($interval, 3650), $reps + 1];
+        return ! $seen ? 'NEW' : ($interval >= Srs::MATURE_DAYS ? 'MASTERED' : 'LEARNING');
     }
 
     /** Thẻ đến hạn ôn của tôi (mọi khóa đang học). */

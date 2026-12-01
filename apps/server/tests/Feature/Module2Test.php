@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\CoursesController;
+use App\Services\Courses\Srs;
 use App\Models\Content;
 use App\Models\Course;
 use App\Models\Exam;
@@ -230,10 +230,12 @@ class Module2Test extends TestCase
         // Flashcard SM-2.
         $fl = $this->api('GET', "/courses/$cid/lessons/$fc", ['token' => $learner['token']])->assertOk();
         $card = $fl->json('cards.0.id');
-        $this->api('POST', "/flashcards/$card/review", ['token' => $learner['token'], 'body' => ['rating' => 'GOOD']])->assertOk()->assertJsonPath('interval_days', 1);
-        $this->api('POST', "/flashcards/$card/review", ['token' => $learner['token'], 'body' => ['rating' => 'GOOD']])->assertOk()->assertJsonPath('interval_days', 6);
-        $this->assertSame([2.5, 15, 3], CoursesController::sm2(2.5, 6, 2, 4));
-        $this->assertSame([2.3, 0, 0], CoursesController::sm2(2.5, 6, 2, 1));
+        $this->assertSame(['AGAIN' => '< 1 phút', 'HARD' => '6 phút', 'GOOD' => '1 ngày', 'EASY' => '4 ngày'], $fl->json('cards.0.next'));
+        $this->assertSame('NEW', $fl->json('cards.0.state'));
+        $this->api('POST', "/flashcards/$card/review", ['token' => $learner['token'], 'body' => ['rating' => 'GOOD']])->assertOk()->assertJsonPath('interval_days', 1)->assertJsonPath('state', 'LEARNING');
+        $this->api('POST', "/flashcards/$card/review", ['token' => $learner['token'], 'body' => ['rating' => 'GOOD']])->assertOk()->assertJsonPath('interval_days', 3);
+        $this->assertSame(['ease' => 2.5, 'interval_days' => 15, 'repetitions' => 3, 'due_minutes' => 21600], Srs::next(2.5, 6, 2, 'GOOD'));
+        $this->assertSame(['ease' => 2.3, 'interval_days' => 0, 'repetitions' => 0, 'due_minutes' => 1], Srs::next(2.5, 6, 2, 'AGAIN'));
 
         // Đánh giá.
         $this->api('PUT', "/courses/$cid/reviews/me", ['token' => $learner['token'], 'body' => ['stars' => 5, 'comment' => 'Hay']])->assertOk();
@@ -255,11 +257,10 @@ class Module2Test extends TestCase
         $this->assertSame('IELTS Reading cơ bản (2027)', $after->json('title'));
         $this->assertSame(66, $after->json('progress.percent'));
 
-        // Xóa khóa đã có học viên → lưu trữ; học viên vẫn vào được, danh mục không còn.
+        // Xóa khóa đã có học viên (MD14) → "Đã gỡ": không còn trong danh mục và không vào học được nữa.
         $this->api('DELETE', "/mod/courses/$cid", ['token' => $admin['token']])->assertOk()->assertJsonPath('result', 'ARCHIVED');
         $this->assertNotContains($cid, array_column($this->api('GET', '/courses', ['token' => $learner['token']])->json('data'), 'id'));
-        $this->api('GET', "/courses/$cid", ['token' => $learner['token']])->assertOk();
-        $this->assertSame(404, $this->api('GET', "/courses/$cid", ['token' => $this->as('USER')['token']])->status());
+        $this->assertSame(404, $this->api('GET', "/courses/$cid", ['token' => $learner['token']])->status());
     }
 
     public function test_video_chunked_upload_and_signed_hls(): void
