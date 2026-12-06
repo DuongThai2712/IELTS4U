@@ -41,10 +41,15 @@ class SeedDevExam extends Command
 
             return $key;
         };
-        // Âm thanh Listening: tiếng "tút" 90 giây sinh bằng ffmpeg (chỉ để thử trình phát).
-        $p = new Process(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=90', '-f', 'mp3', 'pipe:1']);
-        $p->run();
-        $audio = $p->isSuccessful() ? $p->getOutput() : '';
+        // Âm thanh Listening: tiếng "tút" 90 giây sinh bằng ffmpeg (chỉ để thử trình phát). Thiếu ffmpeg thì bỏ qua.
+        $audio = '';
+        try {
+            $p = new Process(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=90', '-f', 'mp3', 'pipe:1']);
+            $p->run();
+            $audio = $p->isSuccessful() ? $p->getOutput() : '';
+        } catch (\Throwable) {
+            $audio = '';
+        }
 
         DB::transaction(function () use ($put, $id, $audio) {
             Exam::query()->where('id', $id)->delete();

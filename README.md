@@ -14,6 +14,6 @@ Nền tảng ôn luyện và thi thử IELTS cùng AI (đồ án IS207). Tài li
 docker compose -f infra/docker-compose.yml up -d
 pnpm install && pnpm build:web      # build giao diện → apps/server/public
 cd apps/server && composer install  # xem apps/server/README.md để cấu hình .env
-php artisan migrate && php artisan serve   # http://localhost:8000
+php artisan migrate && php artisan ielts:seed-demo && php artisan serve   # http://localhost:8000
 ```
 Phát triển giao diện có tải lại nóng: `pnpm dev:web` (http://localhost:3000, API chuyển sang Laravel :8000).

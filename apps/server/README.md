@@ -14,6 +14,7 @@ cp .env.example .env && php artisan key:generate
 php artisan ielts:keys          # dán kết quả vào .env
 php artisan migrate
 php artisan ielts:seed-dev-exam # đề mẫu kỹ thuật (chỉ dev)
+php artisan ielts:seed-demo     # dữ liệu mẫu xuyên suốt module (chỉ dev, chạy lại được)
 php artisan serve               # http://localhost:8000
 php artisan queue:work --queue=ai,default   # job AI
 php artisan schedule:work       # tự nộp khi hết giờ, dọn tệp

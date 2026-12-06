@@ -3,8 +3,9 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Services\PasswordService;
+use App\Support\Crypto;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
@@ -13,9 +14,9 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * Password hash dùng chung cho factory (tránh băm Argon2 nhiều lần).
      */
-    protected static ?string $password;
+    protected static ?string $passwordHash;
 
     /**
      * Define the model's default state.
@@ -25,11 +26,17 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'id' => (string) Str::ulid(),
+            'user_code' => Crypto::randomUserCode(),
             'email' => fake()->unique()->safeEmail(),
+            'password_hash' => static::$passwordHash ??= app(PasswordService::class)->hash('password'),
+            'full_name' => fake()->name(),
+            'display_name' => fake()->firstName(),
+            'role' => 'USER',
+            'status' => 'ACTIVE',
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'signup_ip' => '127.0.0.1',
+            'last_active_at' => now(),
         ];
     }
 
