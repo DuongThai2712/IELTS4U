@@ -1,0 +1,5 @@
+.stars { display: inline-flex; align-items: center; }
+.star { position: relative; display: inline-block; flex: none; }
+.star img { display: block; }
+.empty { opacity: 0.9; filter: grayscale(1) brightness(1.6); }
+.full { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; }

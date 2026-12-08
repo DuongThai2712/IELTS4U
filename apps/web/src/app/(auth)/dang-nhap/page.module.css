@@ -1,0 +1,23 @@
+/* Khoảng cách đo từ SCR02 (60:277 mặc định, 89:218/89:265/77:328 có hộp thông báo). */
+.form { display: flex; flex-direction: column; }
+.top { margin-top: 50px; }
+.topBanner { margin-top: 45px; }
+.afterBanner { margin-top: 33px; }
+.pwd { margin-top: 16px; }
+.pwdBanner { margin-top: 34px; }
+.forgot { margin-top: 17px; padding-left: 540px; font-size: 13px; color: var(--link); line-height: normal; }
+.forgotBanner { margin-top: 18px; }
+.forgot a:hover { text-decoration: underline; }
+.submit { margin-top: 34px; height: 52px; display: flex; justify-content: center; align-items: flex-start; }
+.submitBanner { margin-top: 28px; }
+.signup { margin-top: 2px; display: flex; justify-content: center; gap: 5px; padding: 5px; font-size: 14px; line-height: normal; }
+.signupBanner { margin-top: 16px; }
+.signup span { font-weight: 300; }
+.signup a { font-weight: 500; color: red; }
+.retry { margin-top: 5px; text-align: center; font-weight: 300; font-size: 10px; color: #6b6b6b; }
+.captcha { margin-top: 16px; display: flex; justify-content: center; }
+@media (max-width: 767px) {
+  .forgot { padding-left: 0; text-align: right; }
+}
+/* Instance nút ở SCR02 mặc định ghi đè màu chữ disabled thành rgba(0,0,0,0.6). */
+.submit button:disabled:not([aria-busy='true']) { color: rgba(0, 0, 0, 0.6); }

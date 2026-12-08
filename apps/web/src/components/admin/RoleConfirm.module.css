@@ -1,0 +1,31 @@
+/* MD2 Xác nhận đổi vai trò (116:1037): 915×601, nền #f7f0df, bo 20. */
+.box { position: relative; width: 915px; min-height: 601px; background: #f7f0df; border-radius: 20px; padding: 56px 44px 29px; }
+.title { margin: 0; font-weight: 600; font-size: 30px; line-height: normal; color: #2f2a24; }
+.content { margin-top: 20px; width: 827px; display: flex; flex-direction: column; gap: 20px; }
+.user { background: #fff; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.04)); }
+.who { display: flex; align-items: center; gap: 12px; }
+.icon { width: 48px; height: 48px; border-radius: 24px; background: #f9f2eb; display: flex; align-items: center; justify-content: center; flex: none; }
+.name { font-weight: 600; font-size: 24px; color: #2f2a24; line-height: normal; }
+.sub { margin-top: 4px; font-weight: 300; font-size: 16px; color: #6d665d; line-height: normal; }
+.flow { display: flex; align-items: center; gap: 16px; }
+.from, .to { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 20px; font-size: 14px; line-height: normal; white-space: nowrap; }
+.from { background: #f6f4f0; }
+.from span:first-child { font-weight: 500; color: #6d665d; }
+.from span:last-child { font-weight: 600; color: #2f2a24; }
+.to { background: #f9f2eb; border: 1px solid var(--brand); }
+.to span:first-child { font-weight: 500; color: #ae6610; }
+.to span:last-child { font-weight: 600; color: var(--brand); }
+.perms { background: #f6f4f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.perms h3 { margin: 0; font-weight: 600; font-size: 18px; color: #2f2a24; line-height: normal; }
+.perms ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.perms li { display: flex; align-items: center; gap: 12px; font-weight: 300; font-size: 18px; color: #2f2a24; line-height: normal; }
+.warn { background: #f9f2eb; border: 1px solid var(--brand); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.warnIcon { width: 48px; height: 48px; border-radius: 24px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.warn p { margin: 0; flex: 1; font-weight: 300; font-size: 18px; line-height: 24px; color: #2f2a24; }
+.err { margin: 16px 0 0; color: #b42318; font-size: 14px; }
+.actions { margin-top: 26px; width: 827px; display: flex; justify-content: flex-end; gap: 16px; }
+.cancel, .ok { width: 180px; height: 52px; border-radius: 11px; font-family: var(--font-inter), Inter, sans-serif; font-size: 18px; cursor: pointer; }
+.cancel { background: #fff; border: 1px solid #d6c4a8; color: #6d665d; font-weight: 500; }
+.ok { background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; font-weight: 600; box-shadow: 0 2px 2.5px rgba(196, 127, 44, 0.18); }
+.ok:disabled, .cancel:disabled { opacity: 0.6; cursor: default; }
+.cancel:focus-visible, .ok:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

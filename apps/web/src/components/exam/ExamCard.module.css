@@ -1,0 +1,15 @@
+/* Thẻ đề thi SCR21 (182:599), dùng lại ở SCR44 Trang chủ (2024:436): 324×500, viền #b97820. */
+.card { width: 324px; height: 500px; background: #f6f1e5; border: 1px solid #b97820; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 20px; align-items: center; justify-content: center; }
+.cover { width: 113px; height: 148px; object-fit: contain; border-radius: 12px 12px 0 0; }
+.coverBlank { width: 113px; height: 148px; border-radius: 12px 12px 0 0; background: #efe2cf; }
+.info { width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.name { font-weight: 500; font-size: 18px; color: #000; line-height: normal; white-space: pre-wrap; }
+.name:hover { text-decoration: underline; }
+.skill { display: flex; gap: 20px; align-items: center; padding: 5px 10px; font-weight: 300; font-size: 16px; color: #000; line-height: normal; white-space: nowrap; }
+.skill b { font-weight: 700; }
+.skill img { width: 16px; height: 16px; flex: none; }
+.bar { position: relative; width: 260px; height: 10px; border-radius: 24px; background: #d9d9d9; overflow: hidden; }
+.bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 24px; background: #8a9b83; }
+.detail { width: 160px; height: 44px; display: flex; align-items: center; justify-content: center; background: #efe2cf; border: 1px solid var(--brand); border-radius: 11px; font-weight: 500; font-size: 14px; color: var(--brand); }
+.detail:hover { background: var(--cream-pressed, #e8d6bb); }
+.detail:focus-visible, .name:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

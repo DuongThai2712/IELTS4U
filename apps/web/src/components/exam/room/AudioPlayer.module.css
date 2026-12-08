@@ -1,0 +1,22 @@
+/* Trình phát audio Listening (Frame 184): điều khiển 110×30, thời gian, thanh 900×15, âm lượng. */
+.row { display: flex; gap: 30px; align-items: center; justify-content: center; }
+.left { display: flex; gap: 20px; align-items: center; }
+.controls { position: relative; width: 110px; height: 30px; }
+.controls > img { position: absolute; inset: 0; width: 110px; height: 30px; }
+.ctl { position: absolute; top: 0; width: 30px; height: 30px; border: 0; background: none; border-radius: 50%; padding: 0; cursor: pointer; }
+.ctl:disabled { cursor: default; }
+.ctl:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+/* Trạng thái tạm dừng: tam giác Play trắng phủ lên nút tròn (Figma chỉ vẽ trạng thái đang phát). */
+.paused::after { content: ''; position: absolute; left: 12px; top: 9px; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent #fff; }
+.paused { background: #26b3cc; }
+.time { font-weight: 300; font-size: 14px; min-width: 41px; }
+.range { -webkit-appearance: none; appearance: none; height: 15px; background: transparent; margin: 0; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, rgba(38, 179, 204, 0.8) var(--p), rgba(38, 179, 204, 0.3) var(--p)); }
+.range::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, rgba(38, 179, 204, 0.8) var(--p), rgba(38, 179, 204, 0.3) var(--p)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #fff; margin-top: -4.5px; border: 0; }
+.range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 0; }
+.range:disabled { cursor: default; }
+.range:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.track { width: 900px; }
+.vol { display: flex; gap: 10px; align-items: center; }
+.volRange { width: 50px; }

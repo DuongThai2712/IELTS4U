@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 14">
+<g id="Ellipse 10" filter="url(#filter0_f_0_21)">
+<circle cx="55" cy="55" r="50" fill="#F7F0DF"/>
+</g>
+<g id="dashicons:welcome-learn-more" clip-path="url(#clip0_0_21)">
+<path id="Vector" d="M54.9992 55L30.1325 45.0666L31.6659 81.6666H24.9992L26.5992 43.6333L21.6659 41.6666L54.9992 28.3333L88.3325 41.6666L54.9992 55ZM54.9992 38.3333C53.1659 38.3333 51.6659 39.0666 51.6659 40C51.6659 40.9333 53.1659 41.6666 54.9992 41.6666C56.8325 41.6666 58.3325 40.9333 58.3325 40C58.3325 39.0666 56.8325 38.3333 54.9992 38.3333ZM54.9992 58.3333L73.5659 50.9C75.9325 54.0333 77.5659 57.8 78.0992 61.9C77.0992 61.7666 76.0659 61.6666 74.9992 61.6666C66.4992 61.6666 59.0659 66.2333 54.9992 73.0333C52.934 69.57 50.0055 66.702 46.4998 64.7096C42.9942 62.7172 39.0315 61.6687 34.9992 61.6666C33.9325 61.6666 32.8992 61.7666 31.8992 61.9C32.4325 57.8 34.0659 54.0333 36.4325 50.9L54.9992 58.3333Z" fill="#8A9B83"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_21" x="0" y="0" width="110" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.5" result="effect1_foregroundBlur_0_21"/>
+</filter>
+<clipPath id="clip0_0_21">
+<rect width="66.6667" height="66.6667" fill="white" transform="translate(21.6659 21.6666)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,17 @@
+/* MD05 Xác nhận nộp bài (243:369) / MD06 Nộp bài thành công (243:395): nền #efe2cf, bo 16, nút L 60px. */
+.box { width: 566px; background: #efe2cf; border: 1px solid #e2e8f0; border-radius: 16px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06)); padding: 24px 16px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.narrow { width: 412px; padding: 24px 20px; }
+.text { width: 308px; display: flex; flex-direction: column; gap: 8px; text-align: center; line-height: normal; }
+.narrow .text { width: 100%; }
+.text h2 { margin: 0; font-weight: 500; font-size: 18px; }
+.text p { margin: 0; font-weight: 300; font-size: 16px; }
+.text small { font-weight: 300; font-size: 14px; }
+.row { width: 100%; display: flex; gap: 20px; justify-content: center; }
+.col { width: 245px; display: flex; flex-direction: column; gap: 15px; }
+.btn { height: 60px; padding: 0 20px; border-radius: 11px; font-family: inherit; font-weight: 500; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.row .btn { width: 230px; }
+.primary { background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+.outline { background: #efe2cf; border: 1px solid var(--brand); color: var(--brand); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.err { margin: 0; color: #b42318; font-size: 14px; }

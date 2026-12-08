@@ -1,0 +1,23 @@
+/* SCR37 · Viết đánh giá (465:537) — khung 1440 (ảnh Figma thu nhỏ 900/1440). */
+.page { width: 1440px; padding: 62px 0 120px 112px; }
+.head { display: flex; align-items: center; gap: 20px; }
+.head h1 { margin: 0; font-weight: 700; font-size: 40px; line-height: normal; color: #000; }
+.back { display: inline-block; margin-top: 44px; font-weight: 300; font-size: 16px; line-height: normal; color: var(--brand); }
+.who { width: 1227px; display: flex; align-items: center; gap: 13px; margin-top: 50px; padding: 16px; border: 1px solid #e1b16e; border-radius: 13px; }
+.av { width: 80px; height: 80px; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 40px; background: #d9d9d9; font-weight: 300; font-size: 22px; color: #5a3a12; }
+.av img { width: 100%; height: 100%; object-fit: cover; }
+.who b { display: block; font-weight: 600; font-size: 32px; line-height: normal; }
+.who span { font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+.stars { display: flex; gap: 50px; margin: 64px 0 0 300px; }
+.stars button { padding: 0; border: 0; background: none; cursor: pointer; filter: grayscale(1) brightness(1.75); opacity: 0.85; transition: transform 0.1s; }
+.stars button.on { filter: none; opacity: 1; }
+.stars button:hover { transform: scale(1.08); }
+.stars img { display: block; width: 75px; height: auto; }
+.area { display: block; width: 1227px; height: 253px; margin-top: 98px; padding: 18px 16px; background: transparent; border: 1px solid #e1b16e; border-radius: 13px; resize: vertical; font-weight: 300; font-size: 32px; letter-spacing: 1.6px; outline: 0; }
+.area::placeholder { color: #857b7b; }
+.area:focus { border-color: var(--brand); }
+.actions { width: 1227px; display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 24px; }
+.send { width: 156px; height: 51px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 16px; color: #fff; cursor: pointer; }
+.send:disabled { opacity: 0.6; cursor: default; }
+.err { color: #b91c1c; font-size: 15px; }
+.back:focus-visible, .stars button:focus-visible, .send:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

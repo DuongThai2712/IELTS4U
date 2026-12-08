@@ -1,0 +1,21 @@
+/* SCR-16 (116:728): thẻ 1334×120 bo 20 viền đen, tên Medium 30, dòng phụ Light 22 #5c5549. */
+.list { margin: 0; padding: 16px 48px 0; list-style: none; display: flex; flex-direction: column; gap: 19px; }
+.card { position: relative; width: 1334px; height: 120px; border: 1px solid #000; border-radius: 20px; }
+.card > * { position: absolute; }
+.av { left: 35px; top: 34px; }
+.name { left: 133px; top: 21px; max-width: 760px; font-weight: 500; font-size: 30px; line-height: normal; color: #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { left: 133px; top: 69px; margin: 0; display: block; font-weight: 300; font-size: 22px; line-height: normal; color: #5c5549; white-space: pre; }
+.meta b { font-weight: 700; }
+.meta img { margin-left: 14px; vertical-align: 1px; }
+.chat { left: 950px; top: 33px; width: 167px; height: 53px; border: 1px solid rgba(196, 127, 44, 0.67); border-radius: 20px; background: none; font-size: 23px; line-height: normal; color: #553911; cursor: pointer; }
+.chat:hover { background: #fbf2e3; }
+.card > .moreWrap { position: absolute; left: 1160px; top: 33px; }
+.more { width: 62px; height: 52px; border: 1px solid #d9ae79; border-radius: 10px; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.more img { display: block; }
+.moreOn { background: #f5dfb8; border-color: #a36116; }
+.chat:focus-visible, .more:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.empty { margin-top: 365px; display: flex; flex-direction: column; align-items: center; gap: 72px; }
+.empty p { margin: 0; font-weight: 600; font-size: 24px; line-height: normal; color: #000; }
+.emptyBtn { width: 156px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; font-weight: 500; font-size: 14px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+.emptyBtn:hover { background: var(--brand-hover); }
+.none { margin: 40px 48px; font-weight: 300; font-size: 18px; color: #5c5549; }

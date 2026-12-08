@@ -1,0 +1,33 @@
+/* Hộp thoại biểu mẫu của khu quản trị (Chặn IP thủ công, Khóa tài khoản, IP đang bị chặn) — dựng thẳng trong code theo khung MD2 (116:1037) và ô nhập SCR39 (chủ dự án duyệt vòng 19). */
+.box { width: 915px; background: #f7f0df; border-radius: 20px; padding: 56px 44px 29px; }
+.title { margin: 0; font-weight: 600; font-size: 30px; line-height: normal; color: #2f2a24; }
+.card { margin-top: 20px; width: 827px; background: #fff; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.04)); }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-weight: 600; font-size: 14px; color: #292a26; line-height: normal; }
+.field input, .field select { width: 100%; padding: 10px 12px; background: #fff; border: 1px solid #dfd3c5; border-radius: 8px; font-family: inherit; font-size: 16px; color: #292a26; line-height: normal; }
+.field input[aria-invalid='true'] { border-color: #b42318; }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.hint { margin: 0; font-size: 13px; color: #8a8980; line-height: normal; }
+.err { margin: 0; font-size: 13px; color: #b42318; }
+.warn { margin-top: 20px; width: 827px; background: #f9f2eb; border: 1px solid var(--brand); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.warnIcon { width: 48px; height: 48px; border-radius: 24px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.warn p { margin: 0; flex: 1; font-weight: 300; font-size: 18px; line-height: 24px; color: #2f2a24; }
+.actions { margin-top: 26px; width: 827px; display: flex; justify-content: flex-end; gap: 16px; }
+.cancel, .ok { width: 180px; height: 52px; border-radius: 11px; font-family: var(--font-inter), Inter, sans-serif; font-size: 18px; cursor: pointer; }
+.cancel { background: #fff; border: 1px solid #d6c4a8; color: #6d665d; font-weight: 500; }
+.ok { background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); color: #fff; font-weight: 600; box-shadow: 0 2px 2.5px rgba(196, 127, 44, 0.18); }
+.ok:disabled, .cancel:disabled { opacity: 0.6; cursor: default; }
+.cancel:focus-visible, .ok:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.formErr { margin-top: 16px; }
+.who { font-weight: 600; font-size: 24px; color: #2f2a24; line-height: normal; }
+.whoSub { margin-top: 4px; font-weight: 300; font-size: 16px; color: #6d665d; line-height: normal; }
+.list { display: flex; flex-direction: column; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eedfc1; }
+.item:last-child { border-bottom: 0; }
+.itemMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: normal; }
+.itemMain strong { font-weight: 600; font-size: 14px; color: #292a26; }
+.itemMain span { font-size: 13px; color: #8a8980; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unblock { padding: 5px 10px; border-radius: 6px; background: #fff; border: 1px solid #e6c797; color: #886234; font-family: inherit; font-weight: 500; font-size: 12px; cursor: pointer; }
+.unblock:disabled { opacity: 0.6; cursor: default; }
+.empty { font-size: 14px; color: #8a8980; }
+.scroll { max-height: 360px; overflow: auto; }

@@ -1,0 +1,90 @@
+/* SCR24 · Dashboard tiến độ (278:1000) / Trống (271:850). Gốc .board = mép trái khung 1440, ngay dưới hàng tab (y = 305). */
+.board { margin-left: -112px; width: 1440px; position: relative; padding-bottom: 70px; }
+.boardEmpty { padding-bottom: 61px; }
+
+.filters { display: flex; gap: 60px; align-items: center; margin: 59px 0 0 113px; }
+.filter { display: flex; gap: 20px; align-items: center; }
+.filterLabel { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 20px; color: #e1b16e; white-space: nowrap; }
+
+.kpis { display: flex; gap: 20px; justify-content: center; margin-top: 42px; }
+.kpi { display: flex; gap: 30px; align-items: center; padding: 20px; background: #f6f1e5; border: 3px solid #e1b16e; border-radius: 12px; }
+.kpiIcon { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; flex: none; }
+.kpiText { width: 303px; display: flex; flex-direction: column; gap: 8px; color: #000; }
+.kpiText p { margin: 0; line-height: normal; }
+.kpiLabel { font-weight: 300; font-size: 20px; letter-spacing: 1px; }
+.kpiValue { font-weight: 600; font-size: 32px; }
+.kpiNote { font-weight: 300; font-size: 16px; }
+.up { color: #25b405; }
+.down { color: #d92d20; }
+
+.chartHead { margin: 57px 0 0 113px; width: 1077px; display: flex; align-items: center; justify-content: space-between; }
+.chartHead h2, .cardTitle { margin: 0; display: flex; gap: 15px; align-items: center; font-weight: 600; font-size: 20px; line-height: normal; color: #000; white-space: nowrap; }
+.seg { display: flex; gap: 4px; padding: 4px; background: #d59133; border-radius: 20px; }
+.seg button { padding: 6px 20px; border: 0; border-radius: 16px; background: #d59133; color: #fff; font-weight: 500; font-size: 18px; line-height: normal; cursor: pointer; white-space: nowrap; }
+.seg button.segOn { background: #8a5a1f; }
+.seg button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+.chart { position: relative; height: 264px; margin-top: 26px; }
+.yAxis { position: absolute; left: 113px; top: 0; width: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 20px; font-weight: 700; font-size: 16px; line-height: normal; }
+.plot { position: absolute; left: 149px; top: 11px; overflow: visible; }
+.ptLabel { font-family: inherit; font-weight: 500; font-size: 16px; fill: #ff0000; }
+.xAxis { position: absolute; top: 244px; left: 0; width: 100%; height: 20px; }
+.xAxis span { position: absolute; top: 0; transform: translateX(-50%); font-weight: 700; font-size: 16px; line-height: normal; white-space: nowrap; }
+
+.row2 { display: flex; justify-content: center; gap: 81px; padding: 10px 20px; margin-top: 100px; }
+.card { box-sizing: border-box; width: 502px; min-height: 273px; padding: 20px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: #f6f1e5; border: 3px solid #e1b16e; border-radius: 12px; }
+.card .cardTitle { width: 401px; }
+.skills { display: flex; gap: 20px; justify-content: center; width: 100%; }
+.skill { width: 85.283px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.ring { position: relative; width: 64px; height: 64px; }
+.ring svg { display: block; }
+.ring span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #000; line-height: normal; }
+.ring b { font-weight: 500; font-size: 18px; }
+.ring small { font-weight: 300; font-size: 11px; }
+.skillName { margin: 0; width: 100%; display: flex; gap: 5px; align-items: center; font-weight: 500; font-size: 15px; line-height: normal; white-space: nowrap; }
+
+.analysis { border-radius: 16px; padding: 20px 24px; gap: 16px; }
+.analysis .cardTitle { width: 100%; }
+.anRow { width: 100%; min-height: 129px; display: flex; align-items: center; justify-content: space-between; }
+.strong, .weak { align-self: flex-start; display: flex; flex-direction: column; gap: 8px; }
+.strong { width: 100px; }
+.weak { width: 192px; }
+.strong h3, .weak h3 { margin: 0; font-weight: 500; font-size: 18px; line-height: normal; color: #000; white-space: nowrap; }
+.strong h3 { color: #1f9b00; }
+.strong p, .weakItem p { margin: 0; display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 15px; line-height: normal; white-space: nowrap; }
+.weakItem { display: flex; flex-direction: column; gap: 4px; }
+.weakItem p { align-items: flex-start; }
+.weakItem ul { margin: 0; padding-left: 21px; list-style: disc; font-weight: 300; font-size: 14px; line-height: normal; }
+.divider { width: 1px; height: 133px; background: #c7c7c7; flex: none; }
+.none { margin: 0; font-weight: 300; font-size: 14px; color: #555; }
+.overall { position: relative; width: 76px; height: 76px; flex: none; }
+.overall svg { display: block; }
+.overall span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: normal; color: #000; }
+.overall small { font-weight: 500; font-size: 12px; }
+.overall b { font-weight: 600; font-size: 18px; }
+
+.row3 { display: flex; gap: 81px; align-items: flex-start; margin: 36px 0 0 187px; }
+.rec { width: 484px; min-height: 0; padding: 20px 24px; gap: 16px; align-items: flex-start; }
+.rec .cardTitle { width: auto; }
+.recBody { display: flex; gap: 30px; align-items: center; width: 100%; }
+.cover { width: 100px; height: 130px; border-radius: 16px; object-fit: cover; flex: none; }
+.recText { width: 230px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.recText > div { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.recText p { margin: 0; font-weight: 300; font-size: 14px; line-height: normal; color: #000; }
+.recText p.recTitle { width: 252px; font-weight: 500; font-size: 18px; }
+.goal { min-height: 0; border-radius: 16px; padding: 20px 24px; gap: 20px; }
+.goal .cardTitle { width: 100%; }
+.goalBody { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+.goalText { margin: 0; font-weight: 500; font-size: 18px; line-height: normal; }
+.goalBar { display: flex; gap: 20px; align-items: center; justify-content: center; }
+.goalBar b { font-weight: 600; font-size: 20px; line-height: normal; }
+.track { display: block; width: 372px; height: 12px; background: #efe2cf; border-radius: 100px; overflow: hidden; }
+.track i { display: block; height: 100%; background: #d99535; border-radius: 100px; }
+.goalBtn { box-sizing: border-box; width: 275px; padding: 20px; text-align: center; background: #f6f1e5; border: 2px solid #e1b16e; border-radius: 10px; color: #c47f2c; font-weight: 600; font-size: 14px; line-height: normal; }
+.goalBtn:hover { background: #efe2cf; }
+
+.empty { box-sizing: border-box; margin: 66px 0 0 57px; width: 1327px; height: 430px; padding-top: 45px; display: flex; flex-direction: column; align-items: center; background: #f7f0df; border: 2px dashed #e1b16e; border-radius: 15px; }
+.empty h2 { margin: 48px 0 0; font-weight: 600; font-size: 32px; line-height: normal; }
+.empty p { margin: 30px 0 0; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
+.emptyBtn { margin-top: 48px; width: 244px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid rgba(0, 0, 0, 0.06); background: var(--brand); color: #fff; font-weight: 500; font-size: 16px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); }
+.emptyBtn:hover { background: var(--brand-hover); }

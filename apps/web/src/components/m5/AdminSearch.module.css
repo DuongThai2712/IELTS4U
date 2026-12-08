@@ -1,0 +1,17 @@
+/* DD13 · Tìm kiếm quản trị (2060:450): thẻ trắng 420 viền #e0d6c0 bo 12, p16 gap12. */
+.panel { position: absolute; z-index: 60; left: 0; top: 10px; width: 420px; max-height: calc(100vh - 40px); overflow: auto; background: #fff; border: 1px solid #e0d6c0; border-radius: 12px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.08)); padding: 16px; display: flex; flex-direction: column; gap: 12px; white-space: normal; text-align: left; }
+.input { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid #e1b16e; border-radius: 10px; }
+.input img { flex: none; }
+.input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font-family: inherit; font-weight: 300; font-size: 16px; line-height: normal; color: #000; }
+.input button { padding: 0; border: 0; background: none; font-weight: 300; font-size: 14px; color: #857b7b; cursor: pointer; }
+.input:focus-within { outline: 2px solid var(--brand); outline-offset: 1px; }
+.rule { display: block; height: 1px; width: 100%; background: #efe2cf; }
+.group { display: flex; justify-content: space-between; font-weight: 300; font-size: 14px; line-height: normal; color: #857b7b; white-space: nowrap; }
+.group a { color: #c47f2c; }
+.group a:hover { text-decoration: underline; }
+.item { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; font-weight: 300; line-height: normal; }
+.item b { font-weight: 300; font-size: 16px; color: #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item span { font-size: 14px; color: #857b7b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item:hover b { text-decoration: underline; }
+.item:focus-visible, .group a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.hint { margin: 0; font-weight: 300; font-size: 14px; color: #857b7b; }

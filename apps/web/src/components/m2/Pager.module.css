@@ -1,0 +1,14 @@
+/* pagination-row (384:718): nút trắng viền #e0d6c0 bo 6, trang hiện tại nền brand chữ trắng SemiBold 13. */
+.row { display: flex; gap: 6px; align-items: center; }
+.group { display: contents; }
+.arrow, .num, .on { display: flex; align-items: center; border-radius: 6px; font-family: inherit; font-size: 13px; line-height: normal; cursor: pointer; }
+.arrow { padding: 6px 10px; background: #fff; border: 1px solid #e0d6c0; }
+.arrow img { display: block; }
+.num { padding: 6px 12px; background: #fff; border: 1px solid #e0d6c0; color: #555; }
+.on { padding: 7px 13px; background: var(--brand); border: 0; color: #fff; font-weight: 600; }
+.arrow:disabled { opacity: 0.5; cursor: default; }
+.dots { font-size: 13px; color: #555; }
+.size { position: relative; display: flex; align-items: center; background: #fff; border: 1px solid #e0d6c0; border-radius: 6px; }
+.size select { appearance: none; border: 0; background: none; font-family: inherit; font-size: 13px; color: #555; line-height: normal; padding: 6px 30px 6px 12px; cursor: pointer; }
+.size img { position: absolute; right: 12px; pointer-events: none; }
+.arrow:focus-visible, .num:focus-visible, .on:focus-visible, .size:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }

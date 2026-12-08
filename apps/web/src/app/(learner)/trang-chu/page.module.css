@@ -1,0 +1,29 @@
+/* SCR44 · Trang chủ (2024:397). Tọa độ Figma trừ 100px header: hero y=23, thẻ số y=380, gợi ý/mục tiêu y=550,
+   "ĐỀ THI GỢI Ý" y=850, thẻ đề y=920, "KHÓA HỌC CỦA BẠN" y=1490, thẻ khóa học y=1560. */
+.page { padding-bottom: 120px; }
+.kpis { margin: 47px 0 0 112px; }
+.row { position: relative; height: 300px; margin-top: 72px; }
+.row > section { position: absolute; top: 0; }
+.rec { left: 112px; }
+.goal { left: 866px; }
+.h2 { margin: 0 0 0 112px; font-weight: 600; font-size: 32px; line-height: normal; color: #000; }
+.exams { position: relative; height: 500px; margin: 31px 0 70px; }
+.exams > * { position: absolute; top: 0; }
+.exams > :nth-child(1) { left: 121px; }
+.exams > :nth-child(2) { left: 568px; }
+.exams > :nth-child(3) { left: 1014px; }
+.courses { display: flex; gap: 40px; margin: 31px 0 0 112px; }
+.course { width: 450px; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
+.cover { height: 180px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.text { display: flex; flex-direction: column; gap: 5px; line-height: normal; color: #000; }
+.text h3 { margin: 0; font-weight: 600; font-size: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text p { margin: 0; font-weight: 300; font-size: 25px; letter-spacing: 1.25px; }
+.stats { display: flex; gap: 12px; align-items: center; justify-content: center; font-weight: 300; font-size: 16px; line-height: normal; color: #000; white-space: nowrap; }
+.stats span { display: flex; align-items: center; gap: 5px; }
+.stats b { font-weight: 700; }
+.go { height: 52px; display: flex; align-items: center; justify-content: center; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); color: #fff; font-weight: 500; font-size: 16px; }
+.go:hover { background: var(--brand-hover); }
+.go:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.none { margin: 24px 0 70px 112px; font-weight: 300; font-size: 20px; color: #5c5549; }
+.none a { color: var(--brand); text-decoration: underline; }

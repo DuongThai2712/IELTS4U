@@ -1,0 +1,14 @@
+/* ST01–ST04 (Figma 2066:442/527/611/695): khung viền đứt #e1b16e 1327×430, cách header 61px; icon 80, tiêu đề Heading2, mô tả Body1, nút Primary M 244. */
+.page { min-height: 100vh; background: var(--cream); }
+.scroll { overflow-x: auto; }
+.guestBar { position: relative; height: 100px; max-width: 1440px; margin: 0 auto; }
+.main { max-width: 1440px; margin: 0 auto; position: relative; padding: 61px 0 80px 57px; }
+.card { position: relative; width: 1327px; height: 430px; border: 2px dashed #e1b16e; border-radius: 15px; background: #f7f0df; }
+.icon { position: absolute; left: 621px; top: 45px; width: 80px; height: 80px; }
+.spin { animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.title { position: absolute; left: 50%; transform: translateX(-50%); top: 173px; width: 800px; text-align: center; font-weight: 600; font-size: 32px; line-height: normal; color: #000; margin: 0; }
+.text { position: absolute; left: 50%; transform: translateX(-50%); top: 243px; width: 800px; text-align: center; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; color: #000; margin: 0; }
+.action { position: absolute; left: 50%; transform: translateX(-50%); top: 316px; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.inner { padding: 61px 0 80px 57px; }
