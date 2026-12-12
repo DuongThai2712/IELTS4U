@@ -1,20 +1,26 @@
 /* SCR41 · Diễn đàn (2008:781) — khung 1440, tọa độ trừ header 100. */
-.page { position: relative; width: 1440px; padding: 62px 0 120px 112px; }
-.head { display: flex; align-items: center; gap: 20px; }
-.head h1 { margin: 0; font-weight: 700; font-size: 40px; line-height: normal; color: #000; }
-.search { position: absolute; left: 905px; top: 72px; width: 469px; height: 66px; display: flex; align-items: center; gap: 15px; padding: 20px; background: #f6f1e5; border: 1px solid #e1b16e; border-radius: 10px; }
+.page { position: relative; width: 1440px; padding: 40px 0 120px 112px; }
+.hero { width: 1216px; margin-bottom: 34px; padding: 32px 44px; border-radius: 20px; background: linear-gradient(120deg, #1d2b1a 0%, #2f5d33 55%, #4c8a4f 100%); color: #fff; overflow: hidden; position: relative; }
+.hero::after { content: ''; position: absolute; right: -60px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(220, 245, 200, 0.3), transparent 70%); }
+.heroText h1 { margin: 0 0 10px; font-weight: 700; font-size: 40px; line-height: normal; letter-spacing: 1px; }
+.heroText p { margin: 0; max-width: 640px; font-weight: 300; font-size: 18px; line-height: 1.5; color: #e2f0dc; }
+.search { position: relative; left: auto; top: auto; width: 469px; height: 66px; display: flex; align-items: center; gap: 15px; padding: 20px; background: #f6f1e5; border: 1px solid #e1b16e; border-radius: 10px; margin-bottom: 30px; }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-weight: 300; font-size: 20px; letter-spacing: 1px; color: #000; }
 .search input::placeholder { color: var(--brand); }
 .search:focus-within { border-color: var(--brand); }
-.cats { position: relative; display: flex; gap: 38px; margin-top: 83px; width: 1262px; }
-.cat, .catOn { width: 156px; height: 44px; padding: 0 12px; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; background: var(--brand); filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 14px; color: #fff; cursor: pointer; }
+.cats { position: relative; display: flex; gap: 14px; flex-wrap: wrap; }
+.cat, .catOn { height: 44px; padding: 0 22px; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; background: var(--brand); filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 14px; color: #fff; cursor: pointer; }
 .catOn { background: var(--brand-pressed); filter: none; }
 .post { position: absolute; right: 0; top: 0; width: 180px; height: 44px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #d6c4a8; border-radius: 11px; font-weight: 500; font-size: 14px; color: var(--brand); }
-.cols { display: flex; gap: 32px; align-items: flex-start; margin-top: 41px; }
+.cols { display: flex; gap: 32px; align-items: flex-start; margin-top: 34px; }
 .list { width: 860px; display: flex; flex-direction: column; gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
 .tags, .meta { display: flex; align-items: center; gap: 10px; line-height: normal; }
 .chip { padding: 4px 12px; background: #efe2cf; border-radius: 8px; font-weight: 300; font-size: 14px; color: var(--brand-pressed); }
+.chip_ANNOUNCEMENT { background: #dbeafe; color: #1d4ed8; }
+.chip_TIP { background: #fef3c7; color: #92400e; }
+.chip_NEWS { background: #dcfce7; color: #166534; }
+.chip_DISCUSSION { background: #ede9fe; color: #5b21b6; }
 .pin { padding: 4px 12px; background: var(--brand); border-radius: 8px; font-weight: 300; font-size: 14px; color: #fff; }
 .grow { flex: 1; }
 .tags time { font-weight: 300; font-size: 14px; color: #857b7b; }

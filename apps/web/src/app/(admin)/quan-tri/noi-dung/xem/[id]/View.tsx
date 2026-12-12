@@ -16,6 +16,16 @@ const EVENT: Record<string, string> = {
   SUBMITTED: 'Gửi duyệt', RESUBMITTED: 'Gửi duyệt lại', REJECTED: 'Từ chối', APPROVED: 'Đã duyệt', WITHDRAWN: 'Rút về nháp', REMOVED: 'Đã gỡ', RESTORED: 'Khôi phục', REVISION_APPROVED: 'Bản sửa được duyệt',
 };
 
+/** datetime-local coi như giờ Việt Nam (UTC+7, không DST) → ISO UTC cho API. */
+function vnPublishIso(v: string): string {
+  return new Date(v.slice(0, 16) + ':00+07:00').toISOString();
+}
+
+/** Giá trị min cho datetime-local theo giờ Việt Nam, định dạng "YYYY-MM-DDTHH:mm". */
+function vnMinLocal(): string {
+  return new Date(Date.now() + 60000).toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).slice(0, 16).replace(' ', 'T');
+}
+
 /** SCR-15 · Chi tiết nội dung chờ duyệt (145:453) + SCR32 từ chối (397:1202) / phê duyệt (397:1298) + MD-07 xác nhận (145:623). */
 export default function View() {
   const id = usePathSegment(3);
@@ -72,7 +82,10 @@ export default function View() {
     setBusy(true);
     setErr('');
     try {
-      await api(`/mod/contents/${doc!.id}/approve`, { method: 'POST', body: { note_to_contributor: note.trim() || null, publish_at: when === 'later' && at ? new Date(at).toISOString() : null } });
+      // Chuyển "YYYY-MM-DDTHH:mm" (giờ Việt Nam UTC+7) sang ISO 8601 đầy đủ trước khi gửi.
+      // Tránh Date() tự parse theo timezone browser có thể khác UTC+7.
+      const publishAt = when === 'later' && at ? vnPublishIso(at) : null;
+      await api(`/mod/contents/${doc!.id}/approve`, { method: 'POST', body: { note_to_contributor: note.trim() || null, publish_at: publishAt } });
       router.push('/quan-tri/noi-dung/hang-cho/');
     } catch (e) {
       fail(e);
@@ -84,7 +97,11 @@ export default function View() {
   /** SCR32 phê duyệt → "Hiển thị ngay" cần xác nhận lần cuối bằng MD-07; "Lên lịch" duyệt luôn. */
   const approveStep = () => {
     if (when === 'later') {
-      if (!at || new Date(at).getTime() <= Date.now()) return setErr('Vui lòng chọn thời điểm hiển thị trong tương lai.');
+      if (!at) return setErr('Vui lòng chọn thời điểm hiển thị.');
+      // datetime-local trả về "YYYY-MM-DDTHH:mm" (không có timezone).
+      // Coi đây là giờ Việt Nam (UTC+7) để tránh nhầm múi giờ khi so sánh.
+      const localMs = new Date(at.slice(0, 16) + ':00+07:00').getTime();
+      if (isNaN(localMs) || localMs <= Date.now()) return setErr('Vui lòng chọn thời điểm hiển thị trong tương lai.');
       return void approve();
     }
     setErr('');
@@ -228,7 +245,7 @@ export default function View() {
             <label className={s.radioA}>
               <input type="radio" name="when" checked={when === 'later'} onChange={() => setWhen('later')} />
               <span className={s.ringA}><img src="/figma/m2/a-radio.svg" alt="" width={25.6} height={25.6} />{when === 'later' && <img src="/figma/m2/a-dot.svg" alt="" width={10.91} height={10.91} className={s.dotA} />}</span>
-              <span className={s.later}>Lên lịch hiển thị{when === 'later' && <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} aria-label="Thời điểm hiển thị" />}</span>
+              <span className={s.later}>Lên lịch hiển thị{when === 'later' && <input type="datetime-local" value={at} min={vnMinLocal()} onChange={(e) => { setAt(e.target.value); setErr(''); }} aria-label="Thời điểm hiển thị" />}</span>
             </label>
           </div>
           <p className={s.dLabel} style={{ top: 272, left: 37 }}>Ghi chú cho người đóng góp</p>

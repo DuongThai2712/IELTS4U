@@ -78,9 +78,13 @@ class ModerationController extends Controller
     public function approve(Request $r, string $id): JsonResponse
     {
         $d = Input::validate($r->all(), ['publish_at' => 'nullable|date', 'note_to_contributor' => 'nullable|string|max:500']);
-        $at = isset($d['publish_at']) ? CarbonImmutable::parse($d['publish_at'])->utc() : null;
-        if ($at && $at->isPast()) {
-            $at = null;
+        $at = null;
+        if (! empty($d['publish_at'])) {
+            $parsed = CarbonImmutable::parse($d['publish_at'])->utc();
+            if ($parsed->isPast()) {
+                throw ApiError::validation(['publish_at' => 'Thời điểm hiển thị phải ở tương lai. Hãy chọn lại hoặc chọn "Hiển thị ngay".']);
+            }
+            $at = $parsed;
         }
         $c = Content::find($id) ?? throw ApiError::notFound();
 

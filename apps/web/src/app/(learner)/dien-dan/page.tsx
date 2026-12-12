@@ -67,10 +67,12 @@ export default function ForumPage() {
 
   return (
     <div className={s.page}>
-      <div className={s.head}>
-        <img src="/figma/m2/fo-book.svg" alt="" width={70} height={70} />
-        <h1>DIỄN ĐÀN</h1>
-      </div>
+      <section className={s.hero}>
+        <div className={s.heroText}>
+          <h1>DIỄN ĐÀN IELTS4U</h1>
+          <p>Cộng đồng học viên chia sẻ kinh nghiệm, mẹo luyện thi và thảo luận lộ trình cùng nhau.</p>
+        </div>
+      </section>
       <label className={s.search}>
         <img src="/figma/m2/fo-search.svg" alt="" width={15.63} height={15.63} />
         <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Tìm kiếm bài đăng ...." maxLength={100} aria-label="Tìm kiếm bài đăng" />
@@ -94,8 +96,8 @@ export default function ForumPage() {
           {state === 'ok' && res?.data.map((p) => (
             <article key={p.id} className={s.card}>
               <div className={s.tags}>
-                <span className={s.chip}>{CATEGORY_LABEL[p.category]}</span>
-                {p.pinned && <span className={s.pin}>📌 Đã ghim</span>}
+                <span className={`${s.chip} ${s['chip_' + p.category]}`}>{CATEGORY_LABEL[p.category]}</span>
+                {p.pinned && <span className={s.pin}>📌 Ghim</span>}
                 <span className={s.grow} />
                 <time dateTime={p.publish_at ?? undefined}>{relTime(p.publish_at)}</time>
               </div>

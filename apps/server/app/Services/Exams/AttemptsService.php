@@ -166,7 +166,9 @@ class AttemptsService
                 $urls[$k] = $this->storage->signedUrl($k, StorageService::imageMime($k), 3 * 3600)['url'];
             }
         }
-        $audio = $skill === 'LISTENING' && $section->audio_key ? $this->storage->signedUrl($section->audio_key, 'audio/mpeg', 3 * 3600) : null;
+        $audio = $skill === 'LISTENING' && $section->audio_key
+            ? $this->storage->signedUrl($section->audio_key, str_ends_with($section->audio_key, '.wav') ? 'audio/wav' : 'audio/mpeg', 3 * 3600)
+            : null;
 
         return [
             'attempt_id' => $a->id,

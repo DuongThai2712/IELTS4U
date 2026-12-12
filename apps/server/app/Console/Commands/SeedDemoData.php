@@ -304,7 +304,7 @@ class SeedDemoData extends Command
         $stats = [];
         $seenLive = 0;
         foreach ($questions as $q) {
-            if (! in_array($q['skill'], ['LISTENING', 'READING'], true) || ($graded && ! in_array($q['skill'], $d['skills'], true))) {
+            if (! in_array($q->skill, ['LISTENING', 'READING'], true) || ($graded && ! in_array($q->skill, $d['skills'], true))) {
                 continue;
             }
             if (! $graded) {
@@ -314,13 +314,13 @@ class SeedDemoData extends Command
             }
             $wantCorrect = $graded && $this->mostlyCorrect($q);
             $value = $this->answerValue($q, $wantCorrect);
-            $ok = $graded ? Scoring::isCorrect($q['type'], $this->jsonArr($q['answer_key']), $value, $q['word_limit'] === null ? null : (int) $q['word_limit']) : null;
+            $ok = $graded ? Scoring::isCorrect($q->type, $this->jsonArr($q->answer_key), $value, $q->word_limit === null ? null : (int) $q->word_limit) : null;
             DB::table('attempt_answers')->insert([
-                'attempt_id' => $a->id, 'question_id' => $q['id'], 'value' => $this->j($value), 'correct' => $ok === null ? null : ($ok ? 1 : 0), 'updated_at' => $this->dt($now->subDays($d['days'])->addMinutes(20)),
+                'attempt_id' => $a->id, 'question_id' => $q->id, 'value' => $this->j($value), 'correct' => $ok === null ? null : ($ok ? 1 : 0), 'updated_at' => $this->dt($now->subDays($d['days'])->addMinutes(20)),
             ]);
             if ($graded) {
-                $stats[$q['skill']]['total'] = ($stats[$q['skill']]['total'] ?? 0) + 1;
-                $stats[$q['skill']]['correct'] = ($stats[$q['skill']]['correct'] ?? 0) + ($ok ? 1 : 0);
+                $stats[$q->skill]['total'] = ($stats[$q->skill]['total'] ?? 0) + 1;
+                $stats[$q->skill]['correct'] = ($stats[$q->skill]['correct'] ?? 0) + ($ok ? 1 : 0);
             }
         }
 
@@ -522,8 +522,8 @@ class SeedDemoData extends Command
             'Writing' => [$ids['sample-approved']],
         ];
         foreach ($tagMap as $tag => $cids) {
-            Tag::query()->updateOrCreate(['name' => $tag], ['created_at' => $now]);
-            $tagId = Tag::query()->where('name', $tag)->value('id');
+            $tagRow = Tag::query()->firstOrCreate(['name' => $tag], ['id' => Crypto::newId(), 'created_at' => $now]);
+            $tagId = $tagRow->id;
             foreach ($cids as $cid) {
                 DB::table('content_tag')->updateOrInsert(['content_id' => $cid, 'tag_id' => $tagId]);
             }
@@ -730,6 +730,7 @@ class SeedDemoData extends Command
         $convId = $this->id('conversation:learner-friend');
         DB::table('conversations')->where('id', $convId)->delete();
         DB::table('conversations')->where(['user_a' => $ca, 'user_b' => $cb])->delete();
+        DB::table('conversations')->insert(['id' => $convId, 'user_a' => $ca, 'user_b' => $cb, 'last_message_id' => null, 'last_message_at' => null, 'created_at' => $this->dt($now->subDays(2))]);
         $msgs = [
             ['sender' => 'friend', 'body' => 'Minh Anh ơi, tối nay ôn Speaking Part 2 không?', 'minutes' => 180, 'client' => 'demo-f1'],
             ['sender' => 'learner', 'body' => 'Được, mình sẽ luyện cue card về môi trường.', 'minutes' => 175, 'client' => 'demo-l1'],
@@ -747,7 +748,7 @@ class SeedDemoData extends Command
             $lastId = $mid;
             $lastAt = $at;
         }
-        DB::table('conversations')->insert(['id' => $convId, 'user_a' => $ca, 'user_b' => $cb, 'last_message_id' => $lastId, 'last_message_at' => $this->dt($lastAt), 'created_at' => $this->dt($now->subDays(2))]);
+        DB::table('conversations')->where('id', $convId)->update(['last_message_id' => $lastId, 'last_message_at' => $this->dt($lastAt)]);
         DB::table('conversation_members')->insert([
             ['conversation_id' => $convId, 'user_id' => $this->u('learner')->id, 'last_read_id' => null, 'last_read_at' => null],
             ['conversation_id' => $convId, 'user_id' => $this->u('friend')->id, 'last_read_id' => $lastId, 'last_read_at' => $this->dt($lastAt)],
@@ -762,11 +763,13 @@ class SeedDemoData extends Command
         $examTitle = Exam::query()->where('id', self::EXAM_MAIN)->value('title') ?? 'ĐỀ MẪU KỸ THUẬT - Test 1';
         $bandText = fn ($band) => $band === null ? 'đã chấm xong' : 'đã được chấm xong: band '.number_format((float) $band, 1);
 
+        $bandLearner = $bandText($learnerBand);
+        $bandFriend = $bandText($friendBand);
         $this->notify($this->u('learner')->id, 'FRIEND_REQUEST_RECEIVED', 'Lê Quốc Bảo đã gửi lời mời kết bạn', '/ban-be/loi-moi', $this->u('requester')->id, null, $now->subHours(6), null);
-        $this->notify($this->u('learner')->id, 'ATTEMPT_GRADED', "Bài \"$examTitle\" $bandText($learnerBand)", $learnerAttempt ? "/lich-su/ket-qua/{$learnerAttempt->id}/" : '/lich-su/', null, null, $now->subDays(1), null);
+        $this->notify($this->u('learner')->id, 'ATTEMPT_GRADED', "Bài \"$examTitle\" $bandLearner", $learnerAttempt ? "/lich-su/ket-qua/{$learnerAttempt->id}/" : '/lich-su/', null, null, $now->subDays(1), null);
         $this->notify($this->u('learner')->id, 'MESSAGE_RECEIVED', 'Tin nhắn mới từ Trần Thu Hà', "/tin-nhan/$convId", $this->u('friend')->id, $convId, $now->subMinutes(30), 'Ok, mình gửi thêm 3 thẻ từ vựng Academic nhé.');
         $this->notify($this->u('contributor')->id, 'CONTENT_APPROVED', 'Nội dung "Bài mẫu Writing Task 2 band 7.0" của bạn đã được duyệt', '/dong-gop/', $this->u('admin')->id, null, $now->subDay(), null);
-        $this->notify($this->u('friend')->id, 'ATTEMPT_GRADED', "Bài \"$examTitle\" $bandText($friendBand)", $friendAttempt ? "/lich-su/ket-qua/{$friendAttempt->id}/" : '/lich-su/', null, null, $now->subDays(3), null);
+        $this->notify($this->u('friend')->id, 'ATTEMPT_GRADED', "Bài \"$examTitle\" $bandFriend", $friendAttempt ? "/lich-su/ket-qua/{$friendAttempt->id}/" : '/lich-su/', null, null, $now->subDays(3), null);
     }
 
     private function notify(string $userId, string $type, string $text, string $link, ?string $actorId, ?string $groupKey, CarbonImmutable $at, ?string $encryptedText): void
