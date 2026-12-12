@@ -1,11 +1,14 @@
-﻿/* SCR21 Danh sÃ¡ch bÃ i thi (182:599; tÃ¬m tháº¥y 182:954; khÃ´ng tÃ¬m tháº¥y 182:769). Tá»a Ä‘á»™ theo khung 1440. */
+/* SCR21 Danh sÃ¡ch bÃ i thi (182:599; tÃ¬m tháº¥y 182:954; khÃ´ng tÃ¬m tháº¥y 182:769). Tá»a Ä‘á»™ theo khung 1440. */
 /* SCR21 Â· Thi thá»­. Banner chá»‰ cÃ²n khá»‘i chá»¯ (khÃ´ng dÃ¹ng áº£nh bÃ¬a Ä‘á»ƒ khá»i trÃ¹ng trang chá»§).
    CÃ¡c lá»›p .hero/.heroImg/.heroShade/.heroText gá»‘c váº«n giá»¯ vÃ¬ trang chá»§ import module nÃ y. */
 .page { position: relative; width: 1440px; padding-bottom: 80px; }
-.hero { position: relative; margin: 23px 0 0 56px; width: 1318px; height: 310px; overflow: hidden; }
+/* Banner cao 360 (trước 310) để nút "Xem hướng dẫn" không bị sát đáy. */
+.hero { position: relative; margin: 23px 0 0 56px; width: 1318px; height: 360px; overflow: hidden; }
 .heroImg { position: absolute; left: -0.02%; top: -60.51%; width: 100%; height: 210.39%; object-fit: cover; }
 .heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 24, 39, 0.19) 0%, rgba(102, 102, 102, 0.2) 100%), linear-gradient(90deg, rgba(41, 27, 18, 0.2) 0%, rgba(41, 27, 18, 0.2) 100%), linear-gradient(90deg, rgba(253, 248, 243, 0.2) 0%, rgba(253, 248, 243, 0) 100%); }
-.heroText { position: absolute; left: 65px; top: 43px; width: 539px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); color: #fff; }
+/* Căn giữa theo chiều dọc để khoảng trống trên/dưới luôn cân, dù nội dung dài ngắn khác nhau
+   (trang chủ có thêm dòng mục tiêu nên khối chữ cao hơn trang thi thử). */
+.heroText { position: absolute; left: 65px; top: 50%; transform: translateY(-50%); width: 539px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); color: #fff; }
 .heroH1 { margin: 0; font-family: var(--font-coiny), 'Coiny', cursive; font-weight: 400; font-size: 32px; line-height: normal; }
 .heroH2 { margin: 0; font-family: var(--font-coiny), 'Coiny', cursive; font-weight: 400; font-size: 25px; line-height: normal; }
 .heroP { margin: 0; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
