@@ -9,10 +9,15 @@
 .cats { display: flex; gap: 38px; margin-top: 83px; }
 .cat, .catOn { width: 156px; height: 44px; padding: 0 12px; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; background: var(--brand); filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 14px; color: #fff; cursor: pointer; }
 .catOn { background: var(--brand-pressed); filter: none; }
-.grid { display: grid; grid-template-columns: repeat(2, 450px); gap: 40px; margin-top: 67px; width: 1262px; }
+/* Bề rộng nội dung của màn này là 1262 (ô tìm kiếm kết thúc ở x=1374, cách lề trái 112).
+   Trước đây 2 cột cố định 450 chỉ chiếm 940 nên chừa 322px trống bên phải. Dùng 1fr để
+   lấp đầy 1262: mỗi thẻ 611. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 67px; width: 1262px; }
 .empty { margin: 67px 0 0; font-weight: 300; font-size: 20px; color: #857b7b; }
 .card { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
-.cover { height: 180px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
+/* Thẻ rộng 611 -> vùng ảnh 571. Ảnh 900x560 phóng theo bề rộng thành 571x355;
+   giữ khung 220 và căn lên trên để thấy trọn "FOUNDATION / Beginner", cắt phần chân kem. */
+.cover { height: 220px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
 /* Ảnh bìa là 900x560 (tỉ lệ 1.61) còn khung là 410x180 (2.28) nên cover cắt dọc.
    Căn lên trên để cắt trọn dải chân ảnh thay vì để lại nửa dòng chữ. */
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
