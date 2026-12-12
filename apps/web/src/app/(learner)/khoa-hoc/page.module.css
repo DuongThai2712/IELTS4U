@@ -9,29 +9,27 @@
 .cats { display: flex; gap: 38px; margin-top: 83px; }
 .cat, .catOn { width: 156px; height: 44px; padding: 0 12px; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; background: var(--brand); filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 14px; color: #fff; cursor: pointer; }
 .catOn { background: var(--brand-pressed); filter: none; }
-/* Bề rộng nội dung của màn này là 1262 (ô tìm kiếm kết thúc ở x=1374, cách lề trái 112).
-   Trước đây 2 cột cố định 450 chỉ chiếm 940 nên chừa 322px trống bên phải. Dùng 1fr để
-   lấp đầy 1262: mỗi thẻ 611. */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 67px; width: 1262px; }
+/* Bề rộng nội dung 1262, 3 cột + 2 gap 40 -> mỗi thẻ 394, vùng ảnh 354. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 67px; width: 1262px; }
 .empty { margin: 67px 0 0; font-weight: 300; font-size: 20px; color: #857b7b; }
 .card { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
-/* Thẻ rộng 611 -> vùng ảnh 571. Ảnh 900x560 phóng theo bề rộng thành 571x355;
-   giữ khung 220 và căn lên trên để thấy trọn "FOUNDATION / Beginner", cắt phần chân kem. */
+/* Thẻ rộng 394 -> vùng ảnh 354. Ảnh 900x560 phóng theo bề rộng thành 354x220 nên khung
+   220 hiển thị trọn ảnh (không cắt), chỉ căn lên trên để an toàn. */
 .cover { height: 220px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
-/* Ảnh bìa là 900x560 (tỉ lệ 1.61) còn khung là 410x180 (2.28) nên cover cắt dọc.
-   Căn lên trên để cắt trọn dải chân ảnh thay vì để lại nửa dòng chữ. */
+/* Ảnh bìa 900x560 (tỉ lệ 1.61). Khung 354x220 cùng tỉ lệ nên gần như không cắt;
+   object-position để dải chân ảnh không bị cắt dở nếu tỉ lệ lệch. */
 .cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .text { display: flex; flex-direction: column; gap: 5px; line-height: normal; color: #000; }
-.text h2 { margin: 0; font-weight: 600; font-size: 30px; }
-.text p { margin: -12px 0 0; padding-top: 12px; font-weight: 300; font-size: 25px; letter-spacing: 1.25px; }
-.stats { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: -4px; font-weight: 300; font-size: 16px; line-height: normal; color: #000; white-space: nowrap; }
+.text h2 { margin: 0; font-weight: 600; font-size: 24px; }
+.text p { margin: -12px 0 0; padding-top: 12px; font-weight: 300; font-size: 18px; letter-spacing: 0.5px; }
+.stats { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: -4px; font-weight: 300; font-size: 14px; line-height: normal; color: #000; white-space: nowrap; }
 .stats span { display: flex; align-items: center; gap: 5px; }
 .stats b { font-weight: 700; }
 .clock { margin: -1px; }
 .progress { position: relative; height: 8px; background: #efe2cf; border-radius: 4px; }
 .progress i { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
 .progress span { position: absolute; right: 0; top: 10px; font-size: 12px; color: #857b7b; }
-.explore { height: 52px; display: flex; align-items: center; justify-content: center; padding: 0 16px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 16px; color: #fff; }
+.explore { height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 16px; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); font-weight: 500; font-size: 15px; color: #fff; }
 .explore:hover { background: var(--brand-hover); }
 .pager { display: flex; gap: 8px; margin-top: 40px; }
 .pager button { padding: 6px 12px; background: #fff; border: 1px solid #e0d6c0; border-radius: 6px; font-size: 14px; color: #555; cursor: pointer; }

@@ -12,17 +12,20 @@
 .exams > :nth-child(1) { left: 121px; }
 .exams > :nth-child(2) { left: 568px; }
 .exams > :nth-child(3) { left: 1014px; }
-.courses { display: flex; gap: 40px; margin: 31px 0 0 112px; }
-.course { width: 450px; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
-.cover { height: 180px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
-.cover img { width: 100%; height: 100%; object-fit: cover; }
+/* 3 thẻ/hàng trong bề rộng nội dung 1262 (giống SCR35). Trước đây flex + thẻ 450px
+   làm 3 thẻ rộng 1510px, tràn khỏi khung 1440. */
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; width: 1262px; margin: 31px 0 0 112px; }
+.course { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
+/* Khung ảnh 354x220 cùng tỉ lệ ảnh bìa 900x560 nên hiển thị trọn. */
+.cover { height: 220px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .text { display: flex; flex-direction: column; gap: 5px; line-height: normal; color: #000; }
-.text h3 { margin: 0; font-weight: 600; font-size: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.text p { margin: 0; font-weight: 300; font-size: 25px; letter-spacing: 1.25px; }
-.stats { display: flex; gap: 12px; align-items: center; justify-content: center; font-weight: 300; font-size: 16px; line-height: normal; color: #000; white-space: nowrap; }
+.text h3 { margin: 0; font-weight: 600; font-size: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text p { margin: 0; font-weight: 300; font-size: 18px; letter-spacing: 0.5px; }
+.stats { display: flex; gap: 10px; align-items: center; justify-content: center; font-weight: 300; font-size: 14px; line-height: normal; color: #000; white-space: nowrap; }
 .stats span { display: flex; align-items: center; gap: 5px; }
 .stats b { font-weight: 700; }
-.go { height: 52px; display: flex; align-items: center; justify-content: center; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); color: #fff; font-weight: 500; font-size: 16px; }
+.go { height: 48px; display: flex; align-items: center; justify-content: center; background: var(--brand); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 11px; filter: drop-shadow(0 2px 2.5px rgba(196, 127, 44, 0.18)); color: #fff; font-weight: 500; font-size: 15px; }
 .go:hover { background: var(--brand-hover); }
 .go:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .none { margin: 24px 0 70px 112px; font-weight: 300; font-size: 20px; color: #5c5549; }
