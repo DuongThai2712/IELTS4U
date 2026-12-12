@@ -16,9 +16,8 @@
    làm 3 thẻ rộng 1510px, tràn khỏi khung 1440. */
 .courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; width: 1262px; margin: 31px 0 0 112px; }
 .course { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
-/* Khung ảnh 354x220 cùng tỉ lệ ảnh bìa 900x560 nên hiển thị trọn. */
+/* Khung ảnh cao cố định; CoverImage hiển thị trọn ảnh trên nền mờ nên ảnh tỉ lệ nào cũng an toàn. */
 .cover { height: 220px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
-.cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .text { display: flex; flex-direction: column; gap: 5px; line-height: normal; color: #000; }
 .text h3 { margin: 0; font-weight: 600; font-size: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .text p { margin: 0; font-weight: 300; font-size: 18px; letter-spacing: 0.5px; }

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { StateInner } from '@/components/state/StateScreen';
+import { CoverImage } from '@/components/CoverImage';
 import { api } from '@/lib/api';
 import { compact, durationText, type CourseCard, type SkillCode } from '@/lib/content';
 import s from './page.module.css';
@@ -61,7 +62,7 @@ export default function CoursesPage() {
       <div className={s.grid}>
         {state === 'ok' && res?.data.map((c) => (
           <article key={c.id} className={s.card}>
-            <div className={s.cover}>{c.cover_url ? <img src={c.cover_url} alt="" /> : null}</div>
+            <div className={s.cover}><CoverImage src={c.cover_url} /></div>
             <div className={s.text}>
               <h2>{c.title}</h2>
               <p>{c.short_description}</p>

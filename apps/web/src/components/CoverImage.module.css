@@ -1,0 +1,15 @@
+/* Khung ảnh bìa: cha phải đặt chiều cao cố định, component này phủ kín 100%. */
+.box { position: relative; width: 100%; height: 100%; overflow: hidden; background: #efe2cf; }
+.blank { width: 100%; height: 100%; background: #efe2cf; }
+
+/* Nền mờ: cùng ảnh nhưng phóng to để lấp kín khung; nới rộng 12px mỗi phía để mép mờ không lộ viền. */
+.bg {
+  position: absolute; inset: -12px;
+  width: calc(100% + 24px); height: calc(100% + 24px);
+  object-fit: cover;
+  filter: blur(18px) saturate(1.15);
+  opacity: 0.55;
+}
+
+/* Ảnh gốc: luôn hiện trọn vẹn, không cắt và không méo. */
+.img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

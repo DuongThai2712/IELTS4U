@@ -13,12 +13,8 @@
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 67px; width: 1262px; }
 .empty { margin: 67px 0 0; font-weight: 300; font-size: 20px; color: #857b7b; }
 .card { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #f6f1e5; border: 1px solid #d99535; border-radius: 16px; }
-/* Thẻ rộng 394 -> vùng ảnh 354. Ảnh 900x560 phóng theo bề rộng thành 354x220 nên khung
-   220 hiển thị trọn ảnh (không cắt), chỉ căn lên trên để an toàn. */
+/* Khung ảnh cao cố định; CoverImage hiển thị trọn ảnh trên nền mờ nên ảnh tỉ lệ nào cũng an toàn. */
 .cover { height: 220px; border-radius: 12px; overflow: hidden; background: #d9d9d9; }
-/* Ảnh bìa 900x560 (tỉ lệ 1.61). Khung 354x220 cùng tỉ lệ nên gần như không cắt;
-   object-position để dải chân ảnh không bị cắt dở nếu tỉ lệ lệch. */
-.cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .text { display: flex; flex-direction: column; gap: 5px; line-height: normal; color: #000; }
 .text h2 { margin: 0; font-weight: 600; font-size: 24px; }
 .text p { margin: -12px 0 0; padding-top: 12px; font-weight: 300; font-size: 18px; letter-spacing: 0.5px; }

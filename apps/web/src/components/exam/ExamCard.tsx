@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
+import { CoverImage } from '@/components/CoverImage';
 import { SKILL_ICON, SKILL_LABEL, skillCount, splitTitle, type ExamSummary } from '@/lib/exams';
 import s from './ExamCard.module.css';
 
@@ -8,7 +9,9 @@ export function ExamCard({ e }: { e: ExamSummary }) {
   const [l1, l2] = splitTitle(e.title);
   return (
     <article className={s.card}>
-      {e.cover_url ? <img src={e.cover_url} alt="" className={s.cover} /> : <div className={s.coverBlank} />}
+      <div className={s.coverBox}>
+        <CoverImage src={e.cover_url} />
+      </div>
       <div className={s.info}>
         <Link href={`/thi-thu/${e.id}`} className={s.name}>{l2 ? `${l1}\n${l2}` : l1}</Link>
         {e.skills.map((k) => (
