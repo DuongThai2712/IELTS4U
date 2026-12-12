@@ -166,7 +166,11 @@ class AttemptsService
                 $urls[$k] = $this->storage->signedUrl($k, StorageService::imageMime($k), 3 * 3600)['url'];
             }
         }
-        $audio = $skill === 'LISTENING' && $section->audio_key ? $this->storage->signedUrl($section->audio_key, 'audio/mpeg', 3 * 3600) : null;
+        // MIME phải khớp định dạng thật: routes/files/raw trả Content-Type kèm X-Content-Type-Options: nosniff,
+        // nên file .wav mà khai audio/mpeg sẽ bị trình duyệt từ chối phát.
+        $audioMime = $section->audio_key && str_ends_with(strtolower($section->audio_key), '.wav') ? 'audio/wav'
+            : ($section->audio_key && str_ends_with(strtolower($section->audio_key), '.m4a') ? 'audio/mp4' : 'audio/mpeg');
+        $audio = $skill === 'LISTENING' && $section->audio_key ? $this->storage->signedUrl($section->audio_key, $audioMime, 3 * 3600) : null;
 
         return [
             'attempt_id' => $a->id,

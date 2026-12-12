@@ -61,13 +61,15 @@
 .dLabel i { font-style: normal; color: #ea0808; }
 .reasons { position: absolute; left: 42px; top: 227px; display: flex; flex-direction: column; gap: 6px; }
 .radio, .radioA { position: relative; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: normal; color: #111; cursor: pointer; }
-.radio input, .radioA input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+/* Chỉ ẩn input radio trực tiếp của label. KHÔNG dùng selector con cháu: ô datetime-local
+   của "Lên lịch hiển thị" cũng nằm trong .radioA và sẽ bị ẩn theo nếu viết ".radioA input". */
+.radio > input, .radioA > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ring, .ringA { position: relative; flex: none; display: block; }
 .ring { width: 23.64px; height: 24.31px; }
 .ring img, .ringA img { position: absolute; left: 0; top: 0; }
 .ring .dot { left: 6px; top: 6px; }
 .radioOn { font-weight: 700; }
-.radio input:focus-visible + .ring, .radioA input:focus-visible + .ringA { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 50%; }
+.radio > input:focus-visible + .ring, .radioA > input:focus-visible + .ringA { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 50%; }
 .dArea { position: absolute; width: 512px; height: 110px; padding: 11px 26px; border: 1px solid #857b7b; border-radius: 10px; resize: none; font-weight: 300; font-size: 15px; line-height: normal; color: #111; outline: 0; }
 .dArea:focus { border-color: var(--brand); }
 .dArea::placeholder { color: #857b7b; }
