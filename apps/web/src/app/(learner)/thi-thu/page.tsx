@@ -103,10 +103,10 @@ export default function ExamsPage() {
 
   return (
     <div className={s.page}>
-      <section className={s.hero}>
-        <img src="/figma/m1/hero-exams.png" alt="" className={s.heroImg} />
-        <div className={s.heroShade} />
-        <div className={s.heroText}>
+      {/* Trang thi thử không dùng ảnh bìa (tránh trùng với banner trang chủ) —
+          giữ lại khối chữ + nút hướng dẫn. */}
+      <section className={`${s.hero} ${s.heroPlain}`}>
+        <div className={`${s.heroText} ${s.heroTextPlain}`}>
           <h1 className={s.heroH1}>LUYỆN ĐỀ IETLS</h1>
           <p className={s.heroH2}>Bám sát cấu trúc đề thi thật</p>
           <p className={s.heroP}>Làm quen với dạng đề, rèn luyện kỹ năng và cải thiện điểm số của bạn.</p>
