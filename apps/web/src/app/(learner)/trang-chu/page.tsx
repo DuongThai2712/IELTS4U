@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/Button';
-import { CoverImage } from '@/components/CoverImage';
 import { ExamCard } from '@/components/exam/ExamCard';
 import { StateInner } from '@/components/state/StateScreen';
 import { api } from '@/lib/api';
@@ -110,7 +109,7 @@ export default function HomePage() {
         <div className={s.courses}>
           {d.courses.map((c) => (
             <article key={c.id} className={s.course}>
-              <div className={s.cover}><CoverImage src={c.cover_url} /></div>
+              <div className={s.cover}>{c.cover_url ? <img src={c.cover_url} alt="" /> : null}</div>
               <div className={s.text}>
                 <h3>{c.title}</h3>
                 <p>Đã học {c.progress?.done ?? 0}/{c.progress?.total ?? c.lesson_count} bài</p>
