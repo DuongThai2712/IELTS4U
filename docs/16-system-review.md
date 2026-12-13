@@ -118,4 +118,15 @@ Trạng thái rỗng: chưa có mục tiêu → "Bạn chưa đặt mục tiêu 
 
 **Kiểm tra:** chụp Listening, Reading, Writing, Speaking ở 1280×720, 1366×768, 1536×864, 1920×1080 và 2560×1440. Không còn phần nào bị cắt, không còn cuộn ngang. Hộp thoại "Xác nhận nộp bài" vẫn nằm giữa màn hình khi khung bị thu nhỏ.
 
-**Lưu ý:** chiều cao vẫn theo khung Figma (cao 1200–1400px). Trên màn thấp (768, 1080) vẫn phải cuộn dọc mới thấy hết hai khung câu hỏi và thanh chuyển Part. Đây là thiết kế gốc, chưa thay đổi.
+**Bổ sung cùng ngày** (chủ dự án đồng ý, commit sau `a2fa245`). Thay đổi này lệch có chủ đích khỏi số đo dọc của Figma.
+
+- **Vừa một màn hình:**
+  - Layout truyền biến `--room-h` = chiều cao cửa sổ chia cho mức thu nhỏ.
+  - Listening và Reading thu gọn khoảng cách dọc. Hai khung câu hỏi chiếm phần còn lại và tự cuộn; thanh chuyển Part luôn nằm ở đáy.
+  - Màn quá thấp thì khung câu hỏi giữ tối thiểu 260px, phần còn lại của trang cuộn.
+- **Writing chia dọc:**
+  - Cột trái: "Phần yêu cầu đề bài" (đề + biểu đồ, tự cuộn).
+  - Cột phải: thanh công cụ và ô viết, hoặc vùng tải ảnh viết tay.
+  - Hai cột bằng nhau trong bề rộng 1269px, thanh chọn Task ở đáy.
+- **Speaking:** giữ nguyên.
+- **Kiểm tra:** ở 1280×720, 1366×768, 1920×1080 và 2560×1440, chiều cao trang bằng đúng chiều cao cửa sổ với Listening, Reading và Writing. Gõ bài và tải ảnh viết tay đều hoạt động trong bố cục mới.
