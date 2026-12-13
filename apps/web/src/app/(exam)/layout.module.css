@@ -1,2 +1,3 @@
-.page { min-height: 100vh; background: #f7f0df; overflow-x: hidden; }
+/* Bình thường khung đã thu nhỏ vừa chiều ngang; chỉ dưới MIN_ZOOM (điện thoại) mới tràn và cho cuộn ngang. */
+.page { min-height: 100vh; background: #f7f0df; overflow-x: auto; }
 .frame { width: 1440px; margin: 0 auto; }
