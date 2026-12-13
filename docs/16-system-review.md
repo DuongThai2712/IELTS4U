@@ -138,3 +138,10 @@ Trạng thái rỗng: chưa có mục tiêu → "Bạn chưa đặt mục tiêu 
 | 1 | Màn hẹp: khung hiện ở 1440px một khung hình rồi mới co lại | Tính mức thu nhỏ bằng `useLayoutEffect` (chạy trước khi trình duyệt vẽ). Kiểm tra: ngay khung hình đầu tiên đã ở mức thu nhỏ cuối cùng. |
 | 2 | `overflow-x: hidden` cắt mất phần tràn, không cuộn tới được | Trả lại `overflow-x: auto`. Từ 1008px trở lên khung vừa khít nên không có cuộn ngang; chỉ màn hẹp hơn mới cuộn. |
 | 3 | Điện thoại 320px bị thu còn khoảng 0,22, chữ không đọc được | Thu nhỏ tối thiểu 0,7 (chữ 16px → khoảng 11px); hẹp hơn thì cuộn ngang. Bản mobile riêng M01–M05 vẫn chờ quyết định A ở §7. |
+
+**Review Graphify lần 2 cho PR #4** (trên commit `c3f5162`):
+
+| # | Lỗi review nêu | Kết quả |
+|---|---|---|
+| 1 | Writing: đề dài làm hàng lưới hai cột phình quá chiều cao vùng làm bài | **Không tái hiện, không sửa.** Hai ô lưới (`.left`, `.editor`) đều có `min-height: 0`, nên hàng lưới không phình theo nội dung. Đã thử đề 120 dòng, ảnh cao 2000px và bài viết 4000 từ ở cửa sổ cao 600 và 800px: khung đề và ô viết tự cuộn, thanh Task vẫn nằm trong vùng làm bài. |
+| 2 | Listening/Reading: màn thấp, thanh chuyển Part tràn khỏi khung | **Đã sửa** (commit `6d1e734`). Tái hiện được khi hướng dẫn dài 3 dòng: thanh Part tràn 13px, ở mọi chiều cao mà hai khung câu hỏi chạm mức tối thiểu 260px. Nay `.wrap` lấy chiều cao màn hình làm mức tối thiểu và được cao thêm khi cần. `.panels` có `contain: size` để nội dung câu hỏi không làm trang dài ra. Trường hợp bình thường không đổi: trang vẫn cao đúng một màn hình ở 1280–2560px. |
