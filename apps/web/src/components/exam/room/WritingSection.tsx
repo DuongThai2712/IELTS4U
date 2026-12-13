@@ -113,11 +113,15 @@ export function WritingSection({ view, texts, setText, flush }: { view: AttemptV
     <div className={s.wrap} style={{ ['--c' as string]: color }}>
       <h1 className={s.task} style={{ color }}>WRITING TASK {task.order}</h1>
       <p className={s.spend}>{task.groups[0]?.instructions}</p>
-      <p className={s.req}>Phần yêu cầu đề bài</p>
-      <section className={s.prompt} aria-label="Phần câu hỏi">
-        <div className={s.promptText}>{task.stimulus.prompt ?? task.title}</div>
-        {task.stimulus.image_url && <img src={task.stimulus.image_url} alt="Biểu đồ của đề bài" className={s.promptImg} />}
-      </section>
+      {/* Chia dọc (chủ dự án yêu cầu 13/12/2026): đề bài bên trái, phần viết bên phải, mỗi bên tự cuộn. */}
+      <div className={s.split}>
+        <div className={s.left}>
+          <p className={s.req}>Phần yêu cầu đề bài</p>
+          <section className={s.prompt} aria-label="Phần câu hỏi">
+            <div className={s.promptText}>{task.stimulus.prompt ?? task.title}</div>
+            {task.stimulus.image_url && <img src={task.stimulus.image_url} alt="Biểu đồ của đề bài" className={s.promptImg} />}
+          </section>
+        </div>
 
       <div className={s.editor}>
         <div className={s.tools}>
@@ -182,6 +186,7 @@ export function WritingSection({ view, texts, setText, flush }: { view: AttemptV
             )}
           </>
         )}
+      </div>
       </div>
 
       {tasks.length > 1 && (
