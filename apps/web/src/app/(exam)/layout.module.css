@@ -1,1 +1,2 @@
-.page { min-height: 100vh; background: #f7f0df; overflow-x: auto; }
+.page { min-height: 100vh; background: #f7f0df; overflow-x: hidden; }
+.frame { width: 1440px; margin: 0 auto; }
