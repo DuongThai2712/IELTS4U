@@ -103,3 +103,19 @@ Trạng thái rỗng: chưa có mục tiêu → "Bạn chưa đặt mục tiêu 
 |---|---|---|
 | A | **Bản mobile.** Figma có M01–M05 (390px) và quy tắc D3 ("dưới 768px dùng bản mobile"). Code hiện chỉ có bản máy tính; màn hẹp hơn được thu nhỏ. Làm mobile cho **mọi** màn người học là khối lượng lớn (khoảng 40 màn). | (a) Làm đúng 5 màn M01–M05 + sidebar; các màn khác giữ bản thu nhỏ. Hoặc (b) làm mobile cho toàn bộ màn người học theo quy tắc `docs/06` §4. |
 | B | **D1 · "Xóa toàn bộ dữ liệu học"** (`docs/08`): chưa có màn và chưa có API (chỉ có xóa từng bài ở SCR33). `CLAUDE.md` có mục "Xóa: bài thi & dữ liệu học". | Thêm nút "Xóa dữ liệu học" ở SCR11 Bảo mật & thiết bị, xác nhận mạnh kiểu MD14 (gõ lại cụm từ). Xóa bài làm, tiến độ khóa học, lịch sử flashcard, streak. |
+
+## 8. Sửa sau rà soát: phòng thi co giãn theo màn hình (13/12/2026)
+
+**Hiện tượng** (chủ dự án báo, kèm ảnh màn hình rộng khoảng 1913px):
+- Màn làm bài của cả 4 kỹ năng dựng trên khung cố định rộng 1440px và không căn giữa.
+- Màn rộng hơn 1440px: nội dung dồn sát bên trái, bên phải trống.
+- Màn hẹp hơn (1280, 1366): nút Submit bị cắt, khung câu hỏi Reading và biểu đồ Writing bị che, phải cuộn ngang.
+
+**Sửa** (`apps/web/src/app/(exam)/layout.tsx`, commit `a2fa245`), áp dụng quy tắc D3 giống khu quản trị:
+- Cửa sổ hẹp hơn 1440px: thu nhỏ cả khung bằng CSS `zoom` = độ rộng cửa sổ / 1440.
+- Cửa sổ rộng hơn: giữ 1440px và căn giữa, như các trang người học khác.
+- Bỏ cuộn ngang.
+
+**Kiểm tra:** chụp Listening, Reading, Writing, Speaking ở 1280×720, 1366×768, 1536×864, 1920×1080 và 2560×1440. Không còn phần nào bị cắt, không còn cuộn ngang. Hộp thoại "Xác nhận nộp bài" vẫn nằm giữa màn hình khi khung bị thu nhỏ.
+
+**Lưu ý:** chiều cao vẫn theo khung Figma (cao 1200–1400px). Trên màn thấp (768, 1080) vẫn phải cuộn dọc mới thấy hết hai khung câu hỏi và thanh chuyển Part. Đây là thiết kế gốc, chưa thay đổi.
