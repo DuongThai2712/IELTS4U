@@ -1,14 +1,17 @@
 /* SCR22 Lis (210:1160) / Read (218:694). Bề ngang theo khung 1440, dưới header 100px.
    Chiều cao vừa một màn hình (chủ dự án đồng ý 13/12/2026): khoảng cách dọc thu gọn, hai khung câu hỏi
    chiếm phần còn lại và tự cuộn; thanh chuyển Part luôn ở đáy. Màn quá thấp thì khung tối thiểu 260px. */
-.wrap { position: relative; width: 1440px; height: calc(var(--room-h, 900px) - 100px); min-height: 560px; padding-bottom: 16px; display: flex; flex-direction: column; }
+/* Cao tối thiểu = phần màn hình dưới header (không dưới 560px); được cao thêm khi hướng dẫn dài/thanh Part xuống dòng
+   làm tổng nội dung vượt quá, thay vì đẩy thanh Part ra ngoài khung. .panels có contain: size nên nội dung câu hỏi không
+   làm trang cao thêm: hai khung chỉ lấp chỗ trống (tối thiểu 260px) và tự cuộn. */
+.wrap { position: relative; width: 1440px; min-height: max(560px, calc(var(--room-h, 900px) - 100px)); padding-bottom: 16px; display: flex; flex-direction: column; }
 .wrap > * { flex: none; }
 .player { margin-top: 8px; }
 .part { margin: 16px 0 0 86px; font-weight: 600; font-size: 20px; line-height: normal; }
 .partRead { margin-top: 16px; }
 .qrange { margin: 10px 0 0 86px; font-weight: 600; font-size: 20px; line-height: normal; }
 .instr { margin: 10px 0 0 86px; width: 1282px; font-weight: 300; font-size: 20px; letter-spacing: 1px; line-height: normal; }
-.wrap > .panels { flex: 1 1 auto; min-height: 260px; margin: 16px 0 0 86px; display: flex; gap: 80px; }
+.wrap > .panels { flex: 1 1 auto; min-height: 260px; contain: size; margin: 16px 0 0 86px; display: flex; gap: 80px; }
 .panel { width: 601px; min-height: 0; overflow-y: auto; background: #f7f0df; border: 1px dashed #000; padding: 24px 28px; }
 .panelRight { border-style: dotted; }
 .passage { white-space: pre-wrap; font-weight: 300; font-size: 16px; line-height: 1.6; }
