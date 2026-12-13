@@ -130,3 +130,11 @@ Trạng thái rỗng: chưa có mục tiêu → "Bạn chưa đặt mục tiêu 
   - Hai cột bằng nhau trong bề rộng 1269px, thanh chọn Task ở đáy.
 - **Speaking:** giữ nguyên.
 - **Kiểm tra:** ở 1280×720, 1366×768, 1920×1080 và 2560×1440, chiều cao trang bằng đúng chiều cao cửa sổ với Listening, Reading và Writing. Gõ bài và tải ảnh viết tay đều hoạt động trong bố cục mới.
+
+**Sửa theo review tự động của Graphify cho PR #4** (commit `c3f5162`):
+
+| # | Lỗi review nêu | Sửa |
+|---|---|---|
+| 1 | Màn hẹp: khung hiện ở 1440px một khung hình rồi mới co lại | Tính mức thu nhỏ bằng `useLayoutEffect` (chạy trước khi trình duyệt vẽ). Kiểm tra: ngay khung hình đầu tiên đã ở mức thu nhỏ cuối cùng. |
+| 2 | `overflow-x: hidden` cắt mất phần tràn, không cuộn tới được | Trả lại `overflow-x: auto`. Từ 1008px trở lên khung vừa khít nên không có cuộn ngang; chỉ màn hẹp hơn mới cuộn. |
+| 3 | Điện thoại 320px bị thu còn khoảng 0,22, chữ không đọc được | Thu nhỏ tối thiểu 0,7 (chữ 16px → khoảng 11px); hẹp hơn thì cuộn ngang. Bản mobile riêng M01–M05 vẫn chờ quyết định A ở §7. |
